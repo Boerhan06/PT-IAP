@@ -60,7 +60,7 @@ export const IAPLogo: React.FC<IAPLogoProps> = ({
               PT. IAP
             </span>
           </div>
-          <span className="hidden sm:block text-[10px] md:text-[11px] font-extrabold tracking-wider text-[#56685f] uppercase -mt-0.5 whitespace-nowrap">
+          <span className="hidden sm:block text-[10px] md:text-xs font-bold text-[#56685f] -mt-0.5 whitespace-nowrap">
             PT IHSAN ABDUL PATAH
           </span>
         </div>

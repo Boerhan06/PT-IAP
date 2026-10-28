@@ -32,19 +32,19 @@ Palet warna diturunkan secara presisi dari warna logo resmi PT IHSAN ABDUL PATAH
 
 ### 3. Tipografi (Typography Hierarchy)
 
-* **Font Primer**: `Inter`, sans-serif (dimuat dari Google Fonts CDN untuk performa optimal di semua peramban).
-* **Font Alternatif / Display**: `Outfit` / `Roboto`.
+* **Font Primer (Body)**: System Font Stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`) untuk performa tinggi, keterbacaan instan di bawah matahari lapangan, dan zero layout shift.
+* **Font Display / Heading**: `Plus Jakarta Sans` dari type foundry independen **Tokotype** (didesain oleh Gumpita Rahayu, Bandung, Jawa Barat - merefleksikan identitas lokal regional PT IAP Lembang Bandung Barat).
 
 #### Skala Hirarki:
-* **H1 / Hero Title**: `text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900`
-  * Contoh: *"Distributor Material Bangunan & Layanan Umum Terpercaya di Lembang Bandung"*
-* **H2 / Section Title**: `text-2xl md:text-3xl font-bold tracking-tight text-slate-900`
-  * Contoh: *"Katalog Material Bangunan & Jasa Kami"*
-* **H3 / Card Title**: `text-lg font-semibold text-slate-900`
-  * Contoh: *"Besi Beton 10mm Full SNI"*
-* **Price Emphasis**: `text-xl font-bold text-emerald-600 tracking-tight`
-* **Body / Paragraph**: `text-base text-slate-600 leading-relaxed`
-* **Caption & Badges**: `text-xs font-semibold tracking-wide uppercase`
+* **H1 / Hero Title**: `text-2xl sm:text-4xl lg:text-5xl font-black text-[#1b3319] tracking-tight`
+  * Contoh: *"Pusat Material SNI & Bor Sumur. Harga Pabrik, Siap Antar."*
+* **H2 / Section Title**: `text-2xl sm:text-3xl font-black text-[#1b3319] tracking-tight`
+  * Contoh: *"Katalog Material & Layanan"*
+* **H3 / Card Title**: `text-base font-extrabold text-[#1b3319]`
+  * Contoh: *"Besi Beton Full SNI 10mm"*
+* **Price Emphasis**: `text-base font-black text-emerald-800 tracking-tight`
+* **Body / Paragraph**: `text-xs sm:text-sm text-[#536b51] leading-relaxed`
+* **Caption & Badges**: `text-xs font-semibold text-[#244026]`
 
 ---
 

@@ -97,7 +97,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           
           {/* Quick Actions */}
           <div>
-            <div className="text-[10px] uppercase font-bold text-[#56685f] px-2 mb-1.5">
+            <div className="text-xs font-semibold text-[#56685f] px-2 mb-1.5">
               Pintasan Cepat PT. IAP
             </div>
             <div className="space-y-1">
@@ -162,7 +162,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {/* Catalog Products */}
           <div>
-            <div className="text-[10px] uppercase font-bold text-[#56685f] px-2 mb-1.5">
+            <div className="text-xs font-semibold text-[#56685f] px-2 mb-1.5">
               Material & Layanan ({filteredProducts.length})
             </div>
             {filteredProducts.length === 0 ? (

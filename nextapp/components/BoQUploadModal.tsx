@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  Sparkles, 
+  Calculator, 
   FileSpreadsheet, 
   UploadCloud, 
   CheckCircle2, 
@@ -113,8 +113,8 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 bg-gradient-to-r from-[#032417] via-[#0e6e42] to-[#164e33] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-white/10 text-amber-300">
-              <Sparkles className="w-5 h-5" />
+            <div className="p-2 rounded-xl bg-white/10 text-emerald-200">
+              <Calculator className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-base font-bold">Hitung RAB Otomatis</h3>
@@ -188,7 +188,7 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-[#25b967]" />
+                    <Calculator className="w-4 h-4 text-[#25b967]" />
                     <span>Hitung Diskon RAB Sekarang</span>
                   </>
                 )}

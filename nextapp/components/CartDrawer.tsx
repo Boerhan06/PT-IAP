@@ -12,7 +12,7 @@ import {
   ShoppingBag, 
   Truck, 
   CreditCard, 
-  Sparkles,
+  Percent,
   ArrowRight,
   MessageCircle
 } from 'lucide-react';
@@ -118,9 +118,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <>
               {/* Item List */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#56685f]">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#56685f]">
                   <span>Daftar Material Dipesan</span>
-                  <span className="text-[10px] text-emerald-800 font-medium lowercase">
+                  <span className="text-[10px] text-emerald-800 font-medium">
                     (pemesanan banyak harga dikurangi)
                   </span>
                 </div>
@@ -343,8 +343,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               {totals.b2bPartnershipDiscount > 0 && (
                 <div className="flex justify-between text-emerald-700 font-semibold">
-                  <span className="flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <span className="flex items-center gap-1.5">
+                    <Percent className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Potongan Borongan (Pesan Banyak):</span>
                   </span>
                   <span>-{formatRupiah(totals.b2bPartnershipDiscount)}</span>

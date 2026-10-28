@@ -58,7 +58,7 @@ export const DeliveryEstimator: React.FC<DeliveryEstimatorProps> = ({
               
               {/* Location Select Dropdown */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#234226] mb-2 flex items-center gap-2">
+                <label className="block text-xs font-semibold text-[#234226] mb-2 flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#2d522a]" />
                   <span>Pilih Wilayah / Titik Proyek:</span>
                 </label>
@@ -82,7 +82,7 @@ export const DeliveryEstimator: React.FC<DeliveryEstimatorProps> = ({
 
               {/* Delivery Service Tier Selector */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#234226] mb-2">
+                <label className="block text-xs font-semibold text-[#234226] mb-2">
                   Pilihan Armada Pengiriman:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -149,7 +149,7 @@ export const DeliveryEstimator: React.FC<DeliveryEstimatorProps> = ({
             {/* Right Summary Result Panel */}
             <div className="lg:col-span-5 bg-[#f8faf6] p-6 rounded-[26px] border border-[#dbe6d3] shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-[#e5edd9] pb-3">
-                <span className="text-xs uppercase font-bold text-[#4d634f]">Depo Asal Muat</span>
+                <span className="text-xs font-semibold text-[#4d634f]">Depo Asal Muat</span>
                 <span className="text-xs font-bold text-[#234226] bg-[#dbe8d3] px-3 py-1 rounded-full shadow-apple-pill">
                   Depo Lembang Bandung Barat
                 </span>

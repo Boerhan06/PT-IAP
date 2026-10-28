@@ -66,7 +66,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
           
           {/* Tentang Kami Card */}
           <div className="bg-[#f7faf8] rounded-2xl p-6 border border-[#dde8e1] space-y-3">
-            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-800">
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
               <Building2 className="w-4 h-4 text-emerald-700" />
               <span>Tentang Perusahaan Kami</span>
             </div>
@@ -90,7 +90,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
                 <div className="w-10 h-10 rounded-xl bg-white/10 text-amber-300 flex items-center justify-center font-black">
                   <Target className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs uppercase font-extrabold tracking-wider text-emerald-300">
+                <h4 className="text-xs font-bold text-emerald-300">
                   Visi Perusahaan
                 </h4>
                 <p className="text-base font-bold leading-relaxed text-emerald-50">
@@ -106,7 +106,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
 
             {/* Misi */}
             <div className="md:col-span-7 bg-[#f7faf8] rounded-2xl p-6 border border-[#dde8e1] space-y-4">
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-800">
+              <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
                 <Compass className="w-4 h-4 text-emerald-700" />
                 <span>6 Misi Strategis PT. IAP</span>
               </div>
@@ -127,7 +127,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
 
           {/* Alamat & Kontak Resmi Lembang */}
           <div className="bg-amber-50/80 rounded-2xl p-6 border border-amber-200 space-y-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+            <h4 className="text-xs font-bold text-amber-900">
               Kantor Pusat & Depo Operasional
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

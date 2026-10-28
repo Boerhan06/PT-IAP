@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PT IHSAN ABDUL PATAH (PT. IAP) — Perdagangan Umum & Material Bangunan Lembang Bandung",
+  title: "PT IHSAN ABDUL PATAH (PT. IAP) : Perdagangan Umum & Material Bangunan Lembang Bandung",
   description: "Perusahaan Perdagangan Umum dan Jasa dengan Harga Murah, Mudah, dan Kualitas Terpercaya. Pengadaan Besi Beton Full SNI, Semen Padang, Holcim, Pasir Truk Bak Kayu, Baja Ringan, Bata Hebel, Granit 60x60, dan Jasa Pengeboran Sumur Lembang, Bandung Barat.",
   keywords: [
     "pt ihsan abdul patah",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "distributor bahan bangunan bandung barat"
   ],
   openGraph: {
-    title: "PT IHSAN ABDUL PATAH (PT. IAP) — Harga Murah, Mudah, dan Kualitas Terpercaya",
+    title: "PT IHSAN ABDUL PATAH (PT. IAP) : Harga Murah, Mudah, dan Kualitas Terpercaya",
     description: "Pusat Pengadaan Material Bangunan & Jasa Profesional Terlengkap di Lembang Bandung Barat.",
     locale: "id_ID",
     type: "website",
@@ -35,7 +35,8 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#032417" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="https://cdn.tailwindcss.com"></script>
@@ -46,8 +47,9 @@ export default function RootLayout({
                 theme: {
                   extend: {
                     fontFamily: {
-                      sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                      heading: ['Inter', 'sans-serif'],
+                      sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                      heading: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                      display: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
                       forest: {

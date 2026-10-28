@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
           {/* Column 2: 9 Lini Bisnis & Jasa Resmi (5 cols - Structured 2-column sub-grid) */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <h4 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#8ed878]" />
                 <span>9 Lini Produk &amp; Jasa Resmi</span>
               </h4>
@@ -160,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
 
           {/* Column 3: Depo, Kontak & Layanan Cepat (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white pb-2 border-b border-white/10 flex items-center gap-2">
+            <h4 className="text-sm font-bold text-white pb-2 border-b border-white/10 flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#8ed878]" />
               <span>Kantor Pusat &amp; Depo</span>
             </h4>
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
               </p>
 
               <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-white block">
+                <span className="text-xs font-semibold text-white block">
                   Jangkauan Armada Pengiriman:
                 </span>
                 <p className="text-[11px] text-white/80">
@@ -180,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
               </div>
 
               <div className="space-y-1.5 pt-1">
-                <span className="text-[10px] text-white/60 uppercase block font-bold">
+                <span className="text-xs text-white/70 block font-semibold">
                   Hotline &amp; WhatsApp:
                 </span>
                 <div className="space-y-1">

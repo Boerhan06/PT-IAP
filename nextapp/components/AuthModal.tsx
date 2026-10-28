@@ -209,7 +209,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <>
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#284621] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
                     Nama Lengkap / PIC:
                   </label>
                   <div className="relative">
@@ -227,7 +227,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 {/* Company / Project Name */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#284621] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
                     Nama PT / CV / Proyek (Opsional):
                   </label>
                   <div className="relative">
@@ -244,7 +244,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 {/* Role Selection */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#284621] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
                     Kategori Pengguna:
                   </label>
                   <div className="grid grid-cols-3 gap-2 text-xs">
@@ -273,7 +273,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Phone or WhatsApp */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#284621] mb-1.5">
+              <label className="block text-xs font-semibold text-[#284621] mb-1.5">
                 No. WhatsApp / Email:
               </label>
               <div className="relative">
@@ -292,7 +292,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#284621]">
+                <label className="text-xs font-semibold text-[#284621]">
                   Kata Sandi:
                 </label>
                 {mode === 'login' && (

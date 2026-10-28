@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Product } from '@/types';
 import { formatRupiah } from '@/lib/utils';
 import { 
@@ -8,7 +9,7 @@ import {
   Minus, 
   ShoppingCart, 
   Check, 
-  Sparkles, 
+  Percent, 
   ShieldCheck, 
   Layers, 
   MessageCircle 
@@ -59,8 +60,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div className="bg-white rounded-[28px] border border-[#e1ebda] shadow-apple hover:shadow-apple-hover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col group">
       
-      {/* Product Image Media Frame */}
-      <div className="relative h-48 w-full overflow-hidden bg-[#eef4e8] rounded-t-[28px]">
+      {/* Product Image Media Frame (Clickable to /produk/[id]) */}
+      <Link 
+        href={`/produk/${product.id}`}
+        className="relative h-48 w-full overflow-hidden bg-[#eef4e8] rounded-t-[28px] block cursor-pointer"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={displayImage}
@@ -76,7 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </span>
           {discountPercent > 0 && (
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#c2d8b0] text-[#1b3319] shadow-xs flex items-center gap-1 border border-[#b0cc9c]">
-              <Sparkles className="w-3 h-3 text-[#1b3319]" /> Potong -{discountPercent}%
+              <Percent className="w-3 h-3 text-[#1b3319]" /> Potong -{discountPercent}%
             </span>
           )}
         </div>
@@ -88,20 +92,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.cert}
           </span>
         </div>
-      </div>
+      </Link>
 
       {/* Product Content Details */}
       <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between space-y-4">
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#637d61] mb-1">
+          <div className="text-xs font-semibold text-[#637d61] mb-1">
             {product.subname}
           </div>
-          <h3 className="text-base font-extrabold text-[#1b3319] group-hover:text-[#2f542c] transition-colors leading-snug">
-            {product.name}
-          </h3>
+          <Link href={`/produk/${product.id}`} className="block group/title">
+            <h3 className="text-base font-extrabold text-[#1b3319] group-hover/title:text-[#2f542c] group-hover/title:underline transition-colors leading-snug">
+              {product.name}
+            </h3>
+          </Link>
           <p className="mt-2 text-xs text-[#536b51] line-clamp-1 leading-relaxed">
             {product.description}
           </p>
+          <div className="pt-1.5">
+            <Link 
+              href={`/produk/${product.id}`}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
+            >
+              <span>Spesifikasi &amp; Detail B2B</span>
+              <span className="text-emerald-600">↗</span>
+            </Link>
+          </div>
         </div>
 
         {/* Dual Tier Pricing Box */}

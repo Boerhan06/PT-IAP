@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import Link from 'next/link';
 import { ProductCategory, CartItem, ShippingMethod, PaymentMethod } from '@/types';
 import { CATALOG_PRODUCTS, COMPANY_INFO } from '@/lib/products';
 import { Navbar } from '@/components/Navbar';
@@ -16,16 +17,19 @@ import { CompanyProfileModal } from '@/components/CompanyProfileModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { AuthModal } from '@/components/AuthModal';
 import { Footer } from '@/components/Footer';
-import { 
-  ShieldCheck, 
-  Truck, 
-  CheckCircle2, 
+import {
+  ShieldCheck,
+  Truck,
+  CheckCircle2,
   Boxes,
   MessageCircle,
   Percent,
   Clock,
-  Sparkles,
-  PhoneCall
+  ArrowRight,
+  Building2,
+  PhoneCall,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export default function Home() {
@@ -127,6 +131,18 @@ export default function Home() {
     return acc;
   }, {} as Record<string, number>);
 
+  const catalogScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCatalog = (direction: 'left' | 'right') => {
+    if (catalogScrollRef.current) {
+      const scrollAmount = 340;
+      catalogScrollRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   const scrollToCatalog = () => {
     const el = document.getElementById('katalog');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -134,7 +150,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7faf8] text-[#032417] antialiased selection:bg-[#25b967] selection:text-[#032417]">
-      
+
       {/* Toast Notification Container */}
       {toastMessage && (
         <div className="fixed bottom-24 sm:bottom-8 right-6 z-50 animate-in slide-in-from-bottom duration-300">
@@ -175,41 +191,87 @@ export default function Home() {
         onScrollToCatalog={scrollToCatalog}
       />
 
-      {/* 3 Core Pillars Slogan Section: Apple Bento Card Style */}
+      {/* Real Depo & Material Operations Showcase */}
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
-          {/* Pilar 1: Harga Murah */}
-          <div className="p-7 rounded-[32px] bg-white border border-[#e1ebda] shadow-apple hover:shadow-apple-hover transition-all duration-300 space-y-3.5 group">
-            <div className="w-12 h-12 rounded-2xl bg-[#e3eed9] text-[#2f542c] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <Percent className="w-6 h-6 text-[#2f542c]" />
+          {/* Card 1: Featured Operation & Fleet (7 cols) */}
+          <div className="lg:col-span-7 rounded-[32px] bg-white border border-[#e1ebda] overflow-hidden shadow-apple flex flex-col justify-between">
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#eff4eb]">
+              <img 
+                src="/images/sand_delivery.jpg" 
+                alt="Pengiriman Pasir Truk Penuh PT IAP Depo Lembang"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute top-4 left-4">
+                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1b3319]/90 text-white backdrop-blur-md shadow-apple-pill flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5 text-[#a2d897]" />
+                  <span>Armada Dump Truck Siaga Depo Lembang</span>
+                </span>
+              </div>
             </div>
-            <h3 className="text-base font-extrabold text-[#1b3319]">Harga Grosir Tangan Pertama</h3>
-            <p className="text-xs text-[#536b51] leading-relaxed">
-              Langsung dari pabrik. Beli banyak, harga otomatis dipotong untuk hemat anggaran proyek Anda.
-            </p>
+            <div className="p-7 space-y-3">
+              <h3 className="text-xl sm:text-2xl font-black text-[#1b3319] leading-tight">
+                Muatan Pasir &amp; Split 1 Truk Penuh, Dikirim Langsung ke Titik Proyek
+              </h3>
+              <p className="text-xs sm:text-sm text-[#536b51] leading-relaxed">
+                Jaminan kubikasi indeks bak kayu penuh tanpa pengurangan takaran. Armada siap kirim ke seluruh wilayah Lembang, Cimahi, dan Bandung Barat dengan opsi bayar di tempat (COD) setelah material dicek mandor.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-2 text-xs font-semibold text-[#2f542c]">
+                <span className="px-3 py-1 rounded-full bg-[#f4f8f0] border border-[#dce8d5]">
+                  Indeks Bak Kayu 7 m³ Penuh
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#f4f8f0] border border-[#dce8d5]">
+                  Armada Mandiri Tanpa Perantara
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#f4f8f0] border border-[#dce8d5]">
+                  Cek Fisik Sebelum Bayar
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* Pilar 2: Mudah */}
-          <div className="p-7 rounded-[32px] bg-white border border-[#e1ebda] shadow-apple hover:shadow-apple-hover transition-all duration-300 space-y-3.5 group">
-            <div className="w-12 h-12 rounded-2xl bg-[#f5ede2] text-[#8c5c36] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <Clock className="w-6 h-6 text-[#8c5c36]" />
+          {/* Card 2 & 3: Varied Secondary Editorial Cards (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-6 justify-between">
+            
+            {/* Warehouse & Stock Assurance Card */}
+            <div className="flex-1 rounded-[32px] bg-white border border-[#e1ebda] overflow-hidden shadow-apple p-6 sm:p-7 flex flex-col justify-between">
+              <div className="flex items-start gap-4">
+                <img 
+                  src="/images/cement_depot.jpg" 
+                  alt="Gudang Semen dan Besi SNI PT IAP"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 border border-[#e4ecde]"
+                />
+                <div className="space-y-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e3eed9] text-[#244026]">
+                    Pasokan Pabrik Resmi
+                  </span>
+                  <h4 className="text-base font-extrabold text-[#1b3319] leading-snug">
+                    Semen &amp; Besi Full SNI Tangan Pertama
+                  </h4>
+                  <p className="text-xs text-[#536b51] leading-relaxed">
+                    Stok langsung pabrik Semen Padang, Tiga Roda, dan baja tulangan SNI presisi. Pembelian partai besar otomatis dipotong faktur resmi.
+                  </p>
+                </div>
+              </div>
             </div>
-            <h3 className="text-base font-extrabold text-[#1b3319]">Pesan Kilat &amp; Bisa COD</h3>
-            <p className="text-xs text-[#536b51] leading-relaxed">
-              Order via WA dalam 1 klik. Barang sampai di proyek dan dicek, baru Anda bayar.
-            </p>
-          </div>
 
-          {/* Pilar 3: Kualitas Terpercaya */}
-          <div className="p-7 rounded-[32px] bg-white border border-[#e1ebda] shadow-apple hover:shadow-apple-hover transition-all duration-300 space-y-3.5 group">
-            <div className="w-12 h-12 rounded-2xl bg-[#e3eed9] text-[#2f542c] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <ShieldCheck className="w-6 h-6 text-[#2f542c]" />
+            {/* Direct Contractor Trust & Speed Card */}
+            <div className="rounded-[32px] bg-[#3f6c34] text-white p-6 sm:p-7 shadow-apple space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#f5d565]">
+                  Sistem Transaksi Mandor &amp; Kontraktor
+                </span>
+                <CheckCircle2 className="w-5 h-5 text-[#a8dc98]" />
+              </div>
+              <h4 className="text-lg font-black leading-tight">
+                Order Fleksibel: Kirim RAB ke WA, Kunci Diskon, Bayar COD di Lokasi
+              </h4>
+              <p className="text-xs text-[#e5f2e0] leading-relaxed">
+                Tanpa prosedur berbelit. Cukup bagikan daftar belanja atau koordinat proyek, armada langsung meluncur dengan surat jalan resmi.
+              </p>
             </div>
-            <h3 className="text-base font-extrabold text-[#1b3319]">Mutu Asli Standar SNI</h3>
-            <p className="text-xs text-[#536b51] leading-relaxed">
-              Besi presisi, semen resmi pabrik, dan takaran pasir 1 truk penuh tanpa curang.
-            </p>
+
           </div>
 
         </div>
@@ -217,7 +279,7 @@ export default function Home() {
 
       {/* Main Material Catalog Grid */}
       <section id="katalog" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-        
+
         {/* Catalog Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -235,9 +297,8 @@ export default function Home() {
 
           <div className="flex items-center gap-2">
             <span className="text-xs text-[#637d61] font-medium">Skema Harga:</span>
-            <span className={`px-4 py-1.5 rounded-full text-xs font-black shadow-xs ${
-              isB2BMode ? 'bg-[#244026] text-white' : 'bg-white text-[#1b3319] border border-[#e1ebda]'
-            }`}>
+            <span className={`px-4 py-1.5 rounded-full text-xs font-black shadow-xs ${isB2BMode ? 'bg-[#244026] text-white' : 'bg-white text-[#1b3319] border border-[#e1ebda]'
+              }`}>
               {isB2BMode ? 'MODE GROSIR' : 'MODE ECERAN'}
             </span>
           </div>
@@ -250,23 +311,71 @@ export default function Home() {
           categoryCounts={categoryCounts}
         />
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* Section Header: Typography on the Left and Small Link on the Right */}
+        <div className="flex items-center justify-between border-b border-[#e1ebda] pb-3 pt-2">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-black text-[#1b3319] tracking-tight">
+              Katalog Material
+            </h3>
+            <p className="text-xs text-[#536b51] mt-0.5">
+              Geser ke samping untuk melihat varian material SNI dan borongan Depo Lembang
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/produk"
+              className="text-sm font-medium text-emerald-700 hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              <span>Lihat semua detail ↗</span>
+            </Link>
+
+            {/* Subtle Desktop Horizontal Scroll Navigation */}
+            <div className="hidden sm:flex items-center gap-1.5 pl-2 border-l border-[#dce7d6]">
+              <button
+                type="button"
+                onClick={() => scrollCatalog('left')}
+                className="p-1.5 rounded-full bg-white border border-[#d6e3cd] text-[#244026] hover:bg-[#eaf2e6] transition-all cursor-pointer shadow-xs"
+                title="Geser ke kiri"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCatalog('right')}
+                className="p-1.5 rounded-full bg-white border border-[#d6e3cd] text-[#244026] hover:bg-[#eaf2e6] transition-all cursor-pointer shadow-xs"
+                title="Geser ke kanan"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Horizontal Scroll Product List (Snap-x, hide-scrollbar) */}
+        <div 
+          ref={catalogScrollRef}
+          className="flex overflow-x-auto snap-x gap-6 hide-scrollbar pb-6 pt-2 scroll-smooth"
+        >
           {filteredProducts.map((product) => (
-            <ProductCard
+            <div 
               key={product.id}
-              product={product}
-              isB2BMode={isB2BMode}
-              onAddToCart={handleAddToCart}
-            />
+              className="min-w-[280px] sm:min-w-[320px] max-w-[340px] snap-start shrink-0"
+            >
+              <ProductCard
+                product={product}
+                isB2BMode={isB2BMode}
+                onAddToCart={handleAddToCart}
+              />
+            </div>
           ))}
         </div>
 
         {/* Catalog Bottom CTA Banner - Apple Pill Card Style */}
         <div className="p-8 sm:p-10 rounded-[36px] bg-[#3f6c34] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-apple-floating border border-[#528946]">
           <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="px-3 py-1 rounded-full text-[10px] font-black bg-[#f5d565] text-[#1b3319] uppercase tracking-wider inline-block">
-              Pemesanan Khusus / Proyek
+            <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#f5d565] text-[#1b3319] inline-block shadow-xs">
+              Pemesanan Khusus &amp; Proyek
             </span>
             <h3 className="text-xl sm:text-2xl font-black">
               Punya RAB Proyek Sendiri?
@@ -298,59 +407,136 @@ export default function Home() {
         onOpenRadar={() => setIsRadarOpen(true)}
       />
 
-      {/* 4 Langkah Pemesanan Mudah (SOP) - Apple Island Card */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="bg-white/80 backdrop-blur-xl rounded-[36px] p-8 sm:p-10 border border-[#e1ebda] shadow-apple space-y-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl font-black text-[#1b3319] tracking-tight">
-              4 Langkah Order Cepat
-            </h2>
-            <p className="text-xs sm:text-sm text-[#536b51] mt-1.5">
-              Tanpa birokrasi rumit, material langsung meluncur ke titik proyek.
-            </p>
+      {/* Alur Transaksi & Pengiriman Nyata */}
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
+        <div>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e3eed9] text-[#244026] text-xs font-bold mb-2.5 border border-[#cde0c2]">
+            <Truck className="w-3.5 h-3.5 text-[#2f542c]" />
+            <span>Alur Transaksi &amp; Pengiriman Lapangan</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1b3319] tracking-tight">
+            Transparan dari Penawaran hingga Pelunasan di Lokasi
+          </h2>
+          <p className="text-xs sm:text-sm text-[#536b51] mt-1 max-w-2xl font-medium">
+            Mekanisme resmi pengadaan material PT IHSAN ABDUL PATAH untuk mandor, kontraktor, dan pemilik bangunan.
+          </p>
+        </div>
+
+        {/* 2-Column Real Workflow: Left UI Calculation & Right Physical Delivery */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          {/* Phase 1: Real Order & PO Specimen (6 cols) */}
+          <div className="lg:col-span-6 rounded-[32px] bg-white border border-[#e1ebda] p-6 sm:p-8 shadow-apple flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#eef4ea]">
+                <div>
+                  <span className="text-xs font-bold text-[#2f542c]">Tahap 1: Pemesanan &amp; Faktur</span>
+                  <h3 className="text-lg font-black text-[#1b3319] mt-0.5">
+                    Kunci Item &amp; Dapatkan Diskon Borongan
+                  </h3>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#e3eed9] text-[#244026]">
+                  Faktur Otomatis
+                </span>
+              </div>
+
+              {/* Real UI Invoice Snippet */}
+              <div className="rounded-2xl bg-[#f8faf6] border border-[#e4ecde] p-4 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between font-bold text-[#1b3319] pb-2 border-b border-[#e1ebda]">
+                  <span>Spesimen PO / Faktur Proyek</span>
+                  <span className="text-[#3f6c34]">PT. IAP - Lembang</span>
+                </div>
+                <div className="space-y-1.5 text-[#536b51]">
+                  <div className="flex justify-between">
+                    <span>50x Besi Beton Full SNI 10mm</span>
+                    <span className="font-semibold text-[#1b3319]">Rp 3.600.000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>40x Semen Padang 50kg PCC</span>
+                    <span className="font-semibold text-[#1b3319]">Rp 2.520.000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>1x Pasir Pasang Super (1 Truk Penuh)</span>
+                    <span className="font-semibold text-[#1b3319]">Rp 1.650.000</span>
+                  </div>
+                  <div className="pt-2 border-t border-[#e1ebda] flex justify-between font-bold text-[#1b3319]">
+                    <span className="text-[#2f542c]">Potongan Partai Besar:</span>
+                    <span className="text-[#2f542c]">-Rp 610.000</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-[#536b51] leading-relaxed">
+                Pilih barang dari katalog web atau cukup kirimkan daftar RAB Anda via WhatsApp. Tim penjualan kami langsung menerbitkan rincian harga grosir resmi beserta Surat Jalan.
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <button
+                onClick={() => setIsCartOpen(true)}
+                className="w-full py-3 px-5 rounded-full bg-[#f4f8f0] hover:bg-[#e8f1e3] text-[#284621] border border-[#d6e5cd] text-xs font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Buka Keranjang &amp; Cek Estimasi Faktur</span>
+                <ArrowRight className="w-4 h-4 text-[#3f6c34]" />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#f8faf6] p-6 rounded-[28px] border border-[#e4ecde] space-y-3 hover:border-[#3f6c34] transition-all shadow-xs">
-              <div className="w-10 h-10 rounded-full bg-[#3f6c34] text-white flex items-center justify-center font-black text-xs shadow-apple-pill">
-                01
+          {/* Phase 2: Real Fleet Dispatch & COD Verification (6 cols) */}
+          <div className="lg:col-span-6 rounded-[32px] bg-white border border-[#e1ebda] p-6 sm:p-8 shadow-apple flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#eef4ea]">
+                <div>
+                  <span className="text-xs font-bold text-[#8c5c36]">Tahap 2: Pengiriman &amp; Pelunasan</span>
+                  <h3 className="text-lg font-black text-[#1b3319] mt-0.5">
+                    Armada Truk Berangkat &bull; Bayar COD di Proyek
+                  </h3>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#f5ede2] text-[#8c5c36]">
+                  Tanpa Resiko
+                </span>
               </div>
-              <h4 className="text-sm font-extrabold text-[#1b3319]">Pilih Barang</h4>
-              <p className="text-xs text-[#536b51] leading-relaxed">
-                Masukkan jumlah ke keranjang atau klik WA.
-              </p>
+
+              {/* Real Delivery Photo with Operation Notes */}
+              <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#eff4eb] border border-[#e4ecde]">
+                <img 
+                  src="/images/readymix_truck.jpg" 
+                  alt="Armada Pengiriman PT IAP Lembang"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4">
+                  <div className="text-white text-xs space-y-0.5">
+                    <p className="font-bold text-sm">Depo Asal: Jl. Lulurung II, Wangunsari, Lembang</p>
+                    <p className="text-white/80 text-[11px]">Surat Jalan, SPB, &amp; Uji SNI disertakan saat armada tiba.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs text-[#536b51]">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#2f542c] shrink-0 mt-0.5" />
+                  <span>Mandor lapangan memeriksa toleransi besi &amp; takaran muatan pasir di titik bongkar.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#2f542c] shrink-0 mt-0.5" />
+                  <span>Setelah seluruh fisik material terverifikasi sesuai pesanan, pelunasan dilakukan via transfer atau tunai COD.</span>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-[#f8faf6] p-6 rounded-[28px] border border-[#e4ecde] space-y-3 hover:border-[#3f6c34] transition-all shadow-xs">
-              <div className="w-10 h-10 rounded-full bg-[#3f6c34] text-white flex items-center justify-center font-black text-xs shadow-apple-pill">
-                02
-              </div>
-              <h4 className="text-sm font-extrabold text-[#1b3319]">Kunci Harga</h4>
-              <p className="text-xs text-[#536b51] leading-relaxed">
-                Admin konfirmasi diskon &amp; jadwal truk.
-              </p>
-            </div>
-
-            <div className="bg-[#f8faf6] p-6 rounded-[28px] border border-[#e4ecde] space-y-3 hover:border-[#3f6c34] transition-all shadow-xs">
-              <div className="w-10 h-10 rounded-full bg-[#3f6c34] text-white flex items-center justify-center font-black text-xs shadow-apple-pill">
-                03
-              </div>
-              <h4 className="text-sm font-extrabold text-[#1b3319]">Truk Berangkat</h4>
-              <p className="text-xs text-[#536b51] leading-relaxed">
-                Muat dan kirim langsung dari Depo Lembang.
-              </p>
-            </div>
-
-            <div className="bg-[#f8faf6] p-6 rounded-[28px] border border-[#e4ecde] space-y-3 hover:border-[#3f6c34] transition-all shadow-xs">
-              <div className="w-10 h-10 rounded-full bg-[#3f6c34] text-white flex items-center justify-center font-black text-xs shadow-apple-pill">
-                04
-              </div>
-              <h4 className="text-sm font-extrabold text-[#1b3319]">Cek &amp; Lunas</h4>
-              <p className="text-xs text-[#536b51] leading-relaxed">
-                Cek fisik di lokasi, tanda tangan, bayar COD.
-              </p>
+            <div className="pt-2">
+              <a
+                href={COMPANY_INFO.whatsapp1}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-5 rounded-full bg-[#3f6c34] hover:bg-[#33592a] text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 text-[#a8dc98]" />
+                <span>Konsultasikan Pengiriman dengan Sales</span>
+              </a>
             </div>
           </div>
+
         </div>
       </section>
 

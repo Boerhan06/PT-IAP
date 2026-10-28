@@ -8,8 +8,7 @@ import {
   Grid, 
   Truck, 
   Wrench, 
-  Package,
-  Sparkles
+  Package
 } from 'lucide-react';
 
 interface CategoryTabsProps {

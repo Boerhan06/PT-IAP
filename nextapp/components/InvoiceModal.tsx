@@ -133,7 +133,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
           {/* Customer & Destination Metadata */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-[#f7faf8] p-4 rounded-2xl border border-[#dde8e1]">
             <div>
-              <span className="text-[#56685f] uppercase tracking-wider text-[10px] font-bold block mb-1">
+              <span className="text-[#56685f] text-xs font-semibold block mb-1">
                 Ditujukan Kepada (Pemesan / Kontraktor):
               </span>
               <div className="font-bold text-sm text-[#032417]">KLIEN REKANAN PT. IAP</div>
@@ -144,7 +144,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
             </div>
 
             <div>
-              <span className="text-[#56685f] uppercase tracking-wider text-[10px] font-bold block mb-1">
+              <span className="text-[#56685f] text-xs font-semibold block mb-1">
                 Tujuan Pengiriman & Metode Bayar:
               </span>
               <div className="font-bold text-[#032417]">{currentHub.label}</div>
@@ -239,7 +239,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
               </div>
 
               <div className="pt-2 border-t border-[#032417] flex justify-between items-baseline font-black">
-                <span className="text-xs uppercase text-[#032417]">Total Tagihan:</span>
+                <span className="text-xs font-bold text-[#032417]">Total Tagihan:</span>
                 <span className="text-lg text-emerald-800">{formatRupiah(totals.grandTotal)}</span>
               </div>
             </div>
