@@ -42,18 +42,18 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
           <button
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
               isActive
-                ? 'bg-[#3f6c34] text-white border-[#3f6c34] shadow-apple-pill'
-                : 'bg-white text-[#536b51] border-[#e1ebda] hover:border-[#3f6c34] hover:text-[#244026] shadow-apple'
+                ? 'bg-[#6E473B] text-white border-[#6E473B] shadow-apple-pill'
+                : 'bg-white text-[#7a6454] border-[#BEB5A9]/50 hover:border-[#6E473B] hover:text-[#291C0E] shadow-apple'
             }`}
           >
-            <span className={isActive ? 'text-[#a2d897]' : 'text-[#7d967a]'}>
+            <span className={isActive ? 'text-[#E1D4C2]' : 'text-[#A78D78]'}>
               {cat.icon}
             </span>
             <span>{cat.label}</span>
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-              isActive ? 'bg-white/20 text-white' : 'bg-[#eef4ea] text-[#244026]'
+              isActive ? 'bg-white/20 text-white' : 'bg-[#E1D4C2]/40 text-[#291C0E]'
             }`}>
               {count}
             </span>

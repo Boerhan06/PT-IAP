@@ -1,0 +1,1651 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Logo PT IHSAN ABDUL PATAH PT. IAP PT IHSAN ABDUL PATAH" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+        - img "Logo PT IHSAN ABDUL PATAH" [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: PT. IAP
+          - generic [ref=e11]: PT IHSAN ABDUL PATAH
+      - navigation [ref=e12]:
+        - button "Katalog" [ref=e13] [cursor=pointer]
+        - button "Cek Ongkir" [ref=e27] [cursor=pointer]
+        - button "Lacak GPS" [ref=e35] [cursor=pointer]
+        - button "Hitung RAB" [ref=e41] [cursor=pointer]
+        - button "Profil PT" [ref=e46] [cursor=pointer]
+        - button "Hubungi WA" [ref=e53] [cursor=pointer]
+      - generic [ref=e58]:
+        - link "Chat WhatsApp Sales" [ref=e59] [cursor=pointer]:
+          - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+        - button "Cari Material & Layanan (Ctrl+K)" [ref=e62] [cursor=pointer]
+        - button "3" [ref=e66] [cursor=pointer]
+        - button "Grosir" [ref=e74] [cursor=pointer]
+  - generic [ref=e79]:
+    - generic [ref=e80]:
+      - img "Proyek Konstruksi dan Material PT. IAP" [ref=e81]
+      - generic [ref=e83]:
+        - generic [ref=e84]: Distributor Resmi SNI • Depo Lembang
+        - heading "Material Bangunan untuk Bisnis & Proyek" [level=1] [ref=e89]
+        - paragraph [ref=e90]: Suplai besi SNI, semen pabrik, pasir truk penuh, dan sumur bor. Harga tangan pertama, armada siap antar se-Bandung Raya.
+        - generic [ref=e91]:
+          - button "Lihat Katalog" [ref=e92] [cursor=pointer]
+          - link "Konsultasi WA" [ref=e96] [cursor=pointer]:
+            - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+          - button "Profil PT" [ref=e100] [cursor=pointer]
+        - generic [ref=e106]:
+          - generic [ref=e107]: Besi Full SNI
+          - generic [ref=e112]: Armada Milik Sendiri
+          - generic [ref=e119]: Bayar COD di Lokasi
+    - generic [ref=e124]:
+      - generic [ref=e125]:
+        - generic [ref=e126]:
+          - generic [ref=e127]: Pencarian Material Proyek
+          - heading "Cek Ketersediaan Stok" [level=3] [ref=e128]
+          - paragraph [ref=e129]: Ketik nama bahan untuk cek stok langsung di Depo Lembang.
+        - generic [ref=e130]:
+          - textbox "Ketik besi 10, semen padang, pasir pasang..." [ref=e135]
+          - generic [ref=e136]: Depo Lembang (Se-Jabar)
+          - button "Cari" [ref=e141] [cursor=pointer]
+        - generic [ref=e145]:
+          - generic [ref=e146]: "Paling Dicari:"
+          - button "Besi 10 SNI" [ref=e147] [cursor=pointer]
+          - generic [ref=e148]: •
+          - button "Semen Padang 50kg" [ref=e149] [cursor=pointer]
+          - generic [ref=e150]: •
+          - button "Pasir 1 Truk" [ref=e151] [cursor=pointer]
+          - generic [ref=e152]: •
+          - button "Bata Hebel" [ref=e153] [cursor=pointer]
+      - generic [ref=e155]:
+        - generic [ref=e156]:
+          - generic [ref=e162]:
+            - generic [ref=e163]: Promo Khusus
+            - heading "Kupon Diskon Proyek" [level=4] [ref=e164]
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - generic [ref=e167]: "01"
+              - generic [ref=e168]: / 03
+            - button "Kupon Sebelumnya" [ref=e169] [cursor=pointer]
+            - button "Kupon Berikutnya" [ref=e172] [cursor=pointer]
+        - generic [ref=e176]:
+          - generic [ref=e177]:
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - generic [ref=e180]: POTONG 15%
+                - generic [ref=e181]: DISKON PROYEK
+              - button "BORONGAN15" [ref=e182] [cursor=pointer]
+            - generic [ref=e187]:
+              - generic [ref=e188]: Besi Beton SNI & Semen Pabrik
+              - heading "Diskon Borongan s/d 15%" [level=3] [ref=e189]
+              - paragraph [ref=e190]: Beli minimal 50 batang besi atau 100 sak semen. Harga grosir tangan pertama langsung tertera di faktur resmi.
+            - generic [ref=e197]:
+              - generic [ref=e198]: Hemat s/d Rp 1,5 Juta per rit
+              - generic [ref=e199]: Sisa 8 kuota kontraktor hari ini
+            - link "Klaim Diskon WA" [ref=e205] [cursor=pointer]:
+              - /url: https://wa.me/6285265458819?text=Halo%20PT.%20IAP%2C%20saya%20ingin%20klaim%20Diskon%20Borongan%20Besi%20%26%20Semen%20(Kode%3A%20BORONGAN15)%20untuk%20pesanan%20proyek%20saya.
+          - generic:
+            - generic:
+              - generic:
+                - generic: FREE ONGKIR
+                - generic: BEBAS ONGKIR
+              - button "FREEONGKIRTRUK"
+            - generic:
+              - generic: Pasir, Batu Belah, Split, & Hebel
+              - heading "Gratis Kirim Dump Truck" [level=3]
+              - paragraph: Bebas biaya kirim 1 truk bak kayu penuh dari Depo Lembang ke Lembang, Cimahi, dan Bandung Utara.
+            - generic:
+              - generic:
+                - generic: Gratis Ongkos Kirim + Muatan Bak Penuh
+                - generic: Siaga 4 armada truk hari ini
+            - generic:
+              - link "Kunci Jadwal Truk":
+                - /url: https://wa.me/6285265458819?text=Halo%20PT.%20IAP%2C%20saya%20ingin%20klaim%20Promo%20Bebas%20Ongkir%20Dump%20Truck%20(Kode%3A%20FREEONGKIRTRUK)%20untuk%20muatan%20pasir%20%2F%20hebel.
+          - generic:
+            - generic:
+              - generic:
+                - generic: POTONGAN RP 750 RB
+                - generic: PAKET HEMAT
+              - button "SUMURPONDASI"
+            - generic:
+              - generic: Sumur Bor Air Bersih + Besi Pondasi
+              - heading "Paket Sumur Bor & Pondasi" [level=3]
+              - paragraph: Pengeboran sumur bergaransi air bersih deras plus pengadaan besi cakar ayam SNI.
+            - generic:
+              - generic:
+                - generic: Gratis survei geolistrik + cashback Rp 750.000
+                - generic: Siaga 2 tim pengeboran ahli
+            - generic:
+              - link "Jadwalkan Survei":
+                - /url: https://wa.me/6285265458819?text=Halo%20PT.%20IAP%2C%20saya%20ingin%20konsultasi%20Paket%20Sumur%20Bor%20%26%20Besi%20Pondasi%20(Kode%3A%20SUMURPONDASI).
+        - generic [ref=e211]:
+          - generic [ref=e212]: Bergeser otomatis tiap 4.5 detik
+          - generic [ref=e214]:
+            - button "Buka Promo 1" [ref=e215] [cursor=pointer]
+            - button "Buka Promo 2" [ref=e217] [cursor=pointer]
+            - button "Buka Promo 3" [ref=e218] [cursor=pointer]
+  - generic [ref=e220]:
+    - generic [ref=e221]:
+      - generic [ref=e222]:
+        - img "Pengiriman Pasir Truk Penuh PT IAP Depo Lembang" [ref=e223]
+        - generic [ref=e224]: Armada Dump Truck Siaga Depo Lembang
+      - generic [ref=e232]:
+        - heading "Muatan Pasir & Split 1 Truk Penuh, Dikirim Langsung ke Titik Proyek" [level=3] [ref=e233]
+        - paragraph [ref=e234]: Jaminan kubikasi indeks bak kayu penuh tanpa pengurangan takaran. Armada siap kirim ke seluruh wilayah Lembang, Cimahi, dan Bandung Barat dengan opsi bayar di tempat (COD) setelah material dicek mandor.
+        - generic [ref=e235]:
+          - generic [ref=e236]: Indeks Bak Kayu 7 m³ Penuh
+          - generic [ref=e237]: Armada Mandiri Tanpa Perantara
+          - generic [ref=e238]: Cek Fisik Sebelum Bayar
+    - generic [ref=e239]:
+      - generic [ref=e241]:
+        - img "Gudang Semen dan Besi SNI PT IAP" [ref=e242]
+        - generic [ref=e243]:
+          - generic [ref=e244]: Pasokan Pabrik Resmi
+          - heading "Semen & Besi Full SNI Tangan Pertama" [level=4] [ref=e245]
+          - paragraph [ref=e246]: Stok langsung pabrik Semen Padang, Tiga Roda, dan baja tulangan SNI presisi. Pembelian partai besar otomatis dipotong faktur resmi.
+      - generic [ref=e247]:
+        - generic [ref=e248]: Sistem Transaksi Mandor & Kontraktor
+        - 'heading "Order Fleksibel: Kirim RAB ke WA, Kunci Diskon, Bayar COD di Lokasi" [level=4] [ref=e253]'
+        - paragraph [ref=e254]: Tanpa prosedur berbelit. Cukup bagikan daftar belanja atau koordinat proyek, armada langsung meluncur dengan surat jalan resmi.
+  - generic [ref=e255]:
+    - generic [ref=e256]:
+      - generic [ref=e257]:
+        - generic [ref=e258]: Daftar Harga Resmi PT IHSAN ABDUL PATAH
+        - heading "Katalog Material & Layanan" [level=2] [ref=e270]
+        - paragraph [ref=e271]: Pilih barang dan atur jumlah untuk klaim potongan harga borongan.
+      - generic [ref=e272]:
+        - generic [ref=e273]: "Skema Harga:"
+        - generic [ref=e274]: MODE GROSIR
+    - generic [ref=e275]:
+      - button "Semua 28" [ref=e276] [cursor=pointer]:
+        - generic [ref=e288]: Semua
+        - generic [ref=e289]: "28"
+      - button "Besi SNI 5" [ref=e290] [cursor=pointer]:
+        - generic [ref=e296]: Besi SNI
+        - generic [ref=e297]: "5"
+      - button "Semen 6" [ref=e298] [cursor=pointer]:
+        - generic [ref=e304]: Semen
+        - generic [ref=e305]: "6"
+      - button "Pasir & Batu 4" [ref=e306] [cursor=pointer]:
+        - generic [ref=e313]: Pasir & Batu
+        - generic [ref=e314]: "4"
+      - button "Baja & Atap 5" [ref=e315] [cursor=pointer]:
+        - generic [ref=e319]: Baja & Atap
+        - generic [ref=e320]: "5"
+      - button "Bata & Granit 5" [ref=e321] [cursor=pointer]:
+        - generic [ref=e333]: Bata & Granit
+        - generic [ref=e334]: "5"
+      - button "Bor Sumur & Jasa 3" [ref=e335] [cursor=pointer]:
+        - generic [ref=e339]: Bor Sumur & Jasa
+        - generic [ref=e340]: "3"
+    - generic [ref=e341]:
+      - generic [ref=e342]:
+        - heading "Katalog Material" [level=3] [ref=e343]
+        - paragraph [ref=e344]: Geser ke samping untuk melihat varian material SNI dan borongan Depo Lembang
+      - generic [ref=e345]:
+        - link "Lihat semua detail ↗" [ref=e346] [cursor=pointer]:
+          - /url: /produk
+        - generic [ref=e348]:
+          - button "Geser ke kiri" [ref=e349] [cursor=pointer]
+          - button "Geser ke kanan" [ref=e352] [cursor=pointer]
+    - generic [ref=e355]:
+      - generic [ref=e357]:
+        - link "Besi Beton Full SNI 10mm (10') Katalog Resmi PT IAP • Ready Lembang Potong -6% Full SNI Terakreditasi" [ref=e358] [cursor=pointer]:
+          - /url: /produk/besi-full-sni-10
+          - img "Besi Beton Full SNI 10mm (10')" [ref=e359]
+          - generic [ref=e360]:
+            - generic [ref=e361]: Katalog Resmi PT IAP • Ready Lembang
+            - generic [ref=e362]: Potong -6%
+          - generic [ref=e367]: Full SNI Terakreditasi
+        - generic [ref=e372]:
+          - generic [ref=e373]:
+            - generic [ref=e374]: BjTS / BjTP Full Toleransi SNI Resmi
+            - link [ref=e375] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-10
+              - heading "Besi Beton Full SNI 10mm (10')" [level=3] [ref=e376]
+            - paragraph [ref=e377]: Toleransi presisi untuk struktur kolom & balok utama. Jaminan lolos uji SNI.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e379] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-10
+              - generic [ref=e380]: Spesifikasi & Detail B2B
+              - generic [ref=e381]: ↗
+          - generic [ref=e382]:
+            - generic [ref=e383]:
+              - generic [ref=e384]: "Harga Eceran:"
+              - generic [ref=e385]: Rp 76.750
+            - generic [ref=e386]:
+              - generic [ref=e387]:
+                - generic [ref=e388]: "Harga Borongan:"
+                - text: Pesan Banyak Diskon (Min 50 Btg)
+              - generic [ref=e389]:
+                - text: Rp 72.000
+                - generic [ref=e390]: /Lenteu (Batang)
+            - generic [ref=e391]:
+              - generic [ref=e392]: "Skema:"
+              - generic [ref=e393]: Harga Borongan Aktif
+          - generic [ref=e394]:
+            - generic [ref=e395]:
+              - generic [ref=e396]:
+                - button "Kurangi kuantitas" [ref=e397] [cursor=pointer]
+                - spinbutton [ref=e399]: "1"
+                - button "Tambah kuantitas" [ref=e400] [cursor=pointer]
+              - button "+ Keranjang" [ref=e402] [cursor=pointer]
+            - generic [ref=e409]:
+              - generic [ref=e410]:
+                - text: "Subtotal:"
+                - strong [ref=e411]: Rp 72.000
+              - link "Beli via WA" [ref=e412] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Beton%20Full%20SNI%2010mm%20(10')%0A%E2%80%A2%20Jumlah%3A%201%20Lenteu%20(Batang)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A072.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e417]:
+        - link "Besi Beton Full SNI 12mm (12') Best Seller Struktur Potong -6% SNI 07-2052-2017" [ref=e418] [cursor=pointer]:
+          - /url: /produk/besi-full-sni-12
+          - img "Besi Beton Full SNI 12mm (12')" [ref=e419]
+          - generic [ref=e420]:
+            - generic [ref=e421]: Best Seller Struktur
+            - generic [ref=e422]: Potong -6%
+          - generic [ref=e427]: SNI 07-2052-2017
+        - generic [ref=e432]:
+          - generic [ref=e433]:
+            - generic [ref=e434]: Toleransi Presisi Standar Konstruksi
+            - link [ref=e435] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-12
+              - heading "Besi Beton Full SNI 12mm (12')" [level=3] [ref=e436]
+            - paragraph [ref=e437]: Tulangan utama konstruksi gedung bertingkat, ruko, dan cor beton berat.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e439] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-12
+              - generic [ref=e440]: Spesifikasi & Detail B2B
+              - generic [ref=e441]: ↗
+          - generic [ref=e442]:
+            - generic [ref=e443]:
+              - generic [ref=e444]: "Harga Eceran:"
+              - generic [ref=e445]: Rp 109.850
+            - generic [ref=e446]:
+              - generic [ref=e447]:
+                - generic [ref=e448]: "Harga Borongan:"
+                - text: Grosir Borongan (Min 30 Btg)
+              - generic [ref=e449]:
+                - text: Rp 103.000
+                - generic [ref=e450]: /Lenteu (Batang)
+            - generic [ref=e451]:
+              - generic [ref=e452]: "Skema:"
+              - generic [ref=e453]: Harga Borongan Aktif
+          - generic [ref=e454]:
+            - generic [ref=e455]:
+              - generic [ref=e456]:
+                - button "Kurangi kuantitas" [ref=e457] [cursor=pointer]
+                - spinbutton [ref=e459]: "1"
+                - button "Tambah kuantitas" [ref=e460] [cursor=pointer]
+              - button "+ Keranjang" [ref=e462] [cursor=pointer]
+            - generic [ref=e469]:
+              - generic [ref=e470]:
+                - text: "Subtotal:"
+                - strong [ref=e471]: Rp 103.000
+              - link "Beli via WA" [ref=e472] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Beton%20Full%20SNI%2012mm%20(12')%0A%E2%80%A2%20Jumlah%3A%201%20Lenteu%20(Batang)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0103.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e477]:
+        - link "Besi Beton Full SNI 8mm (8') Stok Melimpah Potong -7% SNI Certified" [ref=e478] [cursor=pointer]:
+          - /url: /produk/besi-full-sni-8
+          - img "Besi Beton Full SNI 8mm (8')" [ref=e479]
+          - generic [ref=e480]:
+            - generic [ref=e481]: Stok Melimpah
+            - generic [ref=e482]: Potong -7%
+          - generic [ref=e487]: SNI Certified
+        - generic [ref=e492]:
+          - generic [ref=e493]:
+            - generic [ref=e494]: Baja Tulangan Praktis & Sengkang Cor
+            - link [ref=e495] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-8
+              - heading "Besi Beton Full SNI 8mm (8')" [level=3] [ref=e496]
+            - paragraph [ref=e497]: Ideal untuk begel/sengkang tiang dan tulangan dinding praktis.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e499] [cursor=pointer]:
+              - /url: /produk/besi-full-sni-8
+              - generic [ref=e500]: Spesifikasi & Detail B2B
+              - generic [ref=e501]: ↗
+          - generic [ref=e502]:
+            - generic [ref=e503]:
+              - generic [ref=e504]: "Harga Eceran:"
+              - generic [ref=e505]: Rp 49.800
+            - generic [ref=e506]:
+              - generic [ref=e507]:
+                - generic [ref=e508]: "Harga Borongan:"
+                - text: Pesan Banyak Harga Turun
+              - generic [ref=e509]:
+                - text: Rp 46.500
+                - generic [ref=e510]: /Lenteu (Batang)
+            - generic [ref=e511]:
+              - generic [ref=e512]: "Skema:"
+              - generic [ref=e513]: Harga Borongan Aktif
+          - generic [ref=e514]:
+            - generic [ref=e515]:
+              - generic [ref=e516]:
+                - button "Kurangi kuantitas" [ref=e517] [cursor=pointer]
+                - spinbutton [ref=e519]: "1"
+                - button "Tambah kuantitas" [ref=e520] [cursor=pointer]
+              - button "+ Keranjang" [ref=e522] [cursor=pointer]
+            - generic [ref=e529]:
+              - generic [ref=e530]:
+                - text: "Subtotal:"
+                - strong [ref=e531]: Rp 46.500
+              - link "Beli via WA" [ref=e532] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Beton%20Full%20SNI%208mm%20(8')%0A%E2%80%A2%20Jumlah%3A%201%20Lenteu%20(Batang)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A046.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e537]:
+        - link "Besi Beton 6mm (6 std) Ekonomis & Kuat Potong -7% Standar Industri" [ref=e538] [cursor=pointer]:
+          - /url: /produk/besi-6mm-std
+          - img "Besi Beton 6mm (6 std)" [ref=e539]
+          - generic [ref=e540]:
+            - generic [ref=e541]: Ekonomis & Kuat
+            - generic [ref=e542]: Potong -7%
+          - generic [ref=e547]: Standar Industri
+        - generic [ref=e552]:
+          - generic [ref=e553]:
+            - generic [ref=e554]: Besi Kawat Begel Kolom Praktis
+            - link [ref=e555] [cursor=pointer]:
+              - /url: /produk/besi-6mm-std
+              - heading "Besi Beton 6mm (6 std)" [level=3] [ref=e556]
+            - paragraph [ref=e557]: Solusi hemat dan kuat untuk cincin sengkang balok praktis.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e559] [cursor=pointer]:
+              - /url: /produk/besi-6mm-std
+              - generic [ref=e560]: Spesifikasi & Detail B2B
+              - generic [ref=e561]: ↗
+          - generic [ref=e562]:
+            - generic [ref=e563]:
+              - generic [ref=e564]: "Harga Eceran:"
+              - generic [ref=e565]: Rp 29.500
+            - generic [ref=e566]:
+              - generic [ref=e567]:
+                - generic [ref=e568]: "Harga Borongan:"
+                - text: Harga Khusus Partai Besar
+              - generic [ref=e569]:
+                - text: Rp 27.500
+                - generic [ref=e570]: /Lenteu (Batang)
+            - generic [ref=e571]:
+              - generic [ref=e572]: "Skema:"
+              - generic [ref=e573]: Harga Borongan Aktif
+          - generic [ref=e574]:
+            - generic [ref=e575]:
+              - generic [ref=e576]:
+                - button "Kurangi kuantitas" [ref=e577] [cursor=pointer]
+                - spinbutton [ref=e579]: "1"
+                - button "Tambah kuantitas" [ref=e580] [cursor=pointer]
+              - button "+ Keranjang" [ref=e582] [cursor=pointer]
+            - generic [ref=e589]:
+              - generic [ref=e590]:
+                - text: "Subtotal:"
+                - strong [ref=e591]: Rp 27.500
+              - link "Beli via WA" [ref=e592] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Beton%206mm%20(6%20std)%0A%E2%80%A2%20Jumlah%3A%201%20Lenteu%20(Batang)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A027.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e597]:
+        - link "Besi Semi SNI 10tj Hemat Biaya Proyek Potong -6% Uji Tarik Lolos" [ref=e598] [cursor=pointer]:
+          - /url: /produk/besi-semi-sni-10
+          - img "Besi Semi SNI 10tj" [ref=e599]
+          - generic [ref=e600]:
+            - generic [ref=e601]: Hemat Biaya Proyek
+            - generic [ref=e602]: Potong -6%
+          - generic [ref=e607]: Uji Tarik Lolos
+        - generic [ref=e612]:
+          - generic [ref=e613]:
+            - generic [ref=e614]: Opsi Hemat Proyek Rumah & Ruko
+            - link [ref=e615] [cursor=pointer]:
+              - /url: /produk/besi-semi-sni-10
+              - heading "Besi Semi SNI 10tj" [level=3] [ref=e616]
+            - paragraph [ref=e617]: Opsi hemat biaya untuk struktur rumah tinggal 1 lantai.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e619] [cursor=pointer]:
+              - /url: /produk/besi-semi-sni-10
+              - generic [ref=e620]: Spesifikasi & Detail B2B
+              - generic [ref=e621]: ↗
+          - generic [ref=e622]:
+            - generic [ref=e623]:
+              - generic [ref=e624]: "Harga Eceran:"
+              - generic [ref=e625]: Rp 66.250
+            - generic [ref=e626]:
+              - generic [ref=e627]:
+                - generic [ref=e628]: "Harga Borongan:"
+                - text: Diskon Volume Kontraktor
+              - generic [ref=e629]:
+                - text: Rp 62.000
+                - generic [ref=e630]: /Lenteu (Batang)
+            - generic [ref=e631]:
+              - generic [ref=e632]: "Skema:"
+              - generic [ref=e633]: Harga Borongan Aktif
+          - generic [ref=e634]:
+            - generic [ref=e635]:
+              - generic [ref=e636]:
+                - button "Kurangi kuantitas" [ref=e637] [cursor=pointer]
+                - spinbutton [ref=e639]: "1"
+                - button "Tambah kuantitas" [ref=e640] [cursor=pointer]
+              - button "+ Keranjang" [ref=e642] [cursor=pointer]
+            - generic [ref=e649]:
+              - generic [ref=e650]:
+                - text: "Subtotal:"
+                - strong [ref=e651]: Rp 62.000
+              - link "Beli via WA" [ref=e652] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Semi%20SNI%2010tj%0A%E2%80%A2%20Jumlah%3A%201%20Lenteu%20(Batang)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A062.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e657]:
+        - link "Semen Padang 50kg Paling Diminati • Stok Siap Potong -6% SNI 2049:2015" [ref=e658] [cursor=pointer]:
+          - /url: /produk/semen-padang-50kg
+          - img "Semen Padang 50kg" [ref=e659]
+          - generic [ref=e660]:
+            - generic [ref=e661]: Paling Diminati • Stok Siap
+            - generic [ref=e662]: Potong -6%
+          - generic [ref=e667]: SNI 2049:2015
+        - generic [ref=e672]:
+          - generic [ref=e673]:
+            - generic [ref=e674]: Portland Cement Type 1 SNI
+            - link [ref=e675] [cursor=pointer]:
+              - /url: /produk/semen-padang-50kg
+              - heading "Semen Padang 50kg" [level=3] [ref=e676]
+            - paragraph [ref=e677]: Semen Tipe I standar SNI. Daya rekat kuat untuk cor dan plesteran.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e679] [cursor=pointer]:
+              - /url: /produk/semen-padang-50kg
+              - generic [ref=e680]: Spesifikasi & Detail B2B
+              - generic [ref=e681]: ↗
+          - generic [ref=e682]:
+            - generic [ref=e683]:
+              - generic [ref=e684]: "Harga Eceran:"
+              - generic [ref=e685]: Rp 69.000
+            - generic [ref=e686]:
+              - generic [ref=e687]:
+                - generic [ref=e688]: "Harga Borongan:"
+                - text: Min. 40 Zak (1 DO Murah)
+              - generic [ref=e689]:
+                - text: Rp 65.000
+                - generic [ref=e690]: /Zak (50kg)
+            - generic [ref=e691]:
+              - generic [ref=e692]: "Skema:"
+              - generic [ref=e693]: Harga Borongan Aktif
+          - generic [ref=e694]:
+            - generic [ref=e695]:
+              - generic [ref=e696]:
+                - button "Kurangi kuantitas" [ref=e697] [cursor=pointer]
+                - spinbutton [ref=e699]: "1"
+                - button "Tambah kuantitas" [ref=e700] [cursor=pointer]
+              - button "+ Keranjang" [ref=e702] [cursor=pointer]
+            - generic [ref=e709]:
+              - generic [ref=e710]:
+                - text: "Subtotal:"
+                - strong [ref=e711]: Rp 65.000
+              - link "Beli via WA" [ref=e712] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Semen%20Padang%2050kg%0A%E2%80%A2%20Jumlah%3A%201%20Zak%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A065.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e717]:
+        - link "Semen Tiga Roda 50kg Mutu Prima Nasional Potong -5% SNI Certified" [ref=e718] [cursor=pointer]:
+          - /url: /produk/semen-tiga-roda-50kg
+          - img "Semen Tiga Roda 50kg" [ref=e719]
+          - generic [ref=e720]:
+            - generic [ref=e721]: Mutu Prima Nasional
+            - generic [ref=e722]: Potong -5%
+          - generic [ref=e727]: SNI Certified
+        - generic [ref=e732]:
+          - generic [ref=e733]:
+            - generic [ref=e734]: Portland Composite Cement (PCC)
+            - link [ref=e735] [cursor=pointer]:
+              - /url: /produk/semen-tiga-roda-50kg
+              - heading "Semen Tiga Roda 50kg" [level=3] [ref=e736]
+            - paragraph [ref=e737]: Kuat tekan tinggi, hasil acian lebih halus dan tahan cuaca ekstrem.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e739] [cursor=pointer]:
+              - /url: /produk/semen-tiga-roda-50kg
+              - generic [ref=e740]: Spesifikasi & Detail B2B
+              - generic [ref=e741]: ↗
+          - generic [ref=e742]:
+            - generic [ref=e743]:
+              - generic [ref=e744]: "Harga Eceran:"
+              - generic [ref=e745]: Rp 73.500
+            - generic [ref=e746]:
+              - generic [ref=e747]:
+                - generic [ref=e748]: "Harga Borongan:"
+                - text: Harga Borongan Toko/Proyek
+              - generic [ref=e749]:
+                - text: Rp 69.500
+                - generic [ref=e750]: /Zak (50kg)
+            - generic [ref=e751]:
+              - generic [ref=e752]: "Skema:"
+              - generic [ref=e753]: Harga Borongan Aktif
+          - generic [ref=e754]:
+            - generic [ref=e755]:
+              - generic [ref=e756]:
+                - button "Kurangi kuantitas" [ref=e757] [cursor=pointer]
+                - spinbutton [ref=e759]: "1"
+                - button "Tambah kuantitas" [ref=e760] [cursor=pointer]
+              - button "+ Keranjang" [ref=e762] [cursor=pointer]
+            - generic [ref=e769]:
+              - generic [ref=e770]:
+                - text: "Subtotal:"
+                - strong [ref=e771]: Rp 69.500
+              - link "Beli via WA" [ref=e772] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Semen%20Tiga%20Roda%2050kg%0A%E2%80%A2%20Jumlah%3A%201%20Zak%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A069.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e777]:
+        - link "Semen Dynamix (Holcim) 50kg Teknologi Cepat Kering Potong -5% SNI Certified" [ref=e778] [cursor=pointer]:
+          - /url: /produk/semen-holcim-dynamix-50kg
+          - img "Semen Dynamix (Holcim) 50kg" [ref=e779]
+          - generic [ref=e780]:
+            - generic [ref=e781]: Teknologi Cepat Kering
+            - generic [ref=e782]: Potong -5%
+          - generic [ref=e787]: SNI Certified
+        - generic [ref=e792]:
+          - generic [ref=e793]:
+            - generic [ref=e794]: Semen Serbaguna Formulasi Mikro
+            - link [ref=e795] [cursor=pointer]:
+              - /url: /produk/semen-holcim-dynamix-50kg
+              - heading "Semen Dynamix (Holcim) 50kg" [level=3] [ref=e796]
+            - paragraph [ref=e797]: Formulasi butir mikro, cepat kering dan mencegah retak rambut.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e799] [cursor=pointer]:
+              - /url: /produk/semen-holcim-dynamix-50kg
+              - generic [ref=e800]: Spesifikasi & Detail B2B
+              - generic [ref=e801]: ↗
+          - generic [ref=e802]:
+            - generic [ref=e803]:
+              - generic [ref=e804]: "Harga Eceran:"
+              - generic [ref=e805]: Rp 73.500
+            - generic [ref=e806]:
+              - generic [ref=e807]:
+                - generic [ref=e808]: "Harga Borongan:"
+                - text: Diskon Kirim Se-Bandung
+              - generic [ref=e809]:
+                - text: Rp 69.500
+                - generic [ref=e810]: /Zak (50kg)
+            - generic [ref=e811]:
+              - generic [ref=e812]: "Skema:"
+              - generic [ref=e813]: Harga Borongan Aktif
+          - generic [ref=e814]:
+            - generic [ref=e815]:
+              - generic [ref=e816]:
+                - button "Kurangi kuantitas" [ref=e817] [cursor=pointer]
+                - spinbutton [ref=e819]: "1"
+                - button "Tambah kuantitas" [ref=e820] [cursor=pointer]
+              - button "+ Keranjang" [ref=e822] [cursor=pointer]
+            - generic [ref=e829]:
+              - generic [ref=e830]:
+                - text: "Subtotal:"
+                - strong [ref=e831]: Rp 69.500
+              - link "Beli via WA" [ref=e832] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Semen%20Dynamix%20(Holcim)%2050kg%0A%E2%80%A2%20Jumlah%3A%201%20Zak%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A069.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e837]:
+        - link "Semen Gresik 50kg Favorit Tukang & Kontraktor Potong -6% SNI Certified" [ref=e838] [cursor=pointer]:
+          - /url: /produk/semen-gresik-50kg
+          - img "Semen Gresik 50kg" [ref=e839]
+          - generic [ref=e840]:
+            - generic [ref=e841]: Favorit Tukang & Kontraktor
+            - generic [ref=e842]: Potong -6%
+          - generic [ref=e847]: SNI Certified
+        - generic [ref=e852]:
+          - generic [ref=e853]:
+            - generic [ref=e854]: Kualitas Kokoh & Kuat Tekan
+            - link [ref=e855] [cursor=pointer]:
+              - /url: /produk/semen-gresik-50kg
+              - heading "Semen Gresik 50kg" [level=3] [ref=e856]
+            - paragraph [ref=e857]: Semen serbaguna favorit kontraktor untuk cor dak dan pasangan bata.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e859] [cursor=pointer]:
+              - /url: /produk/semen-gresik-50kg
+              - generic [ref=e860]: Spesifikasi & Detail B2B
+              - generic [ref=e861]: ↗
+          - generic [ref=e862]:
+            - generic [ref=e863]:
+              - generic [ref=e864]: "Harga Eceran:"
+              - generic [ref=e865]: Rp 70.000
+            - generic [ref=e866]:
+              - generic [ref=e867]:
+                - generic [ref=e868]: "Harga Borongan:"
+                - text: Pesan Banyak Harga Dikurangi
+              - generic [ref=e869]:
+                - text: Rp 66.000
+                - generic [ref=e870]: /Zak (50kg)
+            - generic [ref=e871]:
+              - generic [ref=e872]: "Skema:"
+              - generic [ref=e873]: Harga Borongan Aktif
+          - generic [ref=e874]:
+            - generic [ref=e875]:
+              - generic [ref=e876]:
+                - button "Kurangi kuantitas" [ref=e877] [cursor=pointer]
+                - spinbutton [ref=e879]: "1"
+                - button "Tambah kuantitas" [ref=e880] [cursor=pointer]
+              - button "+ Keranjang" [ref=e882] [cursor=pointer]
+            - generic [ref=e889]:
+              - generic [ref=e890]:
+                - text: "Subtotal:"
+                - strong [ref=e891]: Rp 66.000
+              - link "Beli via WA" [ref=e892] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Semen%20Gresik%2050kg%0A%E2%80%A2%20Jumlah%3A%201%20Zak%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A066.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e897]:
+        - link "Semen Rajawali 50kg Harga Murah Berkualitas Potong -7% SNI Resmi" [ref=e898] [cursor=pointer]:
+          - /url: /produk/semen-rajawali-50kg
+          - img "Semen Rajawali 50kg" [ref=e899]
+          - generic [ref=e900]:
+            - generic [ref=e901]: Harga Murah Berkualitas
+            - generic [ref=e902]: Potong -7%
+          - generic [ref=e907]: SNI Resmi
+        - generic [ref=e912]:
+          - generic [ref=e913]:
+            - generic [ref=e914]: Pilihan Paling Ekonomis & Efisien
+            - link [ref=e915] [cursor=pointer]:
+              - /url: /produk/semen-rajawali-50kg
+              - heading "Semen Rajawali 50kg" [level=3] [ref=e916]
+            - paragraph [ref=e917]: Pilihan paling ekonomis dengan daya rekat tetap terjamin.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e919] [cursor=pointer]:
+              - /url: /produk/semen-rajawali-50kg
+              - generic [ref=e920]: Spesifikasi & Detail B2B
+              - generic [ref=e921]: ↗
+          - generic [ref=e922]:
+            - generic [ref=e923]:
+              - generic [ref=e924]: "Harga Eceran:"
+              - generic [ref=e925]: Rp 58.500
+            - generic [ref=e926]:
+              - generic [ref=e927]:
+                - generic [ref=e928]: "Harga Borongan:"
+                - text: Harga Paling Terjangkau
+              - generic [ref=e929]:
+                - text: Rp 54.500
+                - generic [ref=e930]: /Zak (50kg)
+            - generic [ref=e931]:
+              - generic [ref=e932]: "Skema:"
+              - generic [ref=e933]: Harga Borongan Aktif
+          - generic [ref=e934]:
+            - generic [ref=e935]:
+              - generic [ref=e936]:
+                - button "Kurangi kuantitas" [ref=e937] [cursor=pointer]
+                - spinbutton [ref=e939]: "1"
+                - button "Tambah kuantitas" [ref=e940] [cursor=pointer]
+              - button "+ Keranjang" [ref=e942] [cursor=pointer]
+            - generic [ref=e949]:
+              - generic [ref=e950]:
+                - text: "Subtotal:"
+                - strong [ref=e951]: Rp 54.500
+              - link "Beli via WA" [ref=e952] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Semen%20Rajawali%2050kg%0A%E2%80%A2%20Jumlah%3A%201%20Zak%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A054.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e957]:
+        - link "Karya Mortar Thinbed 40kg Aplikasi Tipis 3mm Potong -8% Standar Industri" [ref=e958] [cursor=pointer]:
+          - /url: /produk/mortar-thinbed-40kg
+          - img "Karya Mortar Thinbed 40kg" [ref=e959]
+          - generic [ref=e960]:
+            - generic [ref=e961]: Aplikasi Tipis 3mm
+            - generic [ref=e962]: Potong -8%
+          - generic [ref=e967]: Standar Industri
+        - generic [ref=e972]:
+          - generic [ref=e973]:
+            - generic [ref=e974]: Semen Instan Perekat Bata Ringan / Hebel
+            - link [ref=e975] [cursor=pointer]:
+              - /url: /produk/mortar-thinbed-40kg
+              - heading "Karya Mortar Thinbed 40kg" [level=3] [ref=e976]
+            - paragraph [ref=e977]: Perekat instan bata ringan/hebel. Cukup tebal 3mm, hemat & cepat.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e979] [cursor=pointer]:
+              - /url: /produk/mortar-thinbed-40kg
+              - generic [ref=e980]: Spesifikasi & Detail B2B
+              - generic [ref=e981]: ↗
+          - generic [ref=e982]:
+            - generic [ref=e983]:
+              - generic [ref=e984]: "Harga Eceran:"
+              - generic [ref=e985]: Rp 50.000
+            - generic [ref=e986]:
+              - generic [ref=e987]:
+                - generic [ref=e988]: "Harga Borongan:"
+                - text: Min. 30 Sak (Termurah)
+              - generic [ref=e989]:
+                - text: Rp 46.000
+                - generic [ref=e990]: /Sak (40kg)
+            - generic [ref=e991]:
+              - generic [ref=e992]: "Skema:"
+              - generic [ref=e993]: Harga Borongan Aktif
+          - generic [ref=e994]:
+            - generic [ref=e995]:
+              - generic [ref=e996]:
+                - button "Kurangi kuantitas" [ref=e997] [cursor=pointer]
+                - spinbutton [ref=e999]: "1"
+                - button "Tambah kuantitas" [ref=e1000] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1002] [cursor=pointer]
+            - generic [ref=e1009]:
+              - generic [ref=e1010]:
+                - text: "Subtotal:"
+                - strong [ref=e1011]: Rp 46.000
+              - link "Beli via WA" [ref=e1012] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Karya%20Mortar%20Thinbed%2040kg%0A%E2%80%A2%20Jumlah%3A%201%20Sak%20(40kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A046.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1017]:
+        - link "Pasir Pasang Super (1 Truk Bak Kayu) Armada Dump Truck Siap Potong -6% Kadar Lumpur < 3%" [ref=e1018] [cursor=pointer]:
+          - /url: /produk/pasir-pasang-truk
+          - img "Pasir Pasang Super (1 Truk Bak Kayu)" [ref=e1019]
+          - generic [ref=e1020]:
+            - generic [ref=e1021]: Armada Dump Truck Siap
+            - generic [ref=e1022]: Potong -6%
+          - generic [ref=e1027]: Kadar Lumpur < 3%
+        - generic [ref=e1032]:
+          - generic [ref=e1033]:
+            - generic [ref=e1034]: Agregat Pasang Dinding & Plesteran
+            - link [ref=e1035] [cursor=pointer]:
+              - /url: /produk/pasir-pasang-truk
+              - heading "Pasir Pasang Super (1 Truk Bak Kayu)" [level=3] [ref=e1036]
+            - paragraph [ref=e1037]: Muatan 1 truk penuh. Butir halus, bersih, lumpur <3%, plesteran kuat.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1039] [cursor=pointer]:
+              - /url: /produk/pasir-pasang-truk
+              - generic [ref=e1040]: Spesifikasi & Detail B2B
+              - generic [ref=e1041]: ↗
+          - generic [ref=e1042]:
+            - generic [ref=e1043]:
+              - generic [ref=e1044]: "Harga Eceran:"
+              - generic [ref=e1045]: Rp 1.550.000
+            - generic [ref=e1046]:
+              - generic [ref=e1047]:
+                - generic [ref=e1048]: "Harga Borongan:"
+                - text: Pesan Banyak Harga Spesial
+              - generic [ref=e1049]:
+                - text: Rp 1.450.000
+                - generic [ref=e1050]: /Truk Bak Kayu
+            - generic [ref=e1051]:
+              - generic [ref=e1052]: "Skema:"
+              - generic [ref=e1053]: Harga Borongan Aktif
+          - generic [ref=e1054]:
+            - generic [ref=e1055]:
+              - generic [ref=e1056]:
+                - button "Kurangi kuantitas" [ref=e1057] [cursor=pointer]
+                - spinbutton [ref=e1059]: "1"
+                - button "Tambah kuantitas" [ref=e1060] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1062] [cursor=pointer]
+            - generic [ref=e1069]:
+              - generic [ref=e1070]:
+                - text: "Subtotal:"
+                - strong [ref=e1071]: Rp 1.450.000
+              - link "Beli via WA" [ref=e1072] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Pasir%20Pasang%20Super%20(1%20Truk%20Bak%20Kayu)%0A%E2%80%A2%20Jumlah%3A%201%20Truk%20Bak%20Kayu%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A01.450.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1077]:
+        - link "Pasir Beton Kasar (1 Truk Bak Kayu) Mutu Cor K-300 Siap Potong -6% Gradasi Butir Kasar" [ref=e1078] [cursor=pointer]:
+          - /url: /produk/pasir-beton-truk
+          - img "Pasir Beton Kasar (1 Truk Bak Kayu)" [ref=e1079]
+          - generic [ref=e1080]:
+            - generic [ref=e1081]: Mutu Cor K-300 Siap
+            - generic [ref=e1082]: Potong -6%
+          - generic [ref=e1087]: Gradasi Butir Kasar
+        - generic [ref=e1092]:
+          - generic [ref=e1093]:
+            - generic [ref=e1094]: Agregat Cor Beton Kuat Tekan
+            - link [ref=e1095] [cursor=pointer]:
+              - /url: /produk/pasir-beton-truk
+              - heading "Pasir Beton Kasar (1 Truk Bak Kayu)" [level=3] [ref=e1096]
+            - paragraph [ref=e1097]: Butir kasar & tajam. Khusus campuran cor beton mutu tinggi (K-300).
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1099] [cursor=pointer]:
+              - /url: /produk/pasir-beton-truk
+              - generic [ref=e1100]: Spesifikasi & Detail B2B
+              - generic [ref=e1101]: ↗
+          - generic [ref=e1102]:
+            - generic [ref=e1103]:
+              - generic [ref=e1104]: "Harga Eceran:"
+              - generic [ref=e1105]: Rp 1.600.000
+            - generic [ref=e1106]:
+              - generic [ref=e1107]:
+                - generic [ref=e1108]: "Harga Borongan:"
+                - text: Diskon Proyek Pondasi
+              - generic [ref=e1109]:
+                - text: Rp 1.500.000
+                - generic [ref=e1110]: /Truk Bak Kayu
+            - generic [ref=e1111]:
+              - generic [ref=e1112]: "Skema:"
+              - generic [ref=e1113]: Harga Borongan Aktif
+          - generic [ref=e1114]:
+            - generic [ref=e1115]:
+              - generic [ref=e1116]:
+                - button "Kurangi kuantitas" [ref=e1117] [cursor=pointer]
+                - spinbutton [ref=e1119]: "1"
+                - button "Tambah kuantitas" [ref=e1120] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1122] [cursor=pointer]
+            - generic [ref=e1129]:
+              - generic [ref=e1130]:
+                - text: "Subtotal:"
+                - strong [ref=e1131]: Rp 1.500.000
+              - link "Beli via WA" [ref=e1132] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Pasir%20Beton%20Kasar%20(1%20Truk%20Bak%20Kayu)%0A%E2%80%A2%20Jumlah%3A%201%20Truk%20Bak%20Kayu%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A01.500.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1137]:
+        - link "Batu Split Cor (1 Truk Bak Kayu) Batu Hitam Keras Potong -6% Crusher Machine" [ref=e1138] [cursor=pointer]:
+          - /url: /produk/split-cor-truk
+          - img "Batu Split Cor (1 Truk Bak Kayu)" [ref=e1139]
+          - generic [ref=e1140]:
+            - generic [ref=e1141]: Batu Hitam Keras
+            - generic [ref=e1142]: Potong -6%
+          - generic [ref=e1147]: Crusher Machine
+        - generic [ref=e1152]:
+          - generic [ref=e1153]:
+            - generic [ref=e1154]: Batu Pecah Mesin Ukuran 1x2 / 2x3
+            - link [ref=e1155] [cursor=pointer]:
+              - /url: /produk/split-cor-truk
+              - heading "Batu Split Cor (1 Truk Bak Kayu)" [level=3] [ref=e1156]
+            - paragraph [ref=e1157]: Batu pecah mesin 1x2/2x3 bebas abu. Hasil cor padat anti keropos.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1159] [cursor=pointer]:
+              - /url: /produk/split-cor-truk
+              - generic [ref=e1160]: Spesifikasi & Detail B2B
+              - generic [ref=e1161]: ↗
+          - generic [ref=e1162]:
+            - generic [ref=e1163]:
+              - generic [ref=e1164]: "Harga Eceran:"
+              - generic [ref=e1165]: Rp 1.600.000
+            - generic [ref=e1166]:
+              - generic [ref=e1167]:
+                - generic [ref=e1168]: "Harga Borongan:"
+                - text: Harga Borongan Volume
+              - generic [ref=e1169]:
+                - text: Rp 1.500.000
+                - generic [ref=e1170]: /Truk Bak Kayu
+            - generic [ref=e1171]:
+              - generic [ref=e1172]: "Skema:"
+              - generic [ref=e1173]: Harga Borongan Aktif
+          - generic [ref=e1174]:
+            - generic [ref=e1175]:
+              - generic [ref=e1176]:
+                - button "Kurangi kuantitas" [ref=e1177] [cursor=pointer]
+                - spinbutton [ref=e1179]: "1"
+                - button "Tambah kuantitas" [ref=e1180] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1182] [cursor=pointer]
+            - generic [ref=e1189]:
+              - generic [ref=e1190]:
+                - text: "Subtotal:"
+                - strong [ref=e1191]: Rp 1.500.000
+              - link "Beli via WA" [ref=e1192] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Batu%20Split%20Cor%20(1%20Truk%20Bak%20Kayu)%0A%E2%80%A2%20Jumlah%3A%201%20Truk%20Bak%20Kayu%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A01.500.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1197]:
+        - link "Batu Belah Pondasi (1 Truk Bak Kayu) Pondasi Rumah Kokoh Potong -7% Batu Keras Alam" [ref=e1198] [cursor=pointer]:
+          - /url: /produk/batu-belah-truk
+          - img "Batu Belah Pondasi (1 Truk Bak Kayu)" [ref=e1199]
+          - generic [ref=e1200]:
+            - generic [ref=e1201]: Pondasi Rumah Kokoh
+            - generic [ref=e1202]: Potong -7%
+          - generic [ref=e1207]: Batu Keras Alam
+        - generic [ref=e1212]:
+          - generic [ref=e1213]:
+            - generic [ref=e1214]: Batu Belah Gunung Kali Pondasi
+            - link [ref=e1215] [cursor=pointer]:
+              - /url: /produk/batu-belah-truk
+              - heading "Batu Belah Pondasi (1 Truk Bak Kayu)" [level=3] [ref=e1216]
+            - paragraph [ref=e1217]: Batu gunung/kali padat untuk pondasi tapak dan dinding penahan tanah.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1219] [cursor=pointer]:
+              - /url: /produk/batu-belah-truk
+              - generic [ref=e1220]: Spesifikasi & Detail B2B
+              - generic [ref=e1221]: ↗
+          - generic [ref=e1222]:
+            - generic [ref=e1223]:
+              - generic [ref=e1224]: "Harga Eceran:"
+              - generic [ref=e1225]: Rp 1.450.000
+            - generic [ref=e1226]:
+              - generic [ref=e1227]:
+                - generic [ref=e1228]: "Harga Borongan:"
+                - text: Langsung Kirim ke Lokasi
+              - generic [ref=e1229]:
+                - text: Rp 1.350.000
+                - generic [ref=e1230]: /Truk Bak Kayu
+            - generic [ref=e1231]:
+              - generic [ref=e1232]: "Skema:"
+              - generic [ref=e1233]: Harga Borongan Aktif
+          - generic [ref=e1234]:
+            - generic [ref=e1235]:
+              - generic [ref=e1236]:
+                - button "Kurangi kuantitas" [ref=e1237] [cursor=pointer]
+                - spinbutton [ref=e1239]: "1"
+                - button "Tambah kuantitas" [ref=e1240] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1242] [cursor=pointer]
+            - generic [ref=e1249]:
+              - generic [ref=e1250]:
+                - text: "Subtotal:"
+                - strong [ref=e1251]: Rp 1.350.000
+              - link "Beli via WA" [ref=e1252] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Batu%20Belah%20Pondasi%20(1%20Truk%20Bak%20Kayu)%0A%E2%80%A2%20Jumlah%3A%201%20Truk%20Bak%20Kayu%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A01.350.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1257]:
+        - link "Baja Ringan C75 x 0.75 (E) Anti Karat Zincalume Potong -6% SNI 8399:2017" [ref=e1258] [cursor=pointer]:
+          - /url: /produk/baja-ringan-c75-075e
+          - img "Baja Ringan C75 x 0.75 (E)" [ref=e1259]
+          - generic [ref=e1260]:
+            - generic [ref=e1261]: Anti Karat Zincalume
+            - generic [ref=e1262]: Potong -6%
+          - generic [ref=e1267]: SNI 8399:2017
+        - generic [ref=e1272]:
+          - generic [ref=e1273]:
+            - generic [ref=e1274]: Truss Rangka Atap Baja Ringan SNI
+            - link [ref=e1275] [cursor=pointer]:
+              - /url: /produk/baja-ringan-c75-075e
+              - heading "Baja Ringan C75 x 0.75 (E)" [level=3] [ref=e1276]
+            - paragraph [ref=e1277]: Kanal C galvalum 0.75mm anti karat. Kokoh untuk rangka atap genteng.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1279] [cursor=pointer]:
+              - /url: /produk/baja-ringan-c75-075e
+              - generic [ref=e1280]: Spesifikasi & Detail B2B
+              - generic [ref=e1281]: ↗
+          - generic [ref=e1282]:
+            - generic [ref=e1283]:
+              - generic [ref=e1284]: "Harga Eceran:"
+              - generic [ref=e1285]: Rp 80.000
+            - generic [ref=e1286]:
+              - generic [ref=e1287]:
+                - generic [ref=e1288]: "Harga Borongan:"
+                - text: Pemesanan Banyak Diskon Khusus
+              - generic [ref=e1289]:
+                - text: Rp 75.000
+                - generic [ref=e1290]: /Batang (6m)
+            - generic [ref=e1291]:
+              - generic [ref=e1292]: "Skema:"
+              - generic [ref=e1293]: Harga Borongan Aktif
+          - generic [ref=e1294]:
+            - generic [ref=e1295]:
+              - generic [ref=e1296]:
+                - button "Kurangi kuantitas" [ref=e1297] [cursor=pointer]
+                - spinbutton [ref=e1299]: "1"
+                - button "Tambah kuantitas" [ref=e1300] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1302] [cursor=pointer]
+            - generic [ref=e1309]:
+              - generic [ref=e1310]:
+                - text: "Subtotal:"
+                - strong [ref=e1311]: Rp 75.000
+              - link "Beli via WA" [ref=e1312] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Baja%20Ringan%20C75%20x%200.75%20(E)%0A%E2%80%A2%20Jumlah%3A%201%20Batang%20(6m)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A075.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1317]:
+        - link "Besi Wiremesh M8 SNI Tegangan Tarik Tinggi Potong -6% SNI 07-0663-1995" [ref=e1318] [cursor=pointer]:
+          - /url: /produk/wiremesh-m8-lembar
+          - img "Besi Wiremesh M8 SNI" [ref=e1319]
+          - generic [ref=e1320]:
+            - generic [ref=e1321]: Tegangan Tarik Tinggi
+            - generic [ref=e1322]: Potong -6%
+          - generic [ref=e1327]: SNI 07-0663-1995
+        - generic [ref=e1332]:
+          - generic [ref=e1333]:
+            - generic [ref=e1334]: Jaring Baja Las Ulir 2.1 x 5.4 Meter
+            - link [ref=e1335] [cursor=pointer]:
+              - /url: /produk/wiremesh-m8-lembar
+              - heading "Besi Wiremesh M8 SNI" [level=3] [ref=e1336]
+            - paragraph [ref=e1337]: Jaring baja las otomatis untuk cor pelat lantai, dak, dan jalan beton.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1339] [cursor=pointer]:
+              - /url: /produk/wiremesh-m8-lembar
+              - generic [ref=e1340]: Spesifikasi & Detail B2B
+              - generic [ref=e1341]: ↗
+          - generic [ref=e1342]:
+            - generic [ref=e1343]:
+              - generic [ref=e1344]: "Harga Eceran:"
+              - generic [ref=e1345]: Rp 575.500
+            - generic [ref=e1346]:
+              - generic [ref=e1347]:
+                - generic [ref=e1348]: "Harga Borongan:"
+                - text: Min. 10 Lembar (Diskon Proyek)
+              - generic [ref=e1349]:
+                - text: Rp 540.000
+                - generic [ref=e1350]: /Lembar
+            - generic [ref=e1351]:
+              - generic [ref=e1352]: "Skema:"
+              - generic [ref=e1353]: Harga Borongan Aktif
+          - generic [ref=e1354]:
+            - generic [ref=e1355]:
+              - generic [ref=e1356]:
+                - button "Kurangi kuantitas" [ref=e1357] [cursor=pointer]
+                - spinbutton [ref=e1359]: "1"
+                - button "Tambah kuantitas" [ref=e1360] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1362] [cursor=pointer]
+            - generic [ref=e1369]:
+              - generic [ref=e1370]:
+                - text: "Subtotal:"
+                - strong [ref=e1371]: Rp 540.000
+              - link "Beli via WA" [ref=e1372] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Wiremesh%20M8%20SNI%0A%E2%80%A2%20Jumlah%3A%201%20Lembar%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0540.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1377]:
+        - link "Besi Wiremesh M6 SNI Praktis & Cepat Potong -6% SNI Resmi" [ref=e1378] [cursor=pointer]:
+          - /url: /produk/wiremesh-m6-lembar
+          - img "Besi Wiremesh M6 SNI" [ref=e1379]
+          - generic [ref=e1380]:
+            - generic [ref=e1381]: Praktis & Cepat
+            - generic [ref=e1382]: Potong -6%
+          - generic [ref=e1387]: SNI Resmi
+        - generic [ref=e1392]:
+          - generic [ref=e1393]:
+            - generic [ref=e1394]: Jaring Baja Las Ulir 2.1 x 5.4 Meter
+            - link [ref=e1395] [cursor=pointer]:
+              - /url: /produk/wiremesh-m6-lembar
+              - heading "Besi Wiremesh M6 SNI" [level=3] [ref=e1396]
+            - paragraph [ref=e1397]: Jaring baja las otomatis untuk cor pelat lantai, dak, dan jalan beton.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1399] [cursor=pointer]:
+              - /url: /produk/wiremesh-m6-lembar
+              - generic [ref=e1400]: Spesifikasi & Detail B2B
+              - generic [ref=e1401]: ↗
+          - generic [ref=e1402]:
+            - generic [ref=e1403]:
+              - generic [ref=e1404]: "Harga Eceran:"
+              - generic [ref=e1405]: Rp 299.000
+            - generic [ref=e1406]:
+              - generic [ref=e1407]:
+                - generic [ref=e1408]: "Harga Borongan:"
+                - text: Pesan Banyak Harga Dikurangi
+              - generic [ref=e1409]:
+                - text: Rp 280.000
+                - generic [ref=e1410]: /Lembar
+            - generic [ref=e1411]:
+              - generic [ref=e1412]: "Skema:"
+              - generic [ref=e1413]: Harga Borongan Aktif
+          - generic [ref=e1414]:
+            - generic [ref=e1415]:
+              - generic [ref=e1416]:
+                - button "Kurangi kuantitas" [ref=e1417] [cursor=pointer]
+                - spinbutton [ref=e1419]: "1"
+                - button "Tambah kuantitas" [ref=e1420] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1422] [cursor=pointer]
+            - generic [ref=e1429]:
+              - generic [ref=e1430]:
+                - text: "Subtotal:"
+                - strong [ref=e1431]: Rp 280.000
+              - link "Beli via WA" [ref=e1432] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Besi%20Wiremesh%20M6%20SNI%0A%E2%80%A2%20Jumlah%3A%201%20Lembar%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0280.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1437]:
+        - link "Bondeck Cor 0.70mm x 1m x 6m Hemat Waktu & Perancah Potong -5% Baja Galvanis Mutu Tinggi" [ref=e1438] [cursor=pointer]:
+          - /url: /produk/bondeck-070
+          - img "Bondeck Cor 0.70mm x 1m x 6m" [ref=e1439]
+          - generic [ref=e1440]:
+            - generic [ref=e1441]: Hemat Waktu & Perancah
+            - generic [ref=e1442]: Potong -5%
+          - generic [ref=e1447]: Baja Galvanis Mutu Tinggi
+        - generic [ref=e1452]:
+          - generic [ref=e1453]:
+            - generic [ref=e1454]: Plat Lantai Baja Pengganti Bekisting
+            - link [ref=e1455] [cursor=pointer]:
+              - /url: /produk/bondeck-070
+              - heading "Bondeck Cor 0.70mm x 1m x 6m" [level=3] [ref=e1456]
+            - paragraph [ref=e1457]: Plat baja pengganti bekisting triplek. Cor lebih hemat dan cepat.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1459] [cursor=pointer]:
+              - /url: /produk/bondeck-070
+              - generic [ref=e1460]: Spesifikasi & Detail B2B
+              - generic [ref=e1461]: ↗
+          - generic [ref=e1462]:
+            - generic [ref=e1463]:
+              - generic [ref=e1464]: "Harga Eceran:"
+              - generic [ref=e1465]: Rp 110.450
+            - generic [ref=e1466]:
+              - generic [ref=e1467]:
+                - generic [ref=e1468]: "Harga Borongan:"
+                - text: Ukuran Lain +1000/m
+              - generic [ref=e1469]:
+                - text: Rp 105.000
+                - generic [ref=e1470]: /Meter
+            - generic [ref=e1471]:
+              - generic [ref=e1472]: "Skema:"
+              - generic [ref=e1473]: Harga Borongan Aktif
+          - generic [ref=e1474]:
+            - generic [ref=e1475]:
+              - generic [ref=e1476]:
+                - button "Kurangi kuantitas" [ref=e1477] [cursor=pointer]
+                - spinbutton [ref=e1479]: "1"
+                - button "Tambah kuantitas" [ref=e1480] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1482] [cursor=pointer]
+            - generic [ref=e1489]:
+              - generic [ref=e1490]:
+                - text: "Subtotal:"
+                - strong [ref=e1491]: Rp 105.000
+              - link "Beli via WA" [ref=e1492] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Bondeck%20Cor%200.70mm%20x%201m%20x%206m%0A%E2%80%A2%20Jumlah%3A%201%20Meter%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0105.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1497]:
+        - link "Spandeck Zincalume 0.35 x 1m x 6m Tahan Cuaca Panas & Hujan Potong -6% Zincalume Coating" [ref=e1498] [cursor=pointer]:
+          - /url: /produk/spandeck-zincalume
+          - img "Spandeck Zincalume 0.35 x 1m x 6m" [ref=e1499]
+          - generic [ref=e1500]:
+            - generic [ref=e1501]: Tahan Cuaca Panas & Hujan
+            - generic [ref=e1502]: Potong -6%
+          - generic [ref=e1507]: Zincalume Coating
+        - generic [ref=e1512]:
+          - generic [ref=e1513]:
+            - generic [ref=e1514]: Atap Gelombang Tahan Karat & Bocor
+            - link [ref=e1515] [cursor=pointer]:
+              - /url: /produk/spandeck-zincalume
+              - heading "Spandeck Zincalume 0.35 x 1m x 6m" [level=3] [ref=e1516]
+            - paragraph [ref=e1517]: Atap gelombang anti karat untuk gudang, pabrik, dan kanopi.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1519] [cursor=pointer]:
+              - /url: /produk/spandeck-zincalume
+              - generic [ref=e1520]: Spesifikasi & Detail B2B
+              - generic [ref=e1521]: ↗
+          - generic [ref=e1522]:
+            - generic [ref=e1523]:
+              - generic [ref=e1524]: "Harga Eceran:"
+              - generic [ref=e1525]: Rp 50.500
+            - generic [ref=e1526]:
+              - generic [ref=e1527]:
+                - generic [ref=e1528]: "Harga Borongan:"
+                - text: Diskon Borongan Kanopi/Pabrik
+              - generic [ref=e1529]:
+                - text: Rp 47.500
+                - generic [ref=e1530]: /Meter
+            - generic [ref=e1531]:
+              - generic [ref=e1532]: "Skema:"
+              - generic [ref=e1533]: Harga Borongan Aktif
+          - generic [ref=e1534]:
+            - generic [ref=e1535]:
+              - generic [ref=e1536]:
+                - button "Kurangi kuantitas" [ref=e1537] [cursor=pointer]
+                - spinbutton [ref=e1539]: "1"
+                - button "Tambah kuantitas" [ref=e1540] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1542] [cursor=pointer]
+            - generic [ref=e1549]:
+              - generic [ref=e1550]:
+                - text: "Subtotal:"
+                - strong [ref=e1551]: Rp 47.500
+              - link "Beli via WA" [ref=e1552] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Spandeck%20Zincalume%200.35%20x%201m%20x%206m%0A%E2%80%A2%20Jumlah%3A%201%20Meter%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A047.500%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1557]:
+        - link "Bata Merah Bakar Berkualitas Pembakaran Matang Merata Potong -6% Alami Tradisional Kuat" [ref=e1558] [cursor=pointer]:
+          - /url: /produk/bata-merah-leles
+          - img "Bata Merah Bakar Berkualitas" [ref=e1559]
+          - generic [ref=e1560]:
+            - generic [ref=e1561]: Pembakaran Matang Merata
+            - generic [ref=e1562]: Potong -6%
+          - generic [ref=e1567]: Alami Tradisional Kuat
+        - generic [ref=e1572]:
+          - generic [ref=e1573]:
+            - generic [ref=e1574]: Bata Tanah Liat Matang Pembakaran Kayu
+            - link [ref=e1575] [cursor=pointer]:
+              - /url: /produk/bata-merah-leles
+              - heading "Bata Merah Bakar Berkualitas" [level=3] [ref=e1576]
+            - paragraph [ref=e1577]: Pembakaran kayu matang merata. Padat, presisi, dan tidak mudah patah.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1579] [cursor=pointer]:
+              - /url: /produk/bata-merah-leles
+              - generic [ref=e1580]: Spesifikasi & Detail B2B
+              - generic [ref=e1581]: ↗
+          - generic [ref=e1582]:
+            - generic [ref=e1583]:
+              - generic [ref=e1584]: "Harga Eceran:"
+              - generic [ref=e1585]: Rp 690
+            - generic [ref=e1586]:
+              - generic [ref=e1587]:
+                - generic [ref=e1588]: "Harga Borongan:"
+                - text: Minimal 7.000 Pcs (1 Truk)
+              - generic [ref=e1589]:
+                - text: Rp 650
+                - generic [ref=e1590]: /Pcs
+            - generic [ref=e1591]:
+              - generic [ref=e1592]: "Skema:"
+              - generic [ref=e1593]: Harga Borongan Aktif
+          - generic [ref=e1594]:
+            - generic [ref=e1595]:
+              - generic [ref=e1596]:
+                - button "Kurangi kuantitas" [ref=e1597] [cursor=pointer]
+                - spinbutton [ref=e1599]: "1"
+                - button "Tambah kuantitas" [ref=e1600] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1602] [cursor=pointer]
+            - generic [ref=e1609]:
+              - generic [ref=e1610]:
+                - text: "Subtotal:"
+                - strong [ref=e1611]: Rp 650
+              - link "Beli via WA" [ref=e1612] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Bata%20Merah%20Bakar%20Berkualitas%0A%E2%80%A2%20Jumlah%3A%201%20Pcs%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0650%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1617]:
+        - link "Bata Ringan Hebel Platinum Super Paling Ringan & Cepat Potong -6% Standar SNI AAC" [ref=e1618] [cursor=pointer]:
+          - /url: /produk/hebel-platinum
+          - img "Bata Ringan Hebel Platinum Super" [ref=e1619]
+          - generic [ref=e1620]:
+            - generic [ref=e1621]: Paling Ringan & Cepat
+            - generic [ref=e1622]: Potong -6%
+          - generic [ref=e1627]: Standar SNI AAC
+        - generic [ref=e1632]:
+          - generic [ref=e1633]:
+            - generic [ref=e1634]: AAC Block Presisi Tinggi & Kedap Suara
+            - link [ref=e1635] [cursor=pointer]:
+              - /url: /produk/hebel-platinum
+              - heading "Bata Ringan Hebel Platinum Super" [level=3] [ref=e1636]
+            - paragraph [ref=e1637]: Bata ringan AAC presisi. Pemasangan dinding 3x lebih cepat & kedap suara.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1639] [cursor=pointer]:
+              - /url: /produk/hebel-platinum
+              - generic [ref=e1640]: Spesifikasi & Detail B2B
+              - generic [ref=e1641]: ↗
+          - generic [ref=e1642]:
+            - generic [ref=e1643]:
+              - generic [ref=e1644]: "Harga Eceran:"
+              - generic [ref=e1645]: Rp 540.000
+            - generic [ref=e1646]:
+              - generic [ref=e1647]:
+                - generic [ref=e1648]: "Harga Borongan:"
+                - text: Min. 10.8 Kubik (1 DO Truk)
+              - generic [ref=e1649]:
+                - text: Rp 510.000
+                - generic [ref=e1650]: /m³ (Kubik)
+            - generic [ref=e1651]:
+              - generic [ref=e1652]: "Skema:"
+              - generic [ref=e1653]: Harga Borongan Aktif
+          - generic [ref=e1654]:
+            - generic [ref=e1655]:
+              - generic [ref=e1656]:
+                - button "Kurangi kuantitas" [ref=e1657] [cursor=pointer]
+                - spinbutton [ref=e1659]: "1"
+                - button "Tambah kuantitas" [ref=e1660] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1662] [cursor=pointer]
+            - generic [ref=e1669]:
+              - generic [ref=e1670]:
+                - text: "Subtotal:"
+                - strong [ref=e1671]: Rp 510.000
+              - link "Beli via WA" [ref=e1672] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Bata%20Ringan%20Hebel%20Platinum%20Super%0A%E2%80%A2%20Jumlah%3A%201%20m%C2%B3%20(Kubik)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0510.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1677]:
+        - link "Granit Tile Valentino Gress 60x60 Blanco Nano Polished Mewah Potong -6% Export Quality ISO" [ref=e1678] [cursor=pointer]:
+          - /url: /produk/granit-valentino-blanco
+          - img "Granit Tile Valentino Gress 60x60 Blanco" [ref=e1679]
+          - generic [ref=e1680]:
+            - generic [ref=e1681]: Nano Polished Mewah
+            - generic [ref=e1682]: Potong -6%
+          - generic [ref=e1687]: Export Quality ISO
+        - generic [ref=e1692]:
+          - generic [ref=e1693]:
+            - generic [ref=e1694]: Blanco Ivory (Cream Polos Mengkilap)
+            - link [ref=e1695] [cursor=pointer]:
+              - /url: /produk/granit-valentino-blanco
+              - heading "Granit Tile Valentino Gress 60x60 Blanco" [level=3] [ref=e1696]
+            - paragraph [ref=e1697]: Granit cream polos nano-polished. Mengkilap mewah dan tahan noda.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1699] [cursor=pointer]:
+              - /url: /produk/granit-valentino-blanco
+              - generic [ref=e1700]: Spesifikasi & Detail B2B
+              - generic [ref=e1701]: ↗
+          - generic [ref=e1702]:
+            - generic [ref=e1703]:
+              - generic [ref=e1704]: "Harga Eceran:"
+              - generic [ref=e1705]: Rp 100.000
+            - generic [ref=e1706]:
+              - generic [ref=e1707]:
+                - generic [ref=e1708]: "Harga Borongan:"
+                - text: Pesan Banyak Harga Dikurangi
+              - generic [ref=e1709]:
+                - text: Rp 94.000
+                - generic [ref=e1710]: /m² (Dus 1.44m²)
+            - generic [ref=e1711]:
+              - generic [ref=e1712]: "Skema:"
+              - generic [ref=e1713]: Harga Borongan Aktif
+          - generic [ref=e1714]:
+            - generic [ref=e1715]:
+              - generic [ref=e1716]:
+                - button "Kurangi kuantitas" [ref=e1717] [cursor=pointer]
+                - spinbutton [ref=e1719]: "1"
+                - button "Tambah kuantitas" [ref=e1720] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1722] [cursor=pointer]
+            - generic [ref=e1729]:
+              - generic [ref=e1730]:
+                - text: "Subtotal:"
+                - strong [ref=e1731]: Rp 94.000
+              - link "Beli via WA" [ref=e1732] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Granit%20Tile%20Valentino%20Gress%2060x60%20Blanco%0A%E2%80%A2%20Jumlah%3A%201%20m%C2%B2%20(Dus%201.44m%C2%B2)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A094.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1737]:
+        - link "Torn Air Excel 1300 Liter Garansi Resmi Pabrik Potong -5% Food Grade FDA" [ref=e1738] [cursor=pointer]:
+          - /url: /produk/torn-excel-1300
+          - img "Torn Air Excel 1300 Liter" [ref=e1739]
+          - generic [ref=e1740]:
+            - generic [ref=e1741]: Garansi Resmi Pabrik
+            - generic [ref=e1742]: Potong -5%
+          - generic [ref=e1747]: Food Grade FDA
+        - generic [ref=e1752]:
+          - generic [ref=e1753]:
+            - generic [ref=e1754]: Tangki Air Anti Lumut & Tahan Sinar UV
+            - link [ref=e1755] [cursor=pointer]:
+              - /url: /produk/torn-excel-1300
+              - heading "Torn Air Excel 1300 Liter" [level=3] [ref=e1756]
+            - paragraph [ref=e1757]: Tangki air 3 lapis anti lumut & tahan UV. Bergaransi resmi pabrik.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1759] [cursor=pointer]:
+              - /url: /produk/torn-excel-1300
+              - generic [ref=e1760]: Spesifikasi & Detail B2B
+              - generic [ref=e1761]: ↗
+          - generic [ref=e1762]:
+            - generic [ref=e1763]:
+              - generic [ref=e1764]: "Harga Eceran:"
+              - generic [ref=e1765]: Rp 1.710.000
+            - generic [ref=e1766]:
+              - generic [ref=e1767]:
+                - generic [ref=e1768]: "Harga Borongan:"
+                - text: Harga Distributor Resmi
+              - generic [ref=e1769]:
+                - text: Rp 1.620.000
+                - generic [ref=e1770]: /Unit
+            - generic [ref=e1771]:
+              - generic [ref=e1772]: "Skema:"
+              - generic [ref=e1773]: Harga Borongan Aktif
+          - generic [ref=e1774]:
+            - generic [ref=e1775]:
+              - generic [ref=e1776]:
+                - button "Kurangi kuantitas" [ref=e1777] [cursor=pointer]
+                - spinbutton [ref=e1779]: "1"
+                - button "Tambah kuantitas" [ref=e1780] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1782] [cursor=pointer]
+            - generic [ref=e1789]:
+              - generic [ref=e1790]:
+                - text: "Subtotal:"
+                - strong [ref=e1791]: Rp 1.620.000
+              - link "Beli via WA" [ref=e1792] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Torn%20Air%20Excel%201300%20Liter%0A%E2%80%A2%20Jumlah%3A%201%20Unit%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A01.620.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1797]:
+        - link "Kusen Pintu Kayu Berkualitas Kayu Kuat Anti Rayap Potong -6% Pengrajin Terampil" [ref=e1798] [cursor=pointer]:
+          - /url: /produk/kusen-pintu-kayu
+          - img "Kusen Pintu Kayu Berkualitas" [ref=e1799]
+          - generic [ref=e1800]:
+            - generic [ref=e1801]: Kayu Kuat Anti Rayap
+            - generic [ref=e1802]: Potong -6%
+          - generic [ref=e1807]: Pengrajin Terampil
+        - generic [ref=e1812]:
+          - generic [ref=e1813]:
+            - generic [ref=e1814]: Kayu Kering Oven Presisi
+            - link [ref=e1815] [cursor=pointer]:
+              - /url: /produk/kusen-pintu-kayu
+              - heading "Kusen Pintu Kayu Berkualitas" [level=3] [ref=e1816]
+            - paragraph [ref=e1817]: Kayu oven kering anti rayap. Siku presisi, rapi, siap pasang.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1819] [cursor=pointer]:
+              - /url: /produk/kusen-pintu-kayu
+              - generic [ref=e1820]: Spesifikasi & Detail B2B
+              - generic [ref=e1821]: ↗
+          - generic [ref=e1822]:
+            - generic [ref=e1823]:
+              - generic [ref=e1824]: "Harga Eceran:"
+              - generic [ref=e1825]: Rp 250.000
+            - generic [ref=e1826]:
+              - generic [ref=e1827]:
+                - generic [ref=e1828]: "Harga Borongan:"
+                - text: Harga Borongan Kusen
+              - generic [ref=e1829]:
+                - text: Rp 235.000
+                - generic [ref=e1830]: /Unit
+            - generic [ref=e1831]:
+              - generic [ref=e1832]: "Skema:"
+              - generic [ref=e1833]: Harga Borongan Aktif
+          - generic [ref=e1834]:
+            - generic [ref=e1835]:
+              - generic [ref=e1836]:
+                - button "Kurangi kuantitas" [ref=e1837] [cursor=pointer]
+                - spinbutton [ref=e1839]: "1"
+                - button "Tambah kuantitas" [ref=e1840] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1842] [cursor=pointer]
+            - generic [ref=e1849]:
+              - generic [ref=e1850]:
+                - text: "Subtotal:"
+                - strong [ref=e1851]: Rp 235.000
+              - link "Beli via WA" [ref=e1852] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Kusen%20Pintu%20Kayu%20Berkualitas%0A%E2%80%A2%20Jumlah%3A%201%20Unit%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0235.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1857]:
+        - link "Jasa Pengeboran Sumur Air Bersih Layanan Unggulan PT IAP Potong -9% Teknisi Berpengalaman" [ref=e1858] [cursor=pointer]:
+          - /url: /produk/jasa-pengeboran-sumur
+          - img "Jasa Pengeboran Sumur Air Bersih" [ref=e1859]
+          - generic [ref=e1860]:
+            - generic [ref=e1861]: Layanan Unggulan PT IAP
+            - generic [ref=e1862]: Potong -9%
+          - generic [ref=e1867]: Teknisi Berpengalaman
+        - generic [ref=e1872]:
+          - generic [ref=e1873]:
+            - generic [ref=e1874]: Pengeboran Sumur Jetpump & Submersible (Artesis)
+            - link [ref=e1875] [cursor=pointer]:
+              - /url: /produk/jasa-pengeboran-sumur
+              - heading "Jasa Pengeboran Sumur Air Bersih" [level=3] [ref=e1876]
+            - paragraph [ref=e1877]: Bor sumur dalam (30-100m) mesin hidrolik. Garansi air jernih & melimpah.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1879] [cursor=pointer]:
+              - /url: /produk/jasa-pengeboran-sumur
+              - generic [ref=e1880]: Spesifikasi & Detail B2B
+              - generic [ref=e1881]: ↗
+          - generic [ref=e1882]:
+            - generic [ref=e1883]:
+              - generic [ref=e1884]: "Harga Eceran:"
+              - generic [ref=e1885]: Rp 3.500.000
+            - generic [ref=e1886]:
+              - generic [ref=e1887]:
+                - generic [ref=e1888]: "Harga Borongan:"
+                - text: Konsultasi & Survei Gratis
+              - generic [ref=e1889]:
+                - text: Rp 3.200.000
+                - generic [ref=e1890]: /Titik Pekerjaan
+            - generic [ref=e1891]:
+              - generic [ref=e1892]: "Skema:"
+              - generic [ref=e1893]: Harga Borongan Aktif
+          - generic [ref=e1894]:
+            - generic [ref=e1895]:
+              - generic [ref=e1896]:
+                - button "Kurangi kuantitas" [ref=e1897] [cursor=pointer]
+                - spinbutton [ref=e1899]: "1"
+                - button "Tambah kuantitas" [ref=e1900] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1902] [cursor=pointer]
+            - generic [ref=e1909]:
+              - generic [ref=e1910]:
+                - text: "Subtotal:"
+                - strong [ref=e1911]: Rp 3.200.000
+              - link "Beli via WA" [ref=e1912] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Jasa%20Pengeboran%20Sumur%20Air%20Bersih%0A%E2%80%A2%20Jumlah%3A%201%20Titik%20Pekerjaan%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A03.200.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1917]:
+        - link "Jasa Boga & Catering Karyawan / Event Higienis & Halal Resmi Potong -12% Dinkes & Halal LPPOM" [ref=e1918] [cursor=pointer]:
+          - /url: /produk/jasa-boga-catering
+          - img "Jasa Boga & Catering Karyawan / Event" [ref=e1919]
+          - generic [ref=e1920]:
+            - generic [ref=e1921]: Higienis & Halal Resmi
+            - generic [ref=e1922]: Potong -12%
+          - generic [ref=e1927]: Dinkes & Halal LPPOM
+        - generic [ref=e1932]:
+          - generic [ref=e1933]:
+            - generic [ref=e1934]: Penyediaan Nasi Box & Prasmanan Proyek/Kantor
+            - link [ref=e1935] [cursor=pointer]:
+              - /url: /produk/jasa-boga-catering
+              - heading "Jasa Boga & Catering Karyawan / Event" [level=3] [ref=e1936]
+            - paragraph [ref=e1937]: Nasi box & prasmanan harian untuk pekerja proyek/kantor. Halal & higienis.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1939] [cursor=pointer]:
+              - /url: /produk/jasa-boga-catering
+              - generic [ref=e1940]: Spesifikasi & Detail B2B
+              - generic [ref=e1941]: ↗
+          - generic [ref=e1942]:
+            - generic [ref=e1943]:
+              - generic [ref=e1944]: "Harga Eceran:"
+              - generic [ref=e1945]: Rp 25.000
+            - generic [ref=e1946]:
+              - generic [ref=e1947]:
+                - generic [ref=e1948]: "Harga Borongan:"
+                - text: Kontrak Rutin Harian/Bulanan
+              - generic [ref=e1949]:
+                - text: Rp 22.000
+                - generic [ref=e1950]: /Porsi (Box)
+            - generic [ref=e1951]:
+              - generic [ref=e1952]: "Skema:"
+              - generic [ref=e1953]: Harga Borongan Aktif
+          - generic [ref=e1954]:
+            - generic [ref=e1955]:
+              - generic [ref=e1956]:
+                - button "Kurangi kuantitas" [ref=e1957] [cursor=pointer]
+                - spinbutton [ref=e1959]: "1"
+                - button "Tambah kuantitas" [ref=e1960] [cursor=pointer]
+              - button "+ Keranjang" [ref=e1962] [cursor=pointer]
+            - generic [ref=e1969]:
+              - generic [ref=e1970]:
+                - text: "Subtotal:"
+                - strong [ref=e1971]: Rp 22.000
+              - link "Beli via WA" [ref=e1972] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Jasa%20Boga%20%26%20Catering%20Karyawan%20%2F%20Event%0A%E2%80%A2%20Jumlah%3A%201%20Porsi%20(Box)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A022.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+      - generic [ref=e1977]:
+        - link "Pupuk & Agro Kimia Pertanian Lembang Asli & Terdaftar Kementan Potong -8% Izin Edar Resmi" [ref=e1978] [cursor=pointer]:
+          - /url: /produk/pupuk-agro-kimia
+          - img "Pupuk & Agro Kimia Pertanian Lembang" [ref=e1979]
+          - generic [ref=e1980]:
+            - generic [ref=e1981]: Asli & Terdaftar Kementan
+            - generic [ref=e1982]: Potong -8%
+          - generic [ref=e1987]: Izin Edar Resmi
+        - generic [ref=e1992]:
+          - generic [ref=e1993]:
+            - generic [ref=e1994]: Pupuk Organik & Kimia Nutrisi Tanaman
+            - link [ref=e1995] [cursor=pointer]:
+              - /url: /produk/pupuk-agro-kimia
+              - heading "Pupuk & Agro Kimia Pertanian Lembang" [level=3] [ref=e1996]
+            - paragraph [ref=e1997]: Pupuk resmi Kementan untuk hasil panen sayur & tani maksimal.
+            - link "Spesifikasi & Detail B2B ↗" [ref=e1999] [cursor=pointer]:
+              - /url: /produk/pupuk-agro-kimia
+              - generic [ref=e2000]: Spesifikasi & Detail B2B
+              - generic [ref=e2001]: ↗
+          - generic [ref=e2002]:
+            - generic [ref=e2003]:
+              - generic [ref=e2004]: "Harga Eceran:"
+              - generic [ref=e2005]: Rp 180.000
+            - generic [ref=e2006]:
+              - generic [ref=e2007]:
+                - generic [ref=e2008]: "Harga Borongan:"
+                - text: Pemasok Kelompok Tani
+              - generic [ref=e2009]:
+                - text: Rp 165.000
+                - generic [ref=e2010]: /Karung (50kg)
+            - generic [ref=e2011]:
+              - generic [ref=e2012]: "Skema:"
+              - generic [ref=e2013]: Harga Borongan Aktif
+          - generic [ref=e2014]:
+            - generic [ref=e2015]:
+              - generic [ref=e2016]:
+                - button "Kurangi kuantitas" [ref=e2017] [cursor=pointer]
+                - spinbutton [ref=e2019]: "1"
+                - button "Tambah kuantitas" [ref=e2020] [cursor=pointer]
+              - button "+ Keranjang" [ref=e2022] [cursor=pointer]
+            - generic [ref=e2029]:
+              - generic [ref=e2030]:
+                - text: "Subtotal:"
+                - strong [ref=e2031]: Rp 165.000
+              - link "Beli via WA" [ref=e2032] [cursor=pointer]:
+                - /url: https://wa.me/6285265458819?text=Halo%20PT%20IHSAN%20ABDUL%20PATAH%20(PT.%20IAP)%2C%0ASaya%20tertarik%20memesan%20material%20berikut%3A%0A%E2%80%A2%20Produk%3A%20Pupuk%20%26%20Agro%20Kimia%20Pertanian%20Lembang%0A%E2%80%A2%20Jumlah%3A%201%20Karung%20(50kg)%0A%E2%80%A2%20Skema%3A%20Harga%20Borongan%2FGrosir%0A%E2%80%A2%20Estimasi%20Total%3A%20Rp%C2%A0165.000%0A%0AMohon%20info%20ketersediaan%20stok%20%26%20jadwal%20pengiriman%20armada.%20Terima%20kasih.
+    - generic [ref=e2036]:
+      - generic [ref=e2037]:
+        - generic [ref=e2038]: Pemesanan Khusus & Proyek
+        - heading "Punya RAB Proyek Sendiri?" [level=3] [ref=e2039]
+        - paragraph [ref=e2040]: Kirim daftar belanja Anda ke WhatsApp. Dapatkan hitungan diskon borongan dalam 5 menit!
+      - link "Kirim RAB via WA" [ref=e2041] [cursor=pointer]:
+        - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+  - generic [ref=e2046]:
+    - generic [ref=e2047]:
+      - generic [ref=e2048]: Kalkulator Rute & Tarif
+      - heading "Cek Ongkir Armada Proyek" [level=2] [ref=e2052]
+      - paragraph [ref=e2053]: Pilih lokasi proyek untuk melihat estimasi ongkos kirim Dump Truck atau kargo.
+    - generic [ref=e2055]:
+      - generic [ref=e2056]:
+        - generic [ref=e2057]:
+          - generic [ref=e2058]: "Pilih Wilayah Proyek:"
+          - combobox [ref=e2064] [cursor=pointer]:
+            - option "Kecamatan Lembang & Desa Wangunsari (Depo Pusat Jl. Lulurung II)" [selected]
+            - option "Kota Bandung & Cimahi (Setiabudi, Dago, Sukajadi, Pasteur)"
+            - option "Padalarang & Batujajar (Kawasan Industri Bandung Barat)"
+            - option "Soreang & Banjaran (Kabupaten Bandung Selatan)"
+            - option "Wilayah Jawa Barat & Pengiriman Seluruh Indonesia"
+        - generic [ref=e2065]:
+          - generic [ref=e2066]: "Pilihan Armada Pengiriman:"
+          - generic [ref=e2067]:
+            - generic [ref=e2068] [cursor=pointer]:
+              - generic [ref=e2069]:
+                - generic [ref=e2070]: Armada Truk IAP
+                - generic [ref=e2077]: Bisa COD
+              - generic [ref=e2078]: Rp 80.000
+              - generic [ref=e2079]: Est. Hari Ini, Siap Bongkar
+            - generic [ref=e2084] [cursor=pointer]:
+              - generic [ref=e2085]:
+                - generic [ref=e2086]: Ekspedisi Kargo
+                - generic [ref=e2098]: Luar Kota
+              - generic [ref=e2099]: Rp 150.000
+              - generic [ref=e2100]: Est. 1-2 Jam Sampai
+      - generic [ref=e2105]:
+        - generic [ref=e2106]:
+          - generic [ref=e2107]: "Depo Asal:"
+          - generic [ref=e2108]: Lembang, Bandung Barat
+        - generic [ref=e2109]:
+          - generic [ref=e2110]:
+            - generic [ref=e2111]: "Jarak Tempuh:"
+            - generic [ref=e2112]: 2.5 km
+          - generic [ref=e2113]:
+            - generic [ref=e2114]: "Estimasi Tiba:"
+            - generic [ref=e2115]: Est. Hari Ini, Siap Bongkar
+          - generic [ref=e2116]:
+            - generic [ref=e2117]: "Biaya Pengiriman:"
+            - generic [ref=e2118]: Rp 80.000
+        - generic [ref=e2119]:
+          - button "Lacak Posisi Truk" [ref=e2120] [cursor=pointer]
+          - link "Pesan Truk via WhatsApp" [ref=e2126] [cursor=pointer]:
+            - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+  - generic [ref=e2130]:
+    - generic [ref=e2131]:
+      - generic [ref=e2132]: Alur Pemesanan & Pengiriman
+      - 'heading "Transparan: Dari Faktur hingga Bayar di Lokasi" [level=2] [ref=e2139]'
+      - paragraph [ref=e2140]: Prosedur resmi untuk mandor, kontraktor, dan pemilik bangunan.
+    - generic [ref=e2141]:
+      - generic [ref=e2142]:
+        - generic [ref=e2143]:
+          - generic [ref=e2144]:
+            - generic [ref=e2145]:
+              - text: "Tahap 1: Pemesanan"
+              - heading "Terbitkan Faktur Otomatis" [level=3] [ref=e2146]
+            - generic [ref=e2147]: Diskon Grosir
+          - generic [ref=e2148]:
+            - generic [ref=e2149]:
+              - generic [ref=e2150]: Spesimen Faktur Proyek
+              - generic [ref=e2151]: "PT IAP : Lembang"
+            - generic [ref=e2152]:
+              - generic [ref=e2153]:
+                - generic [ref=e2154]: 50x Besi Beton Full SNI 10mm
+                - generic [ref=e2155]: Rp 3.600.000
+              - generic [ref=e2156]:
+                - generic [ref=e2157]: 40x Semen Padang 50kg PCC
+                - generic [ref=e2158]: Rp 2.520.000
+              - generic [ref=e2159]:
+                - generic [ref=e2160]: 1x Pasir Pasang Super (1 Truk)
+                - generic [ref=e2161]: Rp 1.650.000
+              - generic [ref=e2162]:
+                - generic [ref=e2163]: "Potongan Borongan:"
+                - generic [ref=e2164]: "-Rp 610.000"
+          - paragraph [ref=e2165]: Pilih material dari katalog atau kirim daftar RAB Anda. Faktur resmi dan Surat Jalan terbit seketika.
+        - button "Lihat Keranjang" [ref=e2167] [cursor=pointer]
+      - generic [ref=e2171]:
+        - generic [ref=e2172]:
+          - generic [ref=e2173]:
+            - generic [ref=e2174]:
+              - text: "Tahap 2: Pengiriman"
+              - heading "Armada Berangkat, Bayar COD di Proyek" [level=3] [ref=e2175]
+            - generic [ref=e2176]: Aman & Teruji
+          - generic [ref=e2177]:
+            - img "Armada Pengiriman PT IAP Lembang" [ref=e2178]
+            - generic [ref=e2180]:
+              - paragraph [ref=e2181]: "Depo Asal: Jl. Lulurung II, Wangunsari, Lembang"
+              - paragraph [ref=e2182]: Surat Jalan & Sertifikat SNI disertakan saat armada tiba.
+          - generic [ref=e2183]:
+            - generic [ref=e2184]: Mandor memeriksa toleransi besi dan volume pasir di titik bongkar.
+            - generic [ref=e2189]: Pelunasan tunai COD atau transfer dilakukan setelah fisik material sesuai.
+        - link "Konsultasi Pengiriman" [ref=e2195] [cursor=pointer]:
+          - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+  - contentinfo [ref=e2199]:
+    - generic [ref=e2200]:
+      - generic [ref=e2201]:
+        - generic [ref=e2202]:
+          - generic [ref=e2203]:
+            - img "Logo PT IHSAN ABDUL PATAH" [ref=e2207]
+            - generic [ref=e2208]:
+              - generic [ref=e2209]: PT IHSAN ABDUL PATAH
+              - generic [ref=e2210]: PT. IAP • Perdagangan Umum & Jasa
+          - paragraph [ref=e2211]: “Perusahaan Perdagangan Umum dan Jasa dengan Harga Murah, Mudah, dan Kualitas Terpercaya”. Melayani pengadaan material proyek konstruksi, suplier grosir, dan pengeboran sumur air bersih dengan integritas terpercaya.
+          - generic [ref=e2212]:
+            - generic [ref=e2213]: Kualitas Terpercaya & Jaminan Mutu Full SNI
+            - paragraph [ref=e2218]: Dilengkapi Surat Jalan resmi, nota tagihan BAST, dan sistem pembayaran COD di proyek.
+          - button "Lihat Profil PT, Legalitas & Visi Misi" [ref=e2219] [cursor=pointer]
+        - generic [ref=e2225]:
+          - generic [ref=e2226]:
+            - heading "9 Lini Produk & Jasa Resmi" [level=4] [ref=e2227]
+            - generic [ref=e2232]: Sesuai Akta Notaris
+          - generic [ref=e2233]:
+            - generic [ref=e2236]:
+              - strong [ref=e2237]: Material Bangunan
+              - text: Besi, semen, pasir & baja
+            - generic [ref=e2240]:
+              - strong [ref=e2241]: Pengeboran Sumur
+              - text: Sumur air bersih geolistrik
+            - generic [ref=e2244]:
+              - strong [ref=e2245]: Jasa Boga / Katering
+              - text: Konsumsi proyek & kantor
+            - generic [ref=e2248]:
+              - strong [ref=e2249]: Pupuk & Agro Pertanian
+              - text: Agro kimia & pupuk organik
+            - generic [ref=e2252]:
+              - strong [ref=e2253]: Sayur & Buah Segar
+              - text: Hasil bumi segar Lembang
+            - generic [ref=e2256]:
+              - strong [ref=e2257]: Alat Tulis Kantor (ATK)
+              - text: Perlengkapan gambar teknik
+            - generic [ref=e2260]:
+              - strong [ref=e2261]: Alat Lab & Farmasi
+              - text: Peralatan instrumen lab
+            - generic [ref=e2264]:
+              - strong [ref=e2265]: Obat & Kesehatan
+              - text: Produk medis & obat resmi
+            - generic [ref=e2268]:
+              - strong [ref=e2269]: Pakaian & Seragam Kerja
+              - text: APD keselamatan kerja proyek & seragam korporat
+        - generic [ref=e2270]:
+          - heading "Kantor Pusat & Depo" [level=4] [ref=e2271]
+          - generic [ref=e2276]:
+            - paragraph [ref=e2277]: Jl. Lulurung II, Kp. Cijengkol RT/RW 001/006, Desa Wangunsari, Kecamatan Lembang, Kabupaten Bandung Barat, Jawa Barat 40391
+            - generic [ref=e2278]:
+              - generic [ref=e2279]: "Jangkauan Armada Pengiriman:"
+              - paragraph [ref=e2280]: Lembang, Kota Bandung, Cimahi, Padalarang, Batujajar, Soreang, hingga seluruh Jawa Barat & Kargo.
+            - generic [ref=e2281]:
+              - generic [ref=e2282]: "Hotline & WhatsApp:"
+              - generic [ref=e2283]:
+                - link "0852 6545 8819" [ref=e2284] [cursor=pointer]:
+                  - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+                - link "0852 2257 9391" [ref=e2288] [cursor=pointer]:
+                  - /url: https://wa.me/6285222579391?text=Halo%20PT%20IAP%2C%20saya%20ingin%20minta%20penawaran%20harga%20proyek
+            - link "Konsultasi WhatsApp" [ref=e2293] [cursor=pointer]:
+              - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa
+      - generic [ref=e2297]:
+        - generic [ref=e2298]: © 2026 PT IHSAN ABDUL PATAH. All rights reserved.
+        - generic [ref=e2299]:
+          - generic [ref=e2300] [cursor=pointer]: Syarat & Ketentuan
+          - generic [ref=e2301] [cursor=pointer]: SOP Pengantaran Truk
+          - generic [ref=e2302] [cursor=pointer]: Kebijakan Privasi
+  - link "Chat Tim Penjualan" [ref=e2304] [cursor=pointer]:
+    - /url: https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa

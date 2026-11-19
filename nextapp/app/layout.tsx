@@ -33,10 +33,20 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <head>
-        <meta name="theme-color" content="#032417" />
+        <meta name="theme-color" content="#291C0E" />
+        {/* Satoshi dari Fontshare – geometric sans terbaik untuk Apple-style UI */}
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800,900&display=swap"
+          rel="stylesheet"
+        />
+        {/* Inter dari Google Fonts – body text tertajam */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&display=swap"
+          rel="stylesheet"
+        />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="https://cdn.tailwindcss.com"></script>
@@ -47,43 +57,87 @@ export default function RootLayout({
                 theme: {
                   extend: {
                     fontFamily: {
-                      sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-                      heading: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-                      display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                      /* Inter – body, UI labels, micro-copy */
+                      sans: ['"Inter"', '"SF Pro Text"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                      /* Satoshi – heading, display, wordmarks */
+                      heading: ['"Satoshi"', '"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                      display: ['"Satoshi"', '"SF Pro Display"', 'sans-serif'],
                     },
                     colors: {
+                      /* Palet Standar Resmi Uxintace */
+                      espresso: {
+                        DEFAULT: '#291C0E',
+                        light: '#423120',
+                        dark: '#1b1208',
+                      },
+                      chestnut: {
+                        DEFAULT: '#6E473B',
+                        hover: '#58372d',
+                        dark: '#3f251c',
+                        light: '#865b4e',
+                        subtle: '#f4ede9',
+                      },
+                      taupe: {
+                        DEFAULT: '#A78D78',
+                        light: '#cfbeaf',
+                        subtle: '#eee7e0',
+                        border: '#BEB5A9',
+                      },
+                      sand: {
+                        DEFAULT: '#BEB5A9',
+                        light: '#ded8cf',
+                        subtle: '#f3efe9',
+                        border: '#BEB5A9',
+                      },
+                      cream: {
+                        DEFAULT: '#E1D4C2',
+                        light: '#f5eee3',
+                        subtle: '#fbf8f3',
+                      },
+                      /* Pemetaan Utilitas Klasik agar seluruh komponen beradaptasi */
                       forest: {
-                        DEFAULT: '#3f6c34',
-                        hover: '#33592a',
-                        dark: '#284621',
-                        light: '#4d833f',
-                        subtle: '#eaf2e6',
+                        DEFAULT: '#6E473B',
+                        hover: '#58372d',
+                        dark: '#291C0E',
+                        light: '#865b4e',
+                        subtle: '#f4ede9',
                       },
                       sage: {
-                        DEFAULT: '#c2d8b0',
-                        light: '#e3eed9',
-                        subtle: '#f2f6ee',
-                        border: '#d1e2c6',
+                        DEFAULT: '#A78D78',
+                        light: '#f1ece4',
+                        subtle: '#f9f6f1',
+                        border: '#BEB5A9',
                       },
                       earth: {
-                        DEFAULT: '#8b5a36',
-                        light: '#b07a52',
-                        subtle: '#f5eee8',
+                        DEFAULT: '#6E473B',
+                        light: '#A78D78',
+                        subtle: '#E1D4C2',
                       },
-                      canvas: '#f3f6ee',
+                      canvas: '#E1D4C2',
                       card: '#ffffff',
                     },
                     boxShadow: {
-                      apple: '0 10px 28px -6px rgba(35, 60, 30, 0.07), 0 4px 10px -2px rgba(35, 60, 30, 0.04)',
-                      'apple-hover': '0 20px 42px -8px rgba(35, 60, 30, 0.12), 0 8px 18px -4px rgba(35, 60, 30, 0.06)',
-                      'apple-floating': '0 18px 45px -10px rgba(30, 55, 25, 0.13), 0 8px 16px -4px rgba(30, 55, 25, 0.05)',
-                      'apple-pill': '0 8px 24px -4px rgba(40, 65, 35, 0.08)',
+                      apple: '0 10px 28px -6px rgba(41, 28, 14, 0.08), 0 4px 10px -2px rgba(41, 28, 14, 0.04)',
+                      'apple-hover': '0 20px 42px -8px rgba(41, 28, 14, 0.14), 0 8px 18px -4px rgba(41, 28, 14, 0.06)',
+                      'apple-floating': '0 18px 45px -10px rgba(41, 28, 14, 0.16), 0 8px 16px -4px rgba(41, 28, 14, 0.06)',
+                      'apple-pill': '0 8px 24px -4px rgba(41, 28, 14, 0.10)',
                     },
                     borderRadius: {
                       '2xl': '1.25rem',
                       '3xl': '1.75rem',
                       '4xl': '2.25rem',
-                    }
+                    },
+                    letterSpacing: {
+                      tighter: '-0.03em',
+                      tight: '-0.02em',
+                      snug: '-0.015em',
+                      normal: '-0.011em',
+                    },
+                    fontSize: {
+                      'display-xl': ['clamp(2.5rem, 5vw, 4rem)', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '800' }],
+                      'display-lg': ['clamp(2rem, 4vw, 3rem)', { lineHeight: '1.08', letterSpacing: '-0.028em', fontWeight: '800' }],
+                      'display-md': ['clamp(1.5rem, 3vw, 2.25rem)', { lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '700' }],
+                    },
                   }
                 }
               }
@@ -91,7 +145,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans antialiased text-[#1a2e19] bg-[#f3f6ee]">
+      <body className="min-h-screen flex flex-col font-sans antialiased text-[#291C0E] text-[15px] leading-relaxed">
         {children}
       </body>
     </html>

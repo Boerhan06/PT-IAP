@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { CartItem, ShippingMethod, PaymentMethod } from '@/types';
-import { CATALOG_PRODUCTS, LOGISTICS_HUBS, calculateCartTotals, COMPANY_INFO } from '@/lib/products';
+import { LOGISTICS_HUBS, calculateCartTotals, COMPANY_INFO } from '@/lib/products';
 import { formatRupiah } from '@/lib/utils';
 import { 
   X, 
@@ -61,7 +61,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     .join('\n');
 
   const waCartMessage = encodeURIComponent(
-    `Halo PT. IAP (Ihsan Abdul Patah), saya ingin memesan material berikut:\n\n${itemsText}\n\n*Lokasi Kirim:* ${currentHub.label}\n*Subtotal:* ${formatRupiah(totals.subtotal)}\n*Potongan Borongan:* -${formatRupiah(totals.b2bPartnershipDiscount)}\n*Estimasi Ongkir:* ${formatRupiah(totals.shippingRate)}\n*Total Perkiraan:* ${formatRupiah(totals.grandTotal)}\n\nCatatan: ${orderNotes || 'Mohon konfirmasi ketersediaan dan jadwal kirim. Terima kasih!'}`
+    `Halo PT IAP, saya ingin memesan material berikut:\n\n${itemsText}\n\n*Lokasi Kirim:* ${currentHub.label}\n*Subtotal:* ${formatRupiah(totals.subtotal)}\n*Diskon Borongan:* -${formatRupiah(totals.b2bPartnershipDiscount)}\n*Ongkos Kirim:* ${formatRupiah(totals.shippingRate)}\n*Total Perkiraan:* ${formatRupiah(totals.grandTotal)}\n\nCatatan: ${orderNotes || 'Mohon konfirmasi stok dan jadwal kirim. Terima kasih!'}`
   );
 
   return (
@@ -73,21 +73,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       />
 
       {/* Drawer Container */}
-      <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
+      <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300 border-l border-[#BEB5A9]/50">
         
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#dde8e1] flex items-center justify-between bg-[#f7faf8]">
+        <div className="px-6 py-5 border-b border-[#BEB5A9]/40 flex items-center justify-between bg-[#E1D4C2]/30">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#032417] text-white">
-              <ShoppingBag className="w-5 h-5 text-[#25b967]" />
+            <div className="p-2 rounded-xl bg-[#291C0E] text-white">
+              <ShoppingBag className="w-5 h-5 text-[#E1D4C2]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#032417]">Keranjang Pesanan PT. IAP</h2>
-              <div className="flex items-center gap-2 text-xs text-[#56685f]">
-                <span>{totals.uniqueProductsCount} Jenis Item</span>
-                <span className="w-1 h-1 rounded-full bg-gray-400" />
-                <span className="font-semibold text-emerald-800 bg-[#c7ebd5] px-1.5 py-0.2 rounded text-[10px]">
-                  {isB2BMode ? 'Skema Borongan (Pesan Banyak)' : 'Skema Eceran'}
+              <h2 className="font-heading text-base font-bold text-[#291C0E]">Keranjang Pesanan</h2>
+              <div className="flex items-center gap-2 text-xs text-[#A78D78] font-medium">
+                <span>{totals.uniqueProductsCount} Jenis Material</span>
+                <span className="w-1 h-1 rounded-full bg-[#BEB5A9]" />
+                <span className="font-bold text-[#6E473B] bg-[#E1D4C2] px-2 py-0.5 rounded-full text-[10px] border border-[#BEB5A9]">
+                  {isB2BMode ? 'Harga Borongan' : 'Harga Eceran'}
                 </span>
               </div>
             </div>
@@ -95,7 +95,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 text-[#56685f] hover:text-[#032417] hover:bg-white rounded-xl transition-all"
+            className="p-2 text-[#A78D78] hover:text-[#291C0E] hover:bg-white rounded-full transition-all cursor-pointer"
             title="Tutup Keranjang"
           >
             <X className="w-5 h-5" />
@@ -105,31 +105,31 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         {/* Scrollable Items & Settings Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {cart.length === 0 ? (
-            <div className="text-center py-12 space-y-3">
-              <div className="w-16 h-16 mx-auto bg-[#eaf1ed] rounded-full flex items-center justify-center text-[#56685f]">
+            <div className="text-center py-16 space-y-3">
+              <div className="w-16 h-16 mx-auto bg-[#E1D4C2]/30 rounded-full flex items-center justify-center text-[#A78D78]">
                 <ShoppingBag className="w-8 h-8 opacity-40" />
               </div>
-              <h3 className="text-base font-bold text-[#032417]">Keranjang Belanja Masih Kosong</h3>
-              <p className="text-xs text-[#56685f] max-w-xs mx-auto">
-                Silakan pilih besi beton, semen, pasir, baja ringan, atau bata dari katalog untuk memulai pemesanan.
+              <h3 className="font-heading text-base font-bold text-[#291C0E]">Keranjang Masih Kosong</h3>
+              <p className="text-xs text-[#A78D78] max-w-xs mx-auto font-medium">
+                Pilih material konstruksi atau perlengkapan sumur bor dari katalog untuk mulai memesan.
               </p>
             </div>
           ) : (
             <>
               {/* Item List */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#56685f]">
-                  <span>Daftar Material Dipesan</span>
-                  <span className="text-[10px] text-emerald-800 font-medium">
-                    (pemesanan banyak harga dikurangi)
+                <div className="flex items-center justify-between text-xs font-semibold text-[#6E473B]">
+                  <span>Daftar Material</span>
+                  <span className="text-[10px] text-[#A78D78] font-medium">
+                    (diskon grosir otomatis)
                   </span>
                 </div>
                 {totals.itemsCalculated.map((item) => (
                   <div
                     key={item.productId}
-                    className="p-3.5 rounded-2xl border border-[#dde8e1] bg-white hover:border-[#032417]/20 transition-all flex gap-3 items-start"
+                    className="p-3.5 rounded-2xl border border-[#BEB5A9]/50 bg-white hover:border-[#6E473B]/30 transition-all flex gap-3 items-start shadow-xs"
                   >
-                    <div className="w-14 h-14 rounded-xl bg-[#eaf1ed] overflow-hidden flex-shrink-0">
+                    <div className="w-14 h-14 rounded-xl bg-[#E1D4C2]/20 overflow-hidden flex-shrink-0 border border-[#BEB5A9]/30">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={item.product.image}
@@ -140,22 +140,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-1">
-                        <h4 className="text-xs font-bold text-[#032417] truncate">
+                        <h4 className="text-xs font-bold text-[#291C0E] truncate">
                           {item.product.name}
                         </h4>
                         <button
                           onClick={() => onRemoveItem(item.productId)}
-                          className="text-[#56685f] hover:text-red-600 transition-colors p-1"
+                          className="text-[#A78D78] hover:text-red-600 transition-colors p-1 cursor-pointer"
                           title="Hapus material"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <div className="text-[11px] text-[#56685f]">
+                      <div className="text-[11px] text-[#A78D78] font-medium">
                         {formatRupiah(item.unitPrice)} /{item.product.unit}
                         {item.isB2BPrice && (
-                          <span className="ml-1 text-[10px] text-emerald-700 font-bold bg-emerald-100 px-1 rounded">
+                          <span className="ml-1 text-[10px] text-[#6E473B] font-bold bg-[#E1D4C2] px-1.5 py-0.2 rounded-full border border-[#BEB5A9]">
                             Grosir
                           </span>
                         )}
@@ -163,26 +163,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                       <div className="flex items-center justify-between mt-2">
                         {/* Stepper */}
-                        <div className="flex items-center border border-[#d6e3db] rounded-lg bg-[#f7faf8]">
+                        <div className="flex items-center border border-[#BEB5A9] rounded-full bg-[#E1D4C2]/20">
                           <button
                             onClick={() => onUpdateQty(item.productId, item.qty - 1)}
-                            className="p-1 hover:bg-white text-[#032417] transition-colors"
+                            className="p-1 px-2 hover:bg-white text-[#291C0E] rounded-l-full transition-colors cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="w-9 text-center text-xs font-bold text-[#032417]">
+                          <span className="w-8 text-center text-xs font-bold text-[#291C0E]">
                             {item.qty}
                           </span>
                           <button
                             onClick={() => onUpdateQty(item.productId, item.qty + 1)}
-                            className="p-1 hover:bg-white text-[#032417] transition-colors"
+                            className="p-1 px-2 hover:bg-white text-[#291C0E] rounded-r-full transition-colors cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
 
                         {/* Line total */}
-                        <div className="text-xs font-black text-[#032417]">
+                        <div className="text-xs font-black text-[#291C0E]">
                           {formatRupiah(item.lineTotal)}
                         </div>
                       </div>
@@ -192,21 +192,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Destination & Logistics Selection */}
-              <div className="p-4 rounded-2xl bg-[#f7faf8] border border-[#dde8e1] space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#032417]">
+              <div className="p-4 rounded-2xl bg-[#E1D4C2]/20 border border-[#BEB5A9]/50 space-y-3">
+                <div className="flex items-center justify-between text-xs font-bold text-[#291C0E]">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-emerald-700" />
-                    <span>Tujuan Pengiriman Material</span>
+                    <Truck className="w-4 h-4 text-[#6E473B]" />
+                    <span>Tujuan Pengiriman</span>
                   </span>
-                  <span className="text-[11px] text-[#56685f] font-normal">
-                    {currentHub.distanceKm} km (Dari Depo Lembang)
+                  <span className="text-[11px] text-[#A78D78] font-normal">
+                    {currentHub.distanceKm} km dari Depo
                   </span>
                 </div>
 
                 <select
                   value={selectedLocation}
                   onChange={(e) => onSelectLocation(e.target.value)}
-                  className="w-full bg-white border border-[#cfdfd6] rounded-xl p-2.5 text-xs font-semibold text-[#032417]"
+                  className="w-full bg-white border border-[#BEB5A9] rounded-xl p-2.5 text-xs font-semibold text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
                 >
                   {Object.values(LOGISTICS_HUBS).map((hub) => (
                     <option key={hub.id} value={hub.id}>
@@ -218,98 +218,98 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <button
                     onClick={() => onSelectShippingMethod('armada')}
-                    className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left ${
+                    className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
                       shippingMethod === 'armada'
-                        ? 'bg-white border-[#032417] ring-1 ring-[#032417]'
-                        : 'bg-white/60 border-[#d6e3db]'
+                        ? 'bg-white border-[#6E473B] ring-1 ring-[#6E473B]'
+                        : 'bg-white/60 border-[#BEB5A9]'
                     }`}
                   >
-                    <div className="text-[10px] text-[#56685f]">Armada PT. IAP:</div>
-                    <div className="text-[#032417]">{formatRupiah(currentHub.armadaRate)}</div>
+                    <div className="text-[10px] text-[#A78D78]">Armada PT IAP:</div>
+                    <div className="text-[#291C0E]">{formatRupiah(currentHub.armadaRate)}</div>
                   </button>
 
                   <button
                     onClick={() => onSelectShippingMethod('kargo')}
-                    className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left ${
+                    className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
                       shippingMethod === 'kargo'
-                        ? 'bg-white border-[#032417] ring-1 ring-[#032417]'
-                        : 'bg-white/60 border-[#d6e3db]'
+                        ? 'bg-white border-[#6E473B] ring-1 ring-[#6E473B]'
+                        : 'bg-white/60 border-[#BEB5A9]'
                     }`}
                   >
-                    <div className="text-[10px] text-[#56685f]">Kargo Rekanan:</div>
-                    <div className="text-[#032417]">{formatRupiah(currentHub.kargoRate)}</div>
+                    <div className="text-[10px] text-[#A78D78]">Ekspedisi Kargo:</div>
+                    <div className="text-[#291C0E]">{formatRupiah(currentHub.kargoRate)}</div>
                   </button>
                 </div>
               </div>
 
               {/* Payment Method Selector */}
-              <div className="p-4 rounded-2xl bg-[#f7faf8] border border-[#dde8e1] space-y-3">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#032417]">
-                  <CreditCard className="w-4 h-4 text-emerald-700" />
-                  <span>Opsi Pembayaran Resmi</span>
+              <div className="p-4 rounded-2xl bg-[#E1D4C2]/20 border border-[#BEB5A9]/50 space-y-3">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#291C0E]">
+                  <CreditCard className="w-4 h-4 text-[#6E473B]" />
+                  <span>Metode Pembayaran</span>
                 </div>
 
-                <div className="space-y-2">
-                  <label 
+                <div className="space-y-2 text-xs">
+                  <label
                     onClick={() => onSelectPaymentMethod('cod')}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs ${
-                      paymentMethod === 'cod' 
-                        ? 'bg-white border-[#032417] ring-1 ring-[#032417]' 
-                        : 'bg-white/60 border-[#d6e3db]'
+                    className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                      paymentMethod === 'cod'
+                        ? 'bg-white border-[#6E473B] ring-1 ring-[#6E473B]'
+                        : 'bg-white/60 border-[#BEB5A9]'
                     }`}
                   >
                     <div>
-                      <div className="font-bold text-[#032417]">Bayar di Tempat (COD Lapangan)</div>
-                      <div className="text-[10px] text-[#56685f]">Pelunasan saat material tiba & tanda tangan BAST</div>
+                      <div className="font-bold text-[#291C0E]">Bayar di Lokasi (COD)</div>
+                      <div className="text-[10px] text-[#A78D78]">Pelunasan tunai setelah barang diverifikasi</div>
                     </div>
                     <input 
                       type="radio" 
                       name="payMethod" 
                       checked={paymentMethod === 'cod'} 
                       onChange={() => onSelectPaymentMethod('cod')}
-                      className="accent-[#032417]"
+                      className="accent-[#6E473B]"
                     />
                   </label>
 
-                  <label 
+                  <label
                     onClick={() => onSelectPaymentMethod('va')}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs ${
-                      paymentMethod === 'va' 
-                        ? 'bg-white border-[#032417] ring-1 ring-[#032417]' 
-                        : 'bg-white/60 border-[#d6e3db]'
+                    className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                      paymentMethod === 'va'
+                        ? 'bg-white border-[#6E473B] ring-1 ring-[#6E473B]'
+                        : 'bg-white/60 border-[#BEB5A9]'
                     }`}
                   >
                     <div>
-                      <div className="font-bold text-[#032417]">Transfer Bank / Virtual Account</div>
-                      <div className="text-[10px] text-[#56685f]">BCA / Mandiri / BNI (Bukti pembayaran otomatis)</div>
+                      <div className="font-bold text-[#291C0E]">Transfer Bank / VA</div>
+                      <div className="text-[10px] text-[#A78D78]">BCA / Mandiri resmi perusahaan</div>
                     </div>
                     <input 
                       type="radio" 
                       name="payMethod" 
                       checked={paymentMethod === 'va'} 
                       onChange={() => onSelectPaymentMethod('va')}
-                      className="accent-[#032417]"
+                      className="accent-[#6E473B]"
                     />
                   </label>
 
-                  <label 
+                  <label
                     onClick={() => onSelectPaymentMethod('manual')}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs ${
-                      paymentMethod === 'manual' 
-                        ? 'bg-white border-[#032417] ring-1 ring-[#032417]' 
-                        : 'bg-white/60 border-[#d6e3db]'
+                    className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                      paymentMethod === 'manual'
+                        ? 'bg-white border-[#6E473B] ring-1 ring-[#6E473B]'
+                        : 'bg-white/60 border-[#BEB5A9]'
                     }`}
                   >
                     <div>
-                      <div className="font-bold text-[#032417]">PO & Proforma Invoice B2B</div>
-                      <div className="text-[10px] text-[#56685f]">Termin pembayaran khusus kontraktor rekanan</div>
+                      <div className="font-bold text-[#291C0E]">Proforma Invoice Proyek</div>
+                      <div className="text-[10px] text-[#A78D78]">Termin resmi untuk kontraktor rekanan</div>
                     </div>
                     <input 
                       type="radio" 
                       name="payMethod" 
                       checked={paymentMethod === 'manual'} 
                       onChange={() => onSelectPaymentMethod('manual')}
-                      className="accent-[#032417]"
+                      className="accent-[#6E473B]"
                     />
                   </label>
                 </div>
@@ -317,15 +317,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               {/* Order Notes / Project Name */}
               <div>
-                <label className="block text-xs font-bold text-[#032417] mb-1.5">
-                  Catatan Proyek / Kontak Penerima:
+                <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
+                  Catatan Proyek atau Penerima:
                 </label>
                 <input
                   type="text"
-                  placeholder="Contoh: Proyek Rumah Lembang, hubungi Pak Joko (0812...)"
+                  placeholder="Contoh: Titik bongkar proyek Lembang, PIC Pak Budi"
                   value={orderNotes}
                   onChange={(e) => setOrderNotes(e.target.value)}
-                  className="w-full bg-[#f7faf8] border border-[#cfdfd6] rounded-xl px-3.5 py-2.5 text-xs text-[#032417] focus:outline-none focus:border-[#032417]"
+                  className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-xl px-3.5 py-2.5 text-xs text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
                 />
               </div>
             </>
@@ -334,39 +334,39 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Financial Summary & Dual Action Buttons */}
         {cart.length > 0 && (
-          <div className="p-6 border-t border-[#dde8e1] bg-[#f7faf8] space-y-4">
+          <div className="p-6 border-t border-[#BEB5A9]/40 bg-[#E1D4C2]/20 space-y-4">
             <div className="space-y-1.5 text-xs">
-              <div className="flex justify-between text-[#56685f]">
+              <div className="flex justify-between text-[#6E473B]/90 font-medium">
                 <span>Subtotal Material:</span>
-                <span className="font-semibold text-[#032417]">{formatRupiah(totals.subtotal)}</span>
+                <span className="font-semibold text-[#291C0E]">{formatRupiah(totals.subtotal)}</span>
               </div>
 
               {totals.b2bPartnershipDiscount > 0 && (
-                <div className="flex justify-between text-emerald-700 font-semibold">
+                <div className="flex justify-between text-[#6E473B] font-semibold">
                   <span className="flex items-center gap-1.5">
-                    <Percent className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Potongan Borongan (Pesan Banyak):</span>
+                    <Percent className="w-3.5 h-3.5 text-[#6E473B]" />
+                    <span>Diskon Borongan:</span>
                   </span>
                   <span>-{formatRupiah(totals.b2bPartnershipDiscount)}</span>
                 </div>
               )}
 
-              <div className="flex justify-between text-[#56685f]">
-                <span>PPN 11% Resmi:</span>
-                <span className="font-semibold text-[#032417]">{formatRupiah(totals.ppn11)}</span>
+              <div className="flex justify-between text-[#6E473B]/90 font-medium">
+                <span>PPN 11%:</span>
+                <span className="font-semibold text-[#291C0E]">{formatRupiah(totals.ppn11)}</span>
               </div>
 
-              <div className="flex justify-between text-[#56685f]">
-                <span>Ongkos Kirim Armada Truk:</span>
-                <span className="font-semibold text-[#032417]">{formatRupiah(totals.shippingRate)}</span>
+              <div className="flex justify-between text-[#6E473B]/90 font-medium">
+                <span>Ongkos Kirim Armada:</span>
+                <span className="font-semibold text-[#291C0E]">{formatRupiah(totals.shippingRate)}</span>
               </div>
 
-              <div className="pt-2 border-t border-[#dde8e1] flex justify-between items-baseline">
+              <div className="pt-2 border-t border-[#BEB5A9]/40 flex justify-between items-baseline">
                 <div>
-                  <span className="text-xs font-bold text-[#032417] block">Total Tagihan:</span>
-                  <span className="text-[10px] text-[#56685f]">Harga sudah termasuk potongan borongan</span>
+                  <span className="text-xs font-bold text-[#291C0E] block">Total Tagihan:</span>
+                  <span className="text-[10px] text-[#A78D78]">Termasuk PPN dan diskon volume</span>
                 </div>
-                <div className="text-xl font-black text-emerald-800">
+                <div className="text-xl font-black text-[#6E473B]">
                   {formatRupiah(totals.grandTotal)}
                 </div>
               </div>
@@ -378,18 +378,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 href={`https://wa.me/6285265458819?text=${waCartMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 rounded-full bg-[#25D366] text-white hover:bg-[#20ba5a] font-bold text-xs sm:text-sm shadow-apple-pill flex items-center justify-center gap-2 transition-all transform active:scale-98"
+                className="w-full py-3.5 px-5 rounded-full bg-[#6E473B] text-white hover:bg-[#58372d] font-bold text-xs sm:text-sm shadow-apple-pill flex items-center justify-center gap-2 transition-all transform active:scale-98"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Order Langsung via WhatsApp</span>
+                <MessageCircle className="w-4 h-4 text-[#E1D4C2]" />
+                <span>Pesan via WhatsApp</span>
               </a>
 
               <button
                 onClick={onProceedToInvoice}
-                className="w-full py-3.5 px-5 rounded-full bg-[#3f6c34] text-white hover:bg-[#33592a] font-bold text-xs shadow-apple-pill flex items-center justify-center gap-2 transition-all active:scale-98"
+                className="w-full py-3 px-5 rounded-full bg-[#291C0E] text-white hover:bg-[#1a1209] font-bold text-xs shadow-apple-pill flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
               >
-                <span>Cetak Invoice Resmi (PDF)</span>
-                <ArrowRight className="w-4 h-4 text-[#a8dc98]" />
+                <span>Cetak Invoice</span>
+                <ArrowRight className="w-4 h-4 text-[#BEB5A9]" />
               </button>
             </div>
           </div>

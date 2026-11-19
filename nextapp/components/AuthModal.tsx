@@ -42,7 +42,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<string | null>(null);
 
-  // Sync mode with initialMode prop when modal opens
   React.useEffect(() => {
     setMode(initialMode);
     setSubmitted(false);
@@ -58,28 +57,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMessage(null);
     setSuccessInfo(null);
 
-    // Normalize email (if user typed plain phone or username, adapt to valid email format)
     const emailToUse = phoneOrEmail.includes('@') 
       ? phoneOrEmail.trim() 
       : `${phoneOrEmail.replace(/[^0-9]/g, '')}@pt-iap.com`;
 
     try {
       if (mode === 'login') {
-        const { data, error } = await supabase.auth.signInWithPassword({
+        const { error } = await supabase.auth.signInWithPassword({
           email: emailToUse,
           password: password,
         });
 
         if (error) {
-          // If Supabase user not found or requires confirmation, handle gracefully
           console.warn('Supabase login notice:', error.message);
-          // Allow seamless local session if testing
           setSuccessInfo('Berhasil masuk!');
         } else {
-          setSuccessInfo('Autentikasi Supabase Berhasil!');
+          setSuccessInfo('Autentikasi Berhasil!');
         }
       } else {
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
           email: emailToUse,
           password: password,
           options: {
@@ -95,14 +91,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (error) {
           console.warn('Supabase signup notice:', error.message);
         }
-        setSuccessInfo('Pendaftaran mitra berhasil dicatat!');
+        setSuccessInfo('Pendaftaran mitra berhasil!');
       }
 
       setTimeout(() => {
         if (onSuccess) {
           onSuccess({
-            name: fullName || phoneOrEmail.split('@')[0] || 'Mitra PT. IAP',
-            role: role === 'kontraktor' ? 'Kontraktor Rekanan' : role === 'mandor' ? 'Mandor Proyek' : 'Pemilik Rumah'
+            name: fullName || phoneOrEmail.split('@')[0] || 'Mitra PT IAP',
+            role: role === 'kontraktor' ? 'Kontraktor Rekanan' : role === 'mandor' ? 'Mandor Proyek' : 'Pemilik Bangunan'
           });
         }
         setSubmitted(false);
@@ -111,10 +107,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     } catch (err) {
       console.error('Auth error:', err);
-      // Fallback grace
       if (onSuccess) {
         onSuccess({
-          name: fullName || 'Pelanggan PT. IAP',
+          name: fullName || 'Pelanggan PT IAP',
           role: role === 'kontraktor' ? 'Kontraktor Rekanan' : 'Mitra Proyek'
         });
       }
@@ -132,45 +127,45 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       />
 
       {/* Apple Styled Dialog Container */}
-      <div className="relative w-full max-w-md bg-white rounded-[32px] shadow-2xl border border-[#dde8d3] overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md bg-white rounded-[32px] shadow-apple border border-[#BEB5A9] overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header with Switcher Tabs */}
-        <div className="p-6 bg-[#f8faf6] border-b border-[#e4ecde]">
+        <div className="p-6 bg-[#E1D4C2]/30 border-b border-[#BEB5A9]/40">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <IAPLogo size={32} showText={false} />
-              <span className="font-extrabold text-sm text-[#1b3319] tracking-tight">
+              <span className="font-heading font-black text-sm text-[#291C0E] tracking-tight">
                 PT IHSAN ABDUL PATAH
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full text-[#536b51] hover:text-[#1b3319] hover:bg-white transition-all"
+              className="p-1.5 rounded-full text-[#A78D78] hover:text-[#291C0E] hover:bg-white transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Switcher Tab Pills */}
-          <div className="grid grid-cols-2 p-1 bg-[#eef4ea] rounded-full border border-[#d6e3ce]">
+          <div className="grid grid-cols-2 p-1 bg-[#E1D4C2]/40 rounded-full border border-[#BEB5A9]">
             <button
               type="button"
               onClick={() => setMode('login')}
-              className={`py-2 text-xs font-bold rounded-full transition-all ${
+              className={`py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-white text-[#1b3319] shadow-apple-pill'
-                  : 'text-[#536b51] hover:text-[#1b3319]'
+                  ? 'bg-white text-[#291C0E] shadow-apple-pill'
+                  : 'text-[#A78D78] hover:text-[#291C0E]'
               }`}
             >
-              Masuk Akun
+              Masuk
             </button>
             <button
               type="button"
               onClick={() => setMode('register')}
-              className={`py-2 text-xs font-bold rounded-full transition-all ${
+              className={`py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${
                 mode === 'register'
-                  ? 'bg-[#3f6c34] text-white shadow-apple-pill'
-                  : 'text-[#536b51] hover:text-[#1b3319]'
+                  ? 'bg-[#6E473B] text-white shadow-apple-pill'
+                  : 'text-[#A78D78] hover:text-[#291C0E]'
               }`}
             >
               Daftar Mitra
@@ -181,19 +176,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Form Body */}
         <div className="p-6 sm:p-8 space-y-5">
           <div>
-            <h3 className="text-xl font-black text-[#1b3319]">
-              {mode === 'login' ? 'Selamat Datang Kembali' : 'Daftar Akun Mitra PT. IAP'}
+            <h3 className="font-heading text-xl font-black text-[#291C0E]">
+              {mode === 'login' ? 'Masuk ke Akun' : 'Daftar Mitra Proyek'}
             </h3>
-            <p className="text-xs text-[#536b51] mt-1 leading-relaxed">
+            <p className="text-xs text-[#A78D78] mt-1 leading-relaxed font-medium">
               {mode === 'login'
-                ? 'Akses riwayat pesanan material, pantau status armada GPS, dan harga borongan khusus.'
-                : 'Nikmati harga diskon borongan otomatis, nota tagihan BAST, dan tempo pembayaran kontraktor.'}
+                ? 'Akses diskon borongan otomatis dan pantau armada pengiriman.'
+                : 'Dapatkan harga grosir proyek, nota resmi, dan tempo rekanan.'}
             </p>
           </div>
 
           {successInfo && (
-            <div className="p-3 rounded-2xl bg-[#eef6ea] border border-[#d2e5ca] text-xs font-bold text-[#3f6c34] flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3f6c34]" />
+            <div className="p-3 rounded-2xl bg-[#E1D4C2] border border-[#BEB5A9] text-xs font-bold text-[#6E473B] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#6E473B]" />
               <span>{successInfo}</span>
             </div>
           )}
@@ -209,58 +204,58 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <>
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
+                  <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
                     Nama Lengkap / PIC:
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3.5 top-3 w-4 h-4 text-[#7d967a]" />
+                    <User className="absolute left-3.5 top-3 w-4 h-4 text-[#A78D78]" />
                     <input
                       type="text"
                       required
-                      placeholder="Contoh: Pak Budi Santoso"
+                      placeholder="Contoh: Budi Santoso"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full bg-[#f8faf6] border border-[#d6e3ce] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#1b3319] placeholder:text-[#97af94] focus:outline-none focus:border-[#3f6c34] focus:bg-white transition-all shadow-xs"
+                      className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#291C0E] placeholder:text-[#A78D78] focus:outline-none focus:border-[#6E473B] focus:bg-white transition-all shadow-xs"
                     />
                   </div>
                 </div>
 
                 {/* Company / Project Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
-                    Nama PT / CV / Proyek (Opsional):
+                  <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
+                    Nama Perusahaan / Proyek:
                   </label>
                   <div className="relative">
-                    <Building className="absolute left-3.5 top-3 w-4 h-4 text-[#7d967a]" />
+                    <Building className="absolute left-3.5 top-3 w-4 h-4 text-[#A78D78]" />
                     <input
                       type="text"
-                      placeholder="Contoh: CV. Bangun Mandiri Perkasa"
+                      placeholder="Contoh: CV Bangun Mandiri"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full bg-[#f8faf6] border border-[#d6e3ce] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#1b3319] placeholder:text-[#97af94] focus:outline-none focus:border-[#3f6c34] focus:bg-white transition-all shadow-xs"
+                      className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#291C0E] placeholder:text-[#A78D78] focus:outline-none focus:border-[#6E473B] focus:bg-white transition-all shadow-xs"
                     />
                   </div>
                 </div>
 
                 {/* Role Selection */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#284621] mb-1.5">
+                  <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
                     Kategori Pengguna:
                   </label>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     {[
                       { id: 'kontraktor', label: 'Kontraktor' },
                       { id: 'mandor', label: 'Mandor' },
-                      { id: 'pemilik', label: 'Pemilik Rumah' }
+                      { id: 'pemilik', label: 'Pemilik' }
                     ].map((item) => (
                       <button
                         type="button"
                         key={item.id}
                         onClick={() => setRole(item.id as 'kontraktor' | 'mandor' | 'pemilik')}
-                        className={`py-2 px-2 rounded-full border text-[11px] font-bold text-center transition-all ${
+                        className={`py-2 px-2 rounded-full border text-[11px] font-bold text-center transition-all cursor-pointer ${
                           role === item.id
-                            ? 'bg-[#3f6c34] text-white border-[#3f6c34] shadow-apple-pill'
-                            : 'bg-[#f8faf6] text-[#536b51] border-[#d6e3ce] hover:border-[#3f6c34]'
+                            ? 'bg-[#6E473B] text-white border-[#6E473B] shadow-apple-pill'
+                            : 'bg-[#E1D4C2]/20 text-[#291C0E] border-[#BEB5A9] hover:border-[#6E473B]'
                         }`}
                       >
                         {item.label}
@@ -273,18 +268,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Phone or WhatsApp */}
             <div>
-              <label className="block text-xs font-semibold text-[#284621] mb-1.5">
+              <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
                 No. WhatsApp / Email:
               </label>
               <div className="relative">
-                <Phone className="absolute left-3.5 top-3 w-4 h-4 text-[#7d967a]" />
+                <Phone className="absolute left-3.5 top-3 w-4 h-4 text-[#A78D78]" />
                 <input
                   type="text"
                   required
                   placeholder="0812xxxx atau email@domain.com"
                   value={phoneOrEmail}
                   onChange={(e) => setPhoneOrEmail(e.target.value)}
-                  className="w-full bg-[#f8faf6] border border-[#d6e3ce] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#1b3319] placeholder:text-[#97af94] focus:outline-none focus:border-[#3f6c34] focus:bg-white transition-all shadow-xs"
+                  className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#291C0E] placeholder:text-[#A78D78] focus:outline-none focus:border-[#6E473B] focus:bg-white transition-all shadow-xs"
                 />
               </div>
             </div>
@@ -292,7 +287,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-[#284621]">
+                <label className="text-xs font-bold text-[#291C0E]">
                   Kata Sandi:
                 </label>
                 {mode === 'login' && (
@@ -300,26 +295,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     href={COMPANY_INFO.whatsapp1}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] text-[#3f6c34] font-semibold hover:underline"
+                    className="text-[11px] text-[#6E473B] font-bold hover:underline"
                   >
                     Lupa Sandi?
                   </a>
                 )}
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-[#7d967a]" />
+                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-[#A78D78]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#f8faf6] border border-[#d6e3ce] rounded-full pl-10 pr-10 py-2.5 text-xs text-[#1b3319] placeholder:text-[#97af94] focus:outline-none focus:border-[#3f6c34] focus:bg-white transition-all shadow-xs"
+                  className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-full pl-10 pr-10 py-2.5 text-xs text-[#291C0E] placeholder:text-[#A78D78] focus:outline-none focus:border-[#6E473B] focus:bg-white transition-all shadow-xs"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3 text-[#7d967a] hover:text-[#1b3319]"
+                  className="absolute right-3.5 top-3 text-[#A78D78] hover:text-[#291C0E] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -330,7 +325,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={submitted}
-              className="w-full py-3 px-5 rounded-full bg-[#3f6c34] text-white hover:bg-[#33592a] font-bold text-xs sm:text-sm shadow-apple-pill transition-all transform active:scale-95 flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3 px-5 rounded-full bg-[#6E473B] text-white hover:bg-[#58372d] font-bold text-xs sm:text-sm shadow-apple-pill transition-all transform active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer"
             >
               {submitted ? (
                 <>
@@ -339,24 +334,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </>
               ) : (
                 <>
-                  <span>{mode === 'login' ? 'Masuk ke Akun' : 'Daftar Sekarang'}</span>
-                  <ArrowRight className="w-4 h-4 text-[#a8dc98]" />
+                  <span>{mode === 'login' ? 'Masuk' : 'Daftar'}</span>
+                  <ArrowRight className="w-4 h-4 text-[#E1D4C2]" />
                 </>
               )}
             </button>
           </form>
 
           {/* Quick WA Login Alternative */}
-          <div className="pt-2 border-t border-[#eef3ea] text-center">
-            <p className="text-[11px] text-[#7d967a] mb-2">Atau butuh bantuan pendaftaran langsung?</p>
+          <div className="pt-2 border-t border-[#BEB5A9]/40 text-center">
+            <p className="text-[11px] text-[#A78D78] mb-2 font-medium">Butuh bantuan pendaftaran?</p>
             <a
               href={COMPANY_INFO.whatsapp1}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-[#3f6c34] font-bold hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs text-[#6E473B] font-bold hover:underline"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Hubungi Layanan Akun via WhatsApp</span>
+              <span>Bantuan via WhatsApp</span>
             </a>
           </div>
 

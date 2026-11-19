@@ -13,8 +13,10 @@ File ini adalah panduan operasional agar seluruh model AI yang bekerja pada repo
   - WhatsApp Utama: `0852 6545 8819` (`6285265458819`)
   - Layanan Kedua: `0852 2257 9391` (`6285222579391`)
 * **Dokumen Acuan**:
-  - `PRD.md`: Spesifikasi kebutuhan produk dan alur bisnis.
-  - `design.md`: Sistem desain visual, palet warna, dan panduan copywriting.
+  - `docs/product/PRD.md`: Spesifikasi kebutuhan produk dan alur bisnis.
+  - `docs/product/roadmap.md`: Fase pengembangan 2026–2027.
+  - `docs/design/design-system.md`: Sistem desain visual, palet warna, dan panduan copywriting.
+  - `docs/README.md`: Indeks dokumen produk.
   - `mcp.md`: Konfigurasi Model Context Protocol (MCP) untuk automasi.
 
 ---
@@ -27,8 +29,10 @@ d:\Projek\2026\PT-IAP\
 ├── .env.example             # Template variabel lingkungan
 ├── upload-to-github.bat     # Pintasan upload 1-klik Windows CMD
 ├── upload-to-github.ps1     # Pintasan upload PowerShell
-├── PRD.md                   # Product Requirements Document
-├── design.md                # UI/UX & Design System
+├── docs/                    # Dokumen produk (lihat docs/README.md)
+│   ├── product/PRD.md       # Product Requirements Document
+│   ├── product/roadmap.md   # Roadmap fase 2026–2027
+│   └── design/design-system.md # UI/UX & Design System
 ├── Agen.md                  # Panduan AI Agent ini
 ├── mcp.md                   # Konfigurasi Model Context Protocol
 ├── nextapp/                 # Aplikasi Utama Next.js 16/15
@@ -57,7 +61,6 @@ d:\Projek\2026\PT-IAP\
 │   │   └── index.ts         # TypeScript schema Product, CartItem, Fleet
 │   ├── package.json
 │   └── tsconfig.json
-└── _legacy/                 # Arsip HTML/CSS versi lama (jangan diedit)
 ```
 
 ---

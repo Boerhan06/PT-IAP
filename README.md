@@ -70,7 +70,7 @@
 | **Styling** | **Tailwind CSS & Vanilla CSS** | Tampilan industrial modern, responsive layout, dan micro-interactions |
 | **Ikonografi** | **Lucide React & FontAwesome** | Set ikon modern dan terstandarisasi |
 | **Version Control** | **Git & GitHub** | Manajemen kode terpusat di `Boerhan06/PT-IAP` |
-| **Otomasi AI** | **PRD, design.md, Agen.md, MCP** | Standar panduan model AI untuk pengembangan efisien bebas regresi |
+| **Otomasi AI** | **docs/, Agen.md, MCP** | PRD, roadmap, dan design system di `docs/`; panduan agen tetap di root |
 
 ---
 
@@ -80,8 +80,13 @@
 PT-IAP/
 ├── .env.example             # Template variabel lingkungan & konfigurasi aman
 ├── .gitignore               # Proteksi file rahasia (.env*) & build artifacts
-├── PRD.md                   # Product Requirements Document & arsitektur produk
-├── design.md                # Panduan UI/UX, Color Tokens & Voice of Brand
+├── docs/                    # Dokumen produk
+│   ├── README.md            # Indeks PRD, roadmap, dan design system
+│   ├── product/
+│   │   ├── PRD.md           # Kebutuhan produk
+│   │   └── roadmap.md       # Fase pengembangan 2026–2027
+│   └── design/
+│       └── design-system.md # Warna, tipografi, dan komponen
 ├── Agen.md                  # Manual instruksi operasional untuk AI Assistant
 ├── mcp.md                   # Panduan Model Context Protocol (MCP)
 ├── mcp_config.json          # File konfigurasi MCP Server

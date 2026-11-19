@@ -77,7 +77,7 @@ Simpan konfigurasi berikut pada pengaturan MCP client Anda (misalnya di `claude_
 Saat memulai sesi chat baru dengan AI di IDE Anda, gunakan instruksi singkat berikut:
 
 ```text
-Gunakan MCP Server pt-iap-filesystem dan pt-iap-git untuk membaca file PRD.md, design.md, dan Agen.md pada proyek PT IHSAN ABDUL PATAH.
+Gunakan MCP Server pt-iap-filesystem dan pt-iap-git untuk membaca file docs/product/PRD.md, docs/design/design-system.md, dan Agen.md pada proyek PT IHSAN ABDUL PATAH.
 Pastikan setiap penambahan fitur:
 1. Menggunakan Next.js App Router, TypeScript, dan Tailwind CSS.
 2. Mempertahankan harga resmi pada lib/products.ts.

@@ -36,7 +36,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 }) => {
   const [query, setQuery] = useState('');
 
-  // Handle Ctrl+K shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -71,22 +70,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       />
 
       {/* Palette Container */}
-      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-[#dde8e1] overflow-hidden z-10 flex flex-col">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-apple border border-[#BEB5A9] overflow-hidden z-10 flex flex-col">
         
         {/* Search Input Bar */}
-        <div className="p-4 border-b border-[#dde8e1] flex items-center gap-3 bg-[#f7faf8]">
-          <Search className="w-5 h-5 text-emerald-800" />
+        <div className="p-4 border-b border-[#BEB5A9]/40 flex items-center gap-3 bg-[#E1D4C2]/30">
+          <Search className="w-5 h-5 text-[#6E473B]" />
           <input
             type="text"
             autoFocus
-            placeholder="Cari besi SNI, semen Padang/Holcim, pasir truk, bata, sumur bor..."
+            placeholder="Cari besi beton, semen, pasir truk, bata, sumur bor..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-sm font-semibold text-[#032417] placeholder:text-[#56685f] focus:outline-none"
+            className="flex-1 bg-transparent text-sm font-semibold text-[#291C0E] placeholder:text-[#A78D78] focus:outline-none"
           />
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#56685f] hover:text-[#032417]"
+            className="p-1.5 rounded-full text-[#A78D78] hover:text-[#291C0E] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -97,77 +96,77 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           
           {/* Quick Actions */}
           <div>
-            <div className="text-xs font-semibold text-[#56685f] px-2 mb-1.5">
-              Pintasan Cepat PT. IAP
+            <div className="text-xs font-bold text-[#A78D78] px-2 mb-1.5 uppercase tracking-wider">
+              Akses Cepat
             </div>
             <div className="space-y-1">
               <a
                 href={COMPANY_INFO.whatsapp1}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] text-left transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 text-left transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span className="font-bold text-[#032417]">Chat Langsung ke WhatsApp Admin (0852 6545 8819)</span>
+                  <MessageCircle className="w-4 h-4 text-[#6E473B]" />
+                  <span className="font-bold text-[#291C0E]">Chat WhatsApp Tim Penjualan</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A78D78]" />
               </a>
 
               <button
                 onClick={() => { onClose(); onOpenProfile(); }}
-                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] text-left transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 text-left transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <Building2 className="w-4 h-4 text-emerald-700" />
-                  <span className="font-bold text-[#032417]">Buka Profil Perusahaan (Visi & Misi Resmi)</span>
+                  <Building2 className="w-4 h-4 text-[#6E473B]" />
+                  <span className="font-bold text-[#291C0E]">Profil Perusahaan &amp; Visi Misi</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A78D78]" />
               </button>
 
               <button
                 onClick={() => { onClose(); onOpenCart(); }}
-                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] text-left transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 text-left transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <ShoppingCart className="w-4 h-4 text-emerald-700" />
-                  <span className="font-bold text-[#032417]">Buka Keranjang Pesanan</span>
+                  <ShoppingCart className="w-4 h-4 text-[#6E473B]" />
+                  <span className="font-bold text-[#291C0E]">Buka Keranjang Pesanan</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A78D78]" />
               </button>
 
               <button
                 onClick={() => { onClose(); onOpenRadar(); }}
-                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] text-left transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 text-left transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <Radio className="w-4 h-4 text-emerald-700 animate-pulse" />
-                  <span className="font-bold text-[#032417]">Radar Truk GPS (Pengantaran Live Lembang)</span>
+                  <Radio className="w-4 h-4 text-[#6E473B] animate-pulse" />
+                  <span className="font-bold text-[#291C0E]">Lacak Posisi Truk GPS</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A78D78]" />
               </button>
 
               <button
                 onClick={() => { onClose(); onOpenBoQ(); }}
-                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] text-left transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 text-left transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
-                  <span className="font-bold text-[#032417]">Unggah Dokumen RAB / BoQ Excel</span>
+                  <FileSpreadsheet className="w-4 h-4 text-[#6E473B]" />
+                  <span className="font-bold text-[#291C0E]">Kalkulator RAB Proyek</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A78D78]" />
               </button>
             </div>
           </div>
 
           {/* Catalog Products */}
           <div>
-            <div className="text-xs font-semibold text-[#56685f] px-2 mb-1.5">
-              Material & Layanan ({filteredProducts.length})
+            <div className="text-xs font-bold text-[#A78D78] px-2 mb-1.5 uppercase tracking-wider">
+              Material ({filteredProducts.length})
             </div>
             {filteredProducts.length === 0 ? (
-              <div className="p-4 text-center text-[#56685f]">
-                Tidak ada material yang sesuai dengan kata kunci Anda.
+              <div className="p-4 text-center text-[#A78D78] font-medium">
+                Material tidak ditemukan. Coba kata kunci lain.
               </div>
             ) : (
               <div className="space-y-1">
@@ -178,18 +177,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       onSelectProduct(p.id);
                       onClose();
                     }}
-                    className="flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#f0f5f2] cursor-pointer transition-colors"
+                    className="flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#E1D4C2]/30 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Package className="w-4 h-4 text-emerald-700" />
+                      <Package className="w-4 h-4 text-[#6E473B]" />
                       <div>
-                        <div className="font-bold text-[#032417]">{p.name}</div>
-                        <div className="text-[10px] text-[#56685f]">{p.subname} • {p.cert}</div>
+                        <div className="font-bold text-[#291C0E]">{p.name}</div>
+                        <div className="text-[10px] text-[#A78D78]">{p.subname} &bull; {p.cert}</div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-black text-emerald-800">{formatRupiah(p.priceB2B)}</div>
-                      <div className="text-[9px] text-[#56685f]">Grosir /{p.unit}</div>
+                      <div className="font-black text-[#6E473B]">{formatRupiah(p.priceB2B)}</div>
+                      <div className="text-[9px] text-[#A78D78] font-medium">Grosir /{p.unit}</div>
                     </div>
                   </div>
                 ))}
@@ -200,9 +199,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="p-3 bg-[#f7faf8] border-t border-[#dde8e1] flex items-center justify-between text-[11px] text-[#56685f]">
-          <span>Tekan <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#d6e3db] font-mono font-bold text-[#032417]">Esc</kbd> untuk menutup</span>
-          <span>Shortcut: <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#d6e3db] font-mono font-bold text-[#032417]">Ctrl+K</kbd></span>
+        <div className="p-3 bg-[#E1D4C2]/20 border-t border-[#BEB5A9]/40 flex items-center justify-between text-[11px] text-[#A78D78] font-medium">
+          <span>Tekan <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#BEB5A9] font-mono font-bold text-[#291C0E]">Esc</kbd> untuk menutup</span>
+          <span>Shortcut: <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#BEB5A9] font-mono font-bold text-[#291C0E]">Ctrl+K</kbd></span>
         </div>
 
       </div>

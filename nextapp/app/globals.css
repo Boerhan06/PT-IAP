@@ -5,60 +5,105 @@
 }
 
 :root {
-  --apple-bg: #f3f6ee;
+  /*
+   * Standar Warna Resmi Uxintace (Earth & Clay Palette)
+   * 1. #291C0E - Deep Espresso (Teks Utama, Dark Surface, High Contrast)
+   * 2. #6E473B - Warm Chestnut (Brand Action, Primary CTA, Accent Utama)
+   * 3. #A78D78 - Warm Taupe (Aksen Sekunder, Badges, Labels)
+   * 4. #BEB5A9 - Sand Muted (Borders, Separator, Subtle Highlights)
+   * 5. #E1D4C2 - Cream Linen (Canvas Web, Card Warm Backdrops)
+   */
+  --brand-espresso: #291C0E;
+  --brand-chestnut: #6E473B;
+  --brand-chestnut-hover: #58372d;
+  --brand-taupe: #A78D78;
+  --brand-sand: #BEB5A9;
+  --brand-cream: #E1D4C2;
+
+  --apple-bg: #E1D4C2;
   --apple-card: #ffffff;
-  --forest: #3f6c34;
-  --forest-hover: #33592a;
-  --forest-dark: #284621;
-  --forest-light: #4d833f;
-  --sage: #c2d8b0;
-  --sage-light: #e3eed9;
-  --sage-subtle: #f4f8f0;
-  --border-organic: #e1ebda;
-  --text-dark: #1a2e19;
-  --text-muted: #536b51;
+  --text-dark: #291C0E;
+  --text-muted: #6E473B;
+  --border-organic: #BEB5A9;
+
+  /* Aliases untuk kompatibilitas kelas */
+  --forest: #6E473B;
+  --forest-hover: #58372d;
+  --forest-dark: #291C0E;
+  --forest-light: #865b4e;
+  --sage: #A78D78;
+  --sage-light: #f1ece4;
+  --sage-subtle: #f9f6f1;
+
+  /* Font variables – Satoshi (display/heading) + Inter (body) */
+  --font-satoshi: 'Satoshi', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-inter: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
   background-color: var(--apple-bg);
   color: var(--text-dark);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.011em;
+
+  /*
+   * Topographic concentric contour background dengan kedalaman 3D organik
+   * Fixed parallax Apple-style: kartu dan konten mengambang di atas kontur
+   */
+  background-image: url('/bg-topography.svg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* Satoshi untuk semua heading – karakter geometric kokoh */
+h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+  font-family: var(--font-satoshi);
+  letter-spacing: -0.025em;
+  font-feature-settings: 'ss01', 'ss02';
+  color: var(--text-dark);
 }
 
-/* Apple Smooth Shadows */
+/* Apple Smooth Shadows bernuansa Deep Espresso #291C0E */
 .shadow-apple {
-  box-shadow: 0 10px 28px -6px rgba(35, 60, 30, 0.07), 0 4px 10px -2px rgba(35, 60, 30, 0.04);
+  box-shadow: 0 12px 32px -4px rgba(41, 28, 14, 0.10), 0 4px 12px -2px rgba(41, 28, 14, 0.05);
 }
 
+.shadow-apple-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
 .shadow-apple-hover:hover {
-  box-shadow: 0 20px 42px -8px rgba(35, 60, 30, 0.12), 0 8px 18px -4px rgba(35, 60, 30, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px -8px rgba(41, 28, 14, 0.16), 0 8px 20px -4px rgba(41, 28, 14, 0.07);
+}
+
+.shadow-apple-card {
+  box-shadow: 0 14px 36px -6px rgba(41, 28, 14, 0.11), 0 4px 14px -2px rgba(41, 28, 14, 0.06);
 }
 
 .shadow-apple-floating {
-  box-shadow: 0 18px 45px -10px rgba(30, 55, 25, 0.13), 0 8px 16px -4px rgba(30, 55, 25, 0.05);
+  box-shadow: 0 18px 45px -10px rgba(41, 28, 14, 0.16), 0 8px 16px -4px rgba(41, 28, 14, 0.06);
 }
 
 .shadow-apple-pill {
-  box-shadow: 0 8px 24px -4px rgba(40, 65, 35, 0.08);
+  box-shadow: 0 8px 24px -4px rgba(41, 28, 14, 0.10);
 }
 
-/* Brand Organic Colors */
-.bg-apple-canvas { background-color: #f3f6ee; }
-.bg-forest { background-color: #3f6c34; }
-.bg-forest-hover:hover { background-color: #33592a; }
-.text-forest { color: #3f6c34; }
-.border-forest { border-color: #3f6c34; }
+/* Brand Colors Utilities */
+.bg-apple-canvas { background-color: #E1D4C2; }
+.bg-forest { background-color: #6E473B; }
+.bg-forest-hover:hover { background-color: #58372d; }
+.text-forest { color: #6E473B; }
+.border-forest { border-color: #6E473B; }
 
-.bg-sage { background-color: #c2d8b0; }
-.bg-sage-light { background-color: #e3eed9; }
-.text-sage-dark { color: #233d21; }
-.border-sage { border-color: #d1e2c6; }
+.bg-sage { background-color: #A78D78; }
+.bg-sage-light { background-color: #f1ece4; }
+.text-sage-dark { color: #291C0E; }
+.border-sage { border-color: #BEB5A9; }
 
 /* Custom Sleek Scrollbar */
 ::-webkit-scrollbar {
@@ -66,15 +111,15 @@ h1, h2, h3, h4, .font-heading {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5ec;
+  background: #E1D4C2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c3d6b3;
+  background: #BEB5A9;
   border-radius: 9999px;
-  border: 2px solid #f1f5ec;
+  border: 2px solid #E1D4C2;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2b4e28;
+  background: #6E473B;
 }
 
 /* Smooth transitions */
@@ -96,7 +141,7 @@ h1, h2, h3, h4, .font-heading {
   animation: heroSliderProgress 4.5s linear forwards;
 }
 
-/* Hide scrollbar for Chrome, Safari, Opera, Edge, Firefox */
+/* Hide scrollbar */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
