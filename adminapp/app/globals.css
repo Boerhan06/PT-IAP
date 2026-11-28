@@ -1,0 +1,46 @@
+:root {
+  --brand-espresso: #291C0E;
+  --brand-chestnut: #6E473B;
+  --brand-taupe: #A78D78;
+  --brand-sand: #BEB5A9;
+  --brand-cream: #E1D4C2;
+
+  --font-satoshi: 'Satoshi', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-inter: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: var(--brand-espresso);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-satoshi);
+  letter-spacing: -0.025em;
+}
+
+.shadow-apple {
+  box-shadow:
+    0 20px 44px -14px rgba(41, 28, 14, 0.16),
+    0 8px 20px -6px rgba(41, 28, 14, 0.10),
+    0 0 0 1px rgba(41, 28, 14, 0.06);
+}
+
+.shadow-apple-floating {
+  box-shadow:
+    0 28px 64px -16px rgba(41, 28, 14, 0.24),
+    0 12px 26px -8px rgba(41, 28, 14, 0.14),
+    0 0 0 1px rgba(41, 28, 14, 0.08);
+}
+
+.shadow-apple-pill {
+  box-shadow:
+    0 6px 16px -3px rgba(41, 28, 14, 0.14),
+    0 2px 6px -1px rgba(41, 28, 14, 0.08);
+}
+
+.text-canvas-shadow {
+  text-shadow: 0 2px 10px rgba(41, 28, 14, 0.12);
+}

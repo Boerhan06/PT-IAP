@@ -57,7 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   );
 
   return (
-    <div className="bg-white rounded-[28px] border border-[#BEB5A9]/50 shadow-apple hover:shadow-apple-hover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col group">
+    <div className="bg-white rounded-[28px] border border-[#BEB5A9]/75 shadow-apple hover:shadow-apple-hover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col group">
       
       {/* Product Image Media Frame (Clickable to /produk/[id]) */}
       <Link 
@@ -78,16 +78,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.badge}
           </span>
           {discountPercent > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E1D4C2] text-[#291C0E] shadow-xs flex items-center gap-1 border border-[#BEB5A9]">
-              <Percent className="w-3 h-3 text-[#6E473B]" /> Potong -{discountPercent}%
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E1D4C2] text-[#291C0E] shadow-xs border border-[#BEB5A9]">
+              -{discountPercent}%
             </span>
           )}
         </div>
 
         {/* Certificate Badge */}
         <div className="absolute bottom-3 right-3">
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 text-[#291C0E] backdrop-blur-md shadow-apple-pill border border-[#BEB5A9]/60">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6E473B]" />
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 text-[#291C0E] backdrop-blur-md shadow-apple-pill border border-[#BEB5A9]/60">
             {product.cert}
           </span>
         </div>
@@ -96,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Product Content Details */}
       <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between space-y-4">
         <div>
-          <div className="text-xs font-semibold text-[#A78D78] mb-1">
+          <div className="text-xs font-semibold text-[#6E473B] mb-1">
             {product.subname}
           </div>
           <Link href={`/produk/${product.id}`} className="block group/title">
@@ -104,26 +103,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {product.name}
             </h3>
           </Link>
-          <p className="mt-2 text-xs text-[#7a6454] line-clamp-1 leading-relaxed">
-            {product.description}
-          </p>
           <div className="pt-1.5">
             <Link 
               href={`/produk/${product.id}`}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6E473B] hover:text-[#291C0E] hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6E473B] hover:text-[#291C0E] hover:underline"
             >
-              <span>Spesifikasi &amp; Detail B2B</span>
-              <span className="text-[#A78D78]">↗</span>
+              <span>Detail Produk</span>
+              <span className="text-[#6E473B]">↗</span>
             </Link>
           </div>
         </div>
 
         {/* Dual Tier Pricing Box */}
-        <div className="p-3.5 rounded-2xl bg-[#E1D4C2]/20 border border-[#BEB5A9]/40 space-y-2">
+        <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#BEB5A9]/60 space-y-2">
           {/* Retail vs B2B comparison */}
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#A78D78]">Harga Eceran:</span>
-            <span className={`font-semibold ${!qualifiesForB2B ? 'text-[#291C0E] font-bold' : 'text-[#A78D78] line-through'}`}>
+            <span className="text-[#4F3B2F] font-medium">Eceran</span>
+            <span className={`font-semibold ${!qualifiesForB2B ? 'text-[#291C0E] font-bold' : 'text-[#6E473B]/75 line-through'}`}>
               {formatRupiah(product.priceRetail)}
             </span>
           </div>
@@ -131,27 +127,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-black text-[#291C0E] block">
-                Harga Borongan:
+                Grosir
               </span>
-              <span className="text-[10px] text-[#A78D78] font-medium">{product.b2bLabel}</span>
+              <span className="text-[10px] text-[#5C4438] font-semibold">{product.b2bLabel}</span>
             </div>
             <div className="text-right">
               <span className="text-base font-black text-[#6E473B]">
                 {formatRupiah(product.priceB2B)}
               </span>
-              <span className="text-[10px] text-[#A78D78] block">/{product.unit}</span>
+              <span className="text-[10px] text-[#5C4438] font-semibold block">/{product.unit}</span>
             </div>
           </div>
 
           {/* Active Applied Tier Notification */}
-          <div className="pt-2 border-t border-[#BEB5A9]/30 flex items-center justify-between text-[11px]">
-            <span className="text-[#A78D78]">Skema:</span>
+          <div className="pt-2 border-t border-[#BEB5A9]/40 flex items-center justify-between text-[11px]">
+            <span className="text-[#4F3B2F] font-medium">Status</span>
             <span className={`font-bold px-2.5 py-0.5 rounded-full text-[10px] ${
               qualifiesForB2B 
                 ? 'bg-[#E1D4C2] text-[#291C0E] border border-[#BEB5A9]' 
                 : 'bg-[#f4efe8] text-[#6E473B] border border-[#BEB5A9]/50'
             }`}>
-              {qualifiesForB2B ? 'Harga Borongan Aktif' : 'Harga Eceran'}
+              {qualifiesForB2B ? 'Grosir Aktif' : 'Eceran'}
             </span>
           </div>
         </div>
@@ -194,12 +190,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {added ? (
                 <>
                   <Check className="w-4 h-4" />
-                  <span>Ditambahkan!</span>
+                  <span>Masuk</span>
                 </>
               ) : (
                 <>
                   <ShoppingCart className="w-4 h-4 text-[#E1D4C2]" />
-                  <span>+ Keranjang</span>
+                  <span>Tambah</span>
                 </>
               )}
             </button>
@@ -216,10 +212,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[#6E473B] font-bold hover:text-[#291C0E] transition-colors"
-              title="Beli langsung lewat WhatsApp"
+              title="Pesan lewat WhatsApp"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#6E473B]" />
-              <span>Beli via WA</span>
+              <span>Pesan WA</span>
             </a>
           </div>
         </div>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Base Atmospheric Linen-to-Sand Gradient (Uxintace Earth Palette) -->
+    <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F1E8" />
+      <stop offset="45%" stop-color="#EDE2D3" />
+      <stop offset="100%" stop-color="#E1D4C2" />
+    </linearGradient>
+
+    <!-- Organic Ambient Cloud Pools -->
+    <radialGradient id="cloudTopLeft" cx="15%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#A78D78" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#BEB5A9" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#E1D4C2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cloudCenter" cx="52%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#6E473B" stop-opacity="0.12" />
+      <stop offset="60%" stop-color="#A78D78" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cloudBottomLeft" cx="10%" cy="88%" r="45%">
+      <stop offset="0%" stop-color="#6E473B" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#A78D78" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#E1D4C2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cloudBottomRight" cx="92%" cy="82%" r="36%">
+      <stop offset="0%" stop-color="#A78D78" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#E1D4C2" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#E1D4C2" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Asterisk Gradient Fills -->
+    <linearGradient id="asteriskMainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6E473B" stop-opacity="0.44" />
+      <stop offset="55%" stop-color="#A78D78" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#6E473B" stop-opacity="0.18" />
+    </linearGradient>
+
+    <linearGradient id="asteriskSharpArm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6E473B" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#A78D78" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Diffused Atmospheric Blur Filters (Risograph Style) -->
+    <filter id="softGlowHeavy" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34" />
+    </filter>
+
+    <filter id="softGlowMed" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+
+    <filter id="softGlowLight" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+
+    <!-- Fine Tactile Film / Risograph Grain Texture -->
+    <filter id="risographGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0.22 0    0    0 0.16
+        0    0.16 0    0 0.11
+        0    0    0.12 0 0.08
+        0    0    0    0.18 0" in="noise" result="warmNoise" />
+    </filter>
+  </defs>
+
+  <!-- 1. Base Canvas & Organic Atmospheric Washes -->
+  <rect width="1920" height="1080" fill="url(#baseBg)" />
+  <rect width="1920" height="1080" fill="url(#cloudTopLeft)" />
+  <rect width="1920" height="1080" fill="url(#cloudCenter)" />
+  <rect width="1920" height="1080" fill="url(#cloudBottomLeft)" />
+  <rect width="1920" height="1080" fill="url(#cloudBottomRight)" />
+
+  <!-- 2. Primary Upper-Left Asterisk Motif (Soft Diffused Layer + Crisp Edge Arm) -->
+  <g transform="translate(520, 290) rotate(-18)">
+    <!-- Soft heavy outer aura -->
+    <g filter="url(#softGlowHeavy)" fill="url(#asteriskMainGrad)" opacity="0.85">
+      <rect x="-52" y="-270" width="104" height="540" rx="6" />
+      <rect x="-52" y="-270" width="104" height="540" rx="6" transform="rotate(72)" />
+      <rect x="-52" y="-270" width="104" height="540" rx="6" transform="rotate(144)" />
+    </g>
+
+    <!-- Mid diffused body -->
+    <g filter="url(#softGlowMed)" fill="#6E473B" opacity="0.22">
+      <rect x="-46" y="-245" width="92" height="490" rx="4" />
+      <rect x="-46" y="-245" width="92" height="490" rx="4" transform="rotate(72)" />
+      <rect x="-46" y="-245" width="92" height="490" rx="4" transform="rotate(144)" />
+    </g>
+
+    <!-- Signature Crisp Upper-Left Arm (mirrors the sharp edge in the reference) -->
+    <rect x="-250" y="-44" width="230" height="88" rx="3" fill="url(#asteriskSharpArm)" transform="rotate(34)" filter="url(#softGlowLight)" />
+    <rect x="-245" y="-42" width="180" height="84" rx="2" fill="#6E473B" opacity="0.20" transform="rotate(34)" />
+  </g>
+
+  <!-- 3. Secondary Lower-Right Mini Asterisk Motif -->
+  <g transform="translate(1520, 860) rotate(22)">
+    <!-- Soft outer glow -->
+    <g filter="url(#softGlowMed)" fill="#6E473B" opacity="0.32">
+      <rect x="-18" y="-92" width="36" height="184" rx="3" />
+      <rect x="-18" y="-92" width="36" height="184" rx="3" transform="rotate(72)" />
+      <rect x="-18" y="-92" width="36" height="184" rx="3" transform="rotate(144)" />
+    </g>
+
+    <!-- Sharper core cross -->
+    <g fill="#6E473B" opacity="0.26">
+      <rect x="-15" y="-76" width="30" height="152" rx="2" transform="rotate(72)" />
+      <rect x="-15" y="-76" width="30" height="152" rx="2" transform="rotate(144)" />
+    </g>
+  </g>
+
+  <!-- 4. Far-Right Ambient Light Bloom -->
+  <ellipse cx="1885" cy="790" rx="140" ry="220" fill="#A78D78" opacity="0.26" filter="url(#softGlowHeavy)" />
+
+  <!-- 5. Tactile Fine Film Grain Overlay -->
+  <rect width="1920" height="1080" filter="url(#risographGrain)" opacity="0.55" style="mix-blend-mode: multiply;" />
+</svg>

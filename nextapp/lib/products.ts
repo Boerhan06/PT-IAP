@@ -7,6 +7,7 @@ export const COMPANY_INFO = {
   address: 'Jl. Lulurung II, Kp. Cijengkol RT/RW 001/006, Desa Wangunsari, Kecamatan Lembang, Kabupaten Bandung Barat, Jawa Barat 40391',
   phone1: '0852 6545 8819',
   phone2: '0852 2257 9391',
+  googleMapsUrl: 'https://maps.google.com/?q=Desa+Wangunsari+Lembang+Bandung+Barat',
   whatsapp1: 'https://wa.me/6285265458819?text=Halo%20PT%20IAP%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20bangunan%20dan%20jasa',
   whatsapp2: 'https://wa.me/6285222579391?text=Halo%20PT%20IAP%2C%20saya%20ingin%20minta%20penawaran%20harga%20proyek',
   visi: 'Menjadi perusahaan perdagangan dan jasa terdepan di dunia, yang selalu memberikan nilai tambah bagi pelanggan dan memberikan dampak positif bagi masyarakat dan lingkungan.',

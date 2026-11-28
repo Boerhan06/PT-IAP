@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+<defs>
+
+      <!-- Soft Ambient Linen Gradient for Canvas -->
+      <linearGradient id="canvasGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FAF6F0" stop-opacity="0.85" />
+        <stop offset="50%" stop-color="#F3ECE1" stop-opacity="0.90" />
+        <stop offset="100%" stop-color="#E5D9C8" stop-opacity="0.95" />
+      </linearGradient>
+
+      <!-- Soft Translucent Espresso Shadows -->
+      <filter id="shadow-deep" x="-30%" y="-30%" width="180%" height="180%">
+        <feDropShadow dx="10" dy="14" stdDeviation="14" flood-color="#291C0E" flood-opacity="0.14" />
+      </filter>
+
+      <filter id="shadow-soft" x="-30%" y="-30%" width="180%" height="180%">
+        <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#291C0E" flood-opacity="0.10" />
+      </filter>
+
+      <filter id="shadow-heavy" x="-40%" y="-40%" width="200%" height="200%">
+        <feDropShadow dx="14" dy="18" stdDeviation="18" flood-color="#291C0E" flood-opacity="0.18" />
+      </filter>
+
+      <!-- Deep Espresso Gradients with High Transparency -->
+      <linearGradient id="espressoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#291C0E" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#1E140A" stop-opacity="0.55" />
+      </linearGradient>
+
+      <linearGradient id="chestnutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6E473B" stop-opacity="0.40" />
+        <stop offset="100%" stop-color="#58372d" stop-opacity="0.50" />
+      </linearGradient>
+
+      <!-- Semi-transparent White Architectural Ribbons -->
+      <linearGradient id="whiteGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75" />
+        <stop offset="100%" stop-color="#F5EFE6" stop-opacity="0.60" />
+      </linearGradient>
+
+      <linearGradient id="whiteGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.80" />
+        <stop offset="100%" stop-color="#EFE7DA" stop-opacity="0.65" />
+      </linearGradient>
+    
+</defs>
+<rect width="1920" height="1080" fill="#FAF7F2" />
+<rect width="1920" height="1080" fill="url(#canvasGrad)" />
+<g id="geometric-layers" opacity="0.65">
+<!-- TOP-LEFT CORNER FRAMES -->
+<g transform="translate(-100, -180) rotate(45 300 300)">
+
+      <path d="M 70,70 L 530,70 L 530,530 L 70,530 Z M 140,140 L 140,460 L 460,460 L 460,140 Z"
+            fill="url(#espressoGrad)" fill-rule="evenodd" filter="url(#shadow-deep)" />
+    
+
+      <path d="M 160,160 L 440,160 L 440,440 L 160,440 Z M 215,215 L 215,385 L 385,385 L 385,215 Z"
+            fill="url(#whiteGrad1)" fill-rule="evenodd" filter="url(#shadow-soft)" />
+    
+
+      <rect x="235" y="235" width="130" height="130" fill="url(#espressoGrad)" filter="url(#shadow-soft)" />
+    
+</g>
+<!-- BOTTOM-LEFT ANGLED ACCENTS -->
+<g transform="translate(600, 950) rotate(-45 0 0)">
+
+      <path d="M -150,-150 L 250,-150 L 250,250 L -150,250 Z M -90,-90 L -90,190 L 190,190 L 190,-90 Z"
+            fill="url(#espressoGrad)" fill-rule="evenodd" filter="url(#shadow-deep)" />
+    
+
+      <path d="M -80,-80 L 180,-80 L 180,180 L -80,180 Z M -30,-30 L -30,130 L 130,130 L 130,-30 Z"
+            fill="url(#whiteGrad1)" fill-rule="evenodd" filter="url(#shadow-heavy)" />
+    
+</g>
+<!-- MAIN RIGHT INTERLOCKING CLUSTER -->
+<g transform="rotate(-45 1520 450)">
+<rect x="1450" y="-300" width="280" height="280" fill="url(#espressoGrad)" filter="url(#shadow-deep)" />
+
+      <path d="M 1250,350 L 1800,350 L 1800,900 L 1250,900 Z M 1340,440 L 1340,810 L 1710,810 L 1710,440 Z"
+            fill="url(#espressoGrad)" fill-rule="evenodd" filter="url(#shadow-deep)" />
+    
+
+      <path d="M 1100,50 L 1700,50 L 1700,650 L 1100,650 Z M 1190,140 L 1190,560 L 1610,560 L 1610,140 Z"
+            fill="url(#whiteGrad1)" fill-rule="evenodd" filter="url(#shadow-deep)" />
+    
+
+      <rect x="850" y="240" width="600" height="90" fill="url(#espressoGrad)" filter="url(#shadow-deep)" />
+    
+
+      <rect x="1270" y="220" width="260" height="260" fill="url(#espressoGrad)" filter="url(#shadow-deep)" />
+    
+
+      <path d="M 1320,270 L 1480,270 L 1480,430 L 1320,430 Z M 1355,305 L 1355,395 L 1445,395 L 1445,305 Z"
+            fill="url(#chestnutGrad)" fill-rule="evenodd" filter="url(#shadow-soft)" />
+    
+
+      <rect x="1100" y="-120" width="90" height="680" fill="url(#whiteGrad2)" filter="url(#shadow-heavy)" />
+    
+
+      <rect x="980" y="380" width="550" height="85" fill="url(#whiteGrad1)" filter="url(#shadow-heavy)" />
+    
+
+      <path d="M 1020,420 L 1520,420 L 1520,920 L 1020,920 Z M 1110,510 L 1110,830 L 1430,830 L 1430,510 Z"
+            fill="url(#whiteGrad1)" fill-rule="evenodd" filter="url(#shadow-heavy)" />
+    
+
+      <rect x="1170" y="480" width="380" height="90" fill="url(#espressoGrad)" filter="url(#shadow-heavy)" />
+    
+
+      <rect x="1650" y="100" width="300" height="95" fill="url(#espressoGrad)" filter="url(#shadow-soft)" />
+    
+</g>
+</g>
+</svg>

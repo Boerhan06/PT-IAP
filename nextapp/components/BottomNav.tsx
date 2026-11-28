@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import { COMPANY_INFO } from '@/lib/products';
 import { 
   Boxes, 
@@ -71,7 +72,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     },
     {
       id: 'radar' as NavTabId,
-      label: 'Lacak GPS',
+      label: 'Peta Ongkir',
       icon: (props: { className?: string }) => (
         <MapPin {...props} size={22} strokeWidth={1.9} />
       ),
@@ -157,13 +158,15 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               </span>
 
               {/* Subtle Apple-style Active Indicator Dot */}
-              <span 
-                className={`w-1 h-1 rounded-full mt-0.5 transition-all duration-200 ${
-                  isActive 
-                    ? 'bg-[#6E473B] scale-100 opacity-100 shadow-xs' 
-                    : 'bg-transparent scale-0 opacity-0'
-                }`} 
-              />
+              <div className="h-1.5 flex items-center justify-center mt-0.5">
+                {isActive && (
+                  <motion.span
+                    layoutId="bottom-nav-dot"
+                    transition={{ type: 'spring', stiffness: 460, damping: 30 }}
+                    className="w-1 h-1 rounded-full bg-[#6E473B] shadow-xs"
+                  />
+                )}
+              </div>
             </button>
           );
         })}

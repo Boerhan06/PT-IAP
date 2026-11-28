@@ -117,10 +117,10 @@ export default function RootLayout({
                       card: '#ffffff',
                     },
                     boxShadow: {
-                      apple: '0 10px 28px -6px rgba(41, 28, 14, 0.08), 0 4px 10px -2px rgba(41, 28, 14, 0.04)',
-                      'apple-hover': '0 20px 42px -8px rgba(41, 28, 14, 0.14), 0 8px 18px -4px rgba(41, 28, 14, 0.06)',
-                      'apple-floating': '0 18px 45px -10px rgba(41, 28, 14, 0.16), 0 8px 16px -4px rgba(41, 28, 14, 0.06)',
-                      'apple-pill': '0 8px 24px -4px rgba(41, 28, 14, 0.10)',
+                      apple: '0 14px 36px -6px rgba(41, 28, 14, 0.14), 0 6px 16px -3px rgba(41, 28, 14, 0.09), 0 1px 3px 0 rgba(41, 28, 14, 0.07)',
+                      'apple-hover': '0 24px 52px -8px rgba(41, 28, 14, 0.20), 0 10px 24px -4px rgba(41, 28, 14, 0.12), 0 2px 6px 0 rgba(41, 28, 14, 0.08)',
+                      'apple-floating': '0 22px 54px -10px rgba(41, 28, 14, 0.22), 0 10px 22px -4px rgba(41, 28, 14, 0.12), 0 2px 6px 0 rgba(41, 28, 14, 0.08)',
+                      'apple-pill': '0 8px 22px -4px rgba(41, 28, 14, 0.14), 0 3px 8px -2px rgba(41, 28, 14, 0.08)',
                     },
                     borderRadius: {
                       '2xl': '1.25rem',

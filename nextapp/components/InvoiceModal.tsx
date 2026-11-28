@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CartItem, ShippingMethod, PaymentMethod } from '@/types';
 import { LOGISTICS_HUBS, calculateCartTotals, COMPANY_INFO } from '@/lib/products';
 import { IAPLogo } from '@/components/IAPLogo';
+import { APPLE_EASE } from '@/components/MotionPrimitives';
 import { formatRupiah } from '@/lib/utils';
 import { 
   X, 
@@ -36,8 +38,6 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
   paymentMethod,
   onOpenRadar
 }) => {
-  if (!isOpen) return null;
-
   const totals = calculateCartTotals(cart, isB2BMode, selectedLocation, shippingMethod);
   const currentHub = LOGISTICS_HUBS[selectedLocation] || LOGISTICS_HUBS.lembang;
   
@@ -65,15 +65,27 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs no-print" 
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs no-print"
+          />
 
-      {/* Modal Dialog Window */}
-      <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-apple border border-[#BEB5A9] overflow-hidden z-10 flex flex-col max-h-[92vh]">
+          {/* Modal Dialog Window */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            className="relative w-full max-w-3xl bg-white rounded-3xl shadow-apple-floating border border-[#BEB5A9] overflow-hidden z-10 flex flex-col max-h-[92vh]"
+          >
         
         {/* Header Actions (Excluded in Print) */}
         <div className="px-6 py-4 bg-[#E1D4C2]/30 border-b border-[#BEB5A9]/40 flex items-center justify-between no-print">
@@ -290,7 +302,9 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
           </div>
         </div>
 
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 };

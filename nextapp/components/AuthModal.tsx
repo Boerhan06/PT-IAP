@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { IAPLogo } from '@/components/IAPLogo';
 import { COMPANY_INFO } from '@/lib/products';
+import { APPLE_EASE } from '@/components/MotionPrimitives';
 import { 
   X, 
   Lock, 
@@ -48,8 +50,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMessage(null);
     setSuccessInfo(null);
   }, [initialMode, isOpen]);
-
-  if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,15 +119,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Dark backdrop blur */}
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300" 
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          {/* Dark backdrop blur */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+          />
 
-      {/* Apple Styled Dialog Container */}
-      <div className="relative w-full max-w-md bg-white rounded-[32px] shadow-apple border border-[#BEB5A9] overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+          {/* Apple Styled Dialog Container */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            className="relative w-full max-w-md bg-white rounded-[32px] shadow-apple-floating border border-[#BEB5A9] overflow-hidden z-10"
+          >
         
         {/* Header with Switcher Tabs */}
         <div className="p-6 bg-[#E1D4C2]/30 border-b border-[#BEB5A9]/40">
@@ -200,8 +212,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === 'register' && (
-              <>
+            <AnimatePresence initial={false}>
+              {mode === 'register' && (
+                <motion.div
+                  key="register-fields"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.26, ease: APPLE_EASE }}
+                  className="space-y-4 overflow-hidden"
+                >
                 {/* Full Name */}
                 <div>
                   <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
@@ -263,8 +283,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     ))}
                   </div>
                 </div>
-              </>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Phone or WhatsApp */}
             <div>
@@ -357,7 +378,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         </div>
 
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 };

@@ -56,8 +56,9 @@ coverage/
 *.lcov
 .nyc_output
 
-# Temp files
+# Temp & Automation files
 *.tmp
 *.temp
 .tempmediaStorage/
 .system_generated/
+.playwright-mcp/

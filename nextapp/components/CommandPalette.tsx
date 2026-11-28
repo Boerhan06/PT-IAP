@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CATALOG_PRODUCTS, COMPANY_INFO } from '@/lib/products';
+import { APPLE_EASE } from '@/components/MotionPrimitives';
 import { formatRupiah } from '@/lib/utils';
 import { 
   Search, 
@@ -53,8 +55,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const filteredProducts = CATALOG_PRODUCTS.filter(p => 
     p.name.toLowerCase().includes(query.toLowerCase()) ||
     p.subname.toLowerCase().includes(query.toLowerCase()) ||
@@ -62,15 +62,27 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4">
-      {/* Backdrop */}
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs" 
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+          />
 
-      {/* Palette Container */}
-      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-apple border border-[#BEB5A9] overflow-hidden z-10 flex flex-col">
+          {/* Palette Container */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            transition={{ duration: 0.24, ease: APPLE_EASE }}
+            className="relative w-full max-w-xl bg-white rounded-3xl shadow-apple-floating border border-[#BEB5A9] overflow-hidden z-10 flex flex-col"
+          >
         
         {/* Search Input Bar */}
         <div className="p-4 border-b border-[#BEB5A9]/40 flex items-center gap-3 bg-[#E1D4C2]/30">
@@ -204,7 +216,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           <span>Shortcut: <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#BEB5A9] font-mono font-bold text-[#291C0E]">Ctrl+K</kbd></span>
         </div>
 
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 };

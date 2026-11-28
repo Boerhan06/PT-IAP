@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CartItem, ShippingMethod, PaymentMethod } from '@/types';
 import { LOGISTICS_HUBS, calculateCartTotals, COMPANY_INFO } from '@/lib/products';
+import { APPLE_EASE } from '@/components/MotionPrimitives';
+import { CustomSelect } from '@/components/CustomSelect';
 import { formatRupiah } from '@/lib/utils';
 import { 
   X, 
@@ -50,8 +53,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const [orderNotes, setOrderNotes] = useState('');
 
-  if (!isOpen) return null;
-
   const totals = calculateCartTotals(cart, isB2BMode, selectedLocation, shippingMethod);
   const currentHub = LOGISTICS_HUBS[selectedLocation] || LOGISTICS_HUBS.lembang;
 
@@ -65,15 +66,29 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Dark backdrop blur overlay */}
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-300" 
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          {/* Dark backdrop blur overlay */}
+          <motion.div
+            key="cart-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+          />
 
-      {/* Drawer Container */}
-      <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300 border-l border-[#BEB5A9]/50">
+          {/* Drawer Container */}
+          <motion.div
+            key="cart-panel"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 32, stiffness: 340, mass: 0.9 }}
+            className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 border-l border-[#BEB5A9]/50"
+          >
         
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#BEB5A9]/40 flex items-center justify-between bg-[#E1D4C2]/30">
@@ -105,7 +120,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         {/* Scrollable Items & Settings Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {cart.length === 0 ? (
-            <div className="text-center py-16 space-y-3">
+            <motion.div
+              key="cart-empty"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25, ease: APPLE_EASE }}
+              className="text-center py-16 space-y-3"
+            >
               <div className="w-16 h-16 mx-auto bg-[#E1D4C2]/30 rounded-full flex items-center justify-center text-[#A78D78]">
                 <ShoppingBag className="w-8 h-8 opacity-40" />
               </div>
@@ -113,7 +134,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <p className="text-xs text-[#A78D78] max-w-xs mx-auto font-medium">
                 Pilih material konstruksi atau perlengkapan sumur bor dari katalog untuk mulai memesan.
               </p>
-            </div>
+            </motion.div>
           ) : (
             <>
               {/* Item List */}
@@ -124,11 +145,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     (diskon grosir otomatis)
                   </span>
                 </div>
-                {totals.itemsCalculated.map((item) => (
-                  <div
-                    key={item.productId}
-                    className="p-3.5 rounded-2xl border border-[#BEB5A9]/50 bg-white hover:border-[#6E473B]/30 transition-all flex gap-3 items-start shadow-xs"
-                  >
+                <AnimatePresence initial={false} mode="popLayout">
+                  {totals.itemsCalculated.map((item) => (
+                    <motion.div
+                      layout
+                      key={item.productId}
+                      initial={{ opacity: 0, x: 24, scale: 0.97 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: 40, scale: 0.95 }}
+                      transition={{ duration: 0.24, ease: APPLE_EASE }}
+                      className="p-3.5 rounded-2xl border border-[#BEB5A9]/50 bg-white hover:border-[#6E473B]/30 transition-colors flex gap-3 items-start shadow-xs"
+                    >
                     <div className="w-14 h-14 rounded-xl bg-[#E1D4C2]/20 overflow-hidden flex-shrink-0 border border-[#BEB5A9]/30">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -187,8 +214,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
+                </AnimatePresence>
               </div>
 
               {/* Destination & Logistics Selection */}
@@ -203,17 +231,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </span>
                 </div>
 
-                <select
+                <CustomSelect
                   value={selectedLocation}
-                  onChange={(e) => onSelectLocation(e.target.value)}
-                  className="w-full bg-white border border-[#BEB5A9] rounded-xl p-2.5 text-xs font-semibold text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
-                >
-                  {Object.values(LOGISTICS_HUBS).map((hub) => (
-                    <option key={hub.id} value={hub.id}>
-                      {hub.label}
-                    </option>
-                  ))}
-                </select>
+                  onChange={onSelectLocation}
+                  variant="rounded"
+                  size="sm"
+                  options={Object.values(LOGISTICS_HUBS).map((hub) => ({
+                    value: hub.id,
+                    label: hub.label,
+                    sublabel: `${hub.distanceKm} km dari Depo`,
+                  }))}
+                />
 
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <button
@@ -333,8 +361,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Footer Financial Summary & Dual Action Buttons */}
-        {cart.length > 0 && (
-          <div className="p-6 border-t border-[#BEB5A9]/40 bg-[#E1D4C2]/20 space-y-4">
+        <AnimatePresence>
+          {cart.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.24, ease: APPLE_EASE }}
+              className="p-6 border-t border-[#BEB5A9]/40 bg-[#E1D4C2]/20 space-y-4"
+            >
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-[#6E473B]/90 font-medium">
                 <span>Subtotal Material:</span>
@@ -392,10 +427,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ArrowRight className="w-4 h-4 text-[#BEB5A9]" />
               </button>
             </div>
-          </div>
-        )}
+          </motion.div>
+          )}
+        </AnimatePresence>
 
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 };

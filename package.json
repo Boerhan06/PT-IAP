@@ -10,7 +10,10 @@
     "dev": "npm --prefix nextapp run dev",
     "build": "npm --prefix nextapp run build",
     "start": "npm --prefix nextapp run start",
-    "lint": "npm --prefix nextapp run lint"
+    "lint": "npm --prefix nextapp run lint",
+    "admin": "npm --prefix adminapp run dev",
+    "admin:build": "npm --prefix adminapp run build",
+    "admin:start": "npm --prefix adminapp run start"
   },
   "keywords": [
     "pt-iap",

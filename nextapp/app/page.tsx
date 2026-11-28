@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ProductCategory, CartItem, ShippingMethod, PaymentMethod } from '@/types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ProductCategory, Product, CartItem, ShippingMethod, PaymentMethod } from '@/types';
 import { CATALOG_PRODUCTS, COMPANY_INFO } from '@/lib/products';
+import { supabase } from '@/lib/supabase';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { CategoryTabs } from '@/components/CategoryTabs';
@@ -18,6 +20,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { AuthModal } from '@/components/AuthModal';
 import { Footer } from '@/components/Footer';
 import { BottomNav, NavTabId } from '@/components/BottomNav';
+import { Reveal, APPLE_EASE } from '@/components/MotionPrimitives';
 import {
   ShieldCheck,
   Truck,
@@ -40,6 +43,7 @@ export default function Home() {
   const [shippingMethod, setShippingMethod] = useState<ShippingMethod>('armada');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [bottomActiveTab, setBottomActiveTab] = useState<NavTabId>('katalog');
 
   // Seeded Cart with genuine PT IAP catalog items
@@ -48,6 +52,115 @@ export default function Home() {
     { productId: 'semen-padang-50kg', qty: 40 },
     { productId: 'pasir-pasang-truk', qty: 1 }
   ]);
+
+  // Dynamic live products synced with Supabase and Admin Control Center
+  const [products, setProducts] = useState<Product[]>(CATALOG_PRODUCTS);
+
+  useEffect(() => {
+    // 1. Fetch live products from Supabase
+    const fetchLiveProducts = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('products')
+          .select('*')
+          .eq('is_active', true);
+
+        if (!error && data && data.length > 0) {
+          const liveMapped: Product[] = data.map((d: any) => {
+            const fallback = CATALOG_PRODUCTS.find(cp => cp.id === (d.slug || d.id));
+            return {
+              id: d.slug || d.id,
+              name: d.name,
+              subname: fallback?.subname || d.name,
+              category: d.category as ProductCategory,
+              unit: d.unit,
+              priceRetail: Number(d.price_retail),
+              priceB2B: Number(d.price_wholesale),
+              moqB2B: Number(d.min_wholesale_qty) || 1,
+              b2bLabel: fallback?.b2bLabel || 'Harga Grosir Pabrik',
+              badge: fallback?.badge || (d.stock_status === 'ready' ? 'Ready Depo' : 'Stok Menipis'),
+              cert: fallback?.cert || 'SNI Certified',
+              icon: fallback?.icon || 'Package',
+              image: d.image_url || fallback?.image || '/images/materials/besi_10.jpg',
+              description: d.description || fallback?.description || '',
+              isService: d.category === 'jasa'
+            };
+          });
+          setProducts(liveMapped);
+        } else {
+          // Check local synced cache from Admin Control
+          const localCache = localStorage.getItem('ptiap_products');
+          if (localCache) {
+            try {
+              const parsed = JSON.parse(localCache);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                const mappedFromLocal = parsed.map((p: any) => {
+                  const fallback = CATALOG_PRODUCTS.find(cp => cp.id === p.id);
+                  return {
+                    id: p.id,
+                    name: p.name,
+                    subname: p.subname || fallback?.subname || p.name,
+                    category: p.category as ProductCategory,
+                    unit: p.unit,
+                    priceRetail: p.price_retail,
+                    priceB2B: p.price_wholesale,
+                    moqB2B: p.min_wholesale_qty || 1,
+                    b2bLabel: fallback?.b2bLabel || 'Harga Grosir Pabrik',
+                    badge: fallback?.badge || (p.stock_status === 'ready' ? 'Ready Depo' : 'Stok Menipis'),
+                    cert: p.cert || fallback?.cert || 'SNI Certified',
+                    icon: fallback?.icon || 'Package',
+                    image: p.image_url || fallback?.image || '/images/materials/besi_10.jpg',
+                    description: p.description || fallback?.description || '',
+                    isService: p.category === 'jasa'
+                  };
+                });
+                setProducts(mappedFromLocal);
+              }
+            } catch (e) {}
+          }
+        }
+      } catch (err) {
+        // Fallback to CATALOG_PRODUCTS
+      }
+    };
+
+    fetchLiveProducts();
+
+    // Listen to storage sync events across tabs
+    const handleStorageUpdate = (e: StorageEvent) => {
+      if (e.key === 'ptiap_products' && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed)) {
+            const mappedFromLocal = parsed.map((p: any) => {
+              const fallback = CATALOG_PRODUCTS.find(cp => cp.id === p.id);
+              return {
+                id: p.id,
+                name: p.name,
+                subname: p.subname || fallback?.subname || p.name,
+                category: p.category as ProductCategory,
+                unit: p.unit,
+                priceRetail: p.price_retail,
+                priceB2B: p.price_wholesale,
+                moqB2B: p.min_wholesale_qty || 1,
+                b2bLabel: fallback?.b2bLabel || 'Harga Grosir Pabrik',
+                badge: fallback?.badge || (p.stock_status === 'ready' ? 'Ready Depo' : 'Stok Menipis'),
+                cert: p.cert || fallback?.cert || 'SNI Certified',
+                icon: fallback?.icon || 'Package',
+                image: p.image_url || fallback?.image || '/images/materials/besi_10.jpg',
+                description: p.description || fallback?.description || '',
+                isService: p.category === 'jasa'
+              };
+            });
+            setProducts(mappedFromLocal);
+          }
+        } catch (err) {}
+      }
+    };
+
+    window.addEventListener('storage', handleStorageUpdate);
+    return () => window.removeEventListener('storage', handleStorageUpdate);
+  }, []);
 
   // Modal Visibility States
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -82,7 +195,7 @@ export default function Home() {
       return [...prev, { productId, qty: qtyToAdd }];
     });
 
-    const product = CATALOG_PRODUCTS.find(p => p.id === productId);
+    const product = products.find(p => p.id === productId);
     showToast(`Berhasil menambahkan ${qtyToAdd}x ${product?.name || 'Material'}!`);
   };
 
@@ -121,13 +234,42 @@ export default function Home() {
     setIsCartOpen(true);
   };
 
-  // Filter products by active category
-  const filteredProducts = CATALOG_PRODUCTS.filter(p =>
-    activeCategory === 'all' ? true : p.category === activeCategory
-  );
+  // Filter products by active category and search query
+  const filteredProducts = products.filter(p => {
+    const matchesCategory = activeCategory === 'all' ? true : p.category === activeCategory;
+    if (!searchQuery.trim()) return matchesCategory;
+    const q = searchQuery.trim().toLowerCase();
+    return (
+      matchesCategory &&
+      (p.name.toLowerCase().includes(q) ||
+        p.subname.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q))
+    );
+  });
+
+  const handleHeroSearchSubmit = (q: string) => {
+    setSearchQuery(q);
+    if (q.trim()) {
+      setActiveCategory('all');
+      const count = products.filter(
+        p =>
+          p.name.toLowerCase().includes(q.trim().toLowerCase()) ||
+          p.subname.toLowerCase().includes(q.trim().toLowerCase()) ||
+          p.category.toLowerCase().includes(q.trim().toLowerCase()) ||
+          p.description.toLowerCase().includes(q.trim().toLowerCase())
+      ).length;
+      showToast(
+        count > 0
+          ? `Ditemukan ${count} material untuk "${q.trim()}"`
+          : `Tidak ada material untuk "${q.trim()}"`
+      );
+    }
+    scrollToCatalog();
+  };
 
   // Category counts
-  const categoryCounts = CATALOG_PRODUCTS.reduce((acc, p) => {
+  const categoryCounts = products.reduce((acc, p) => {
     acc['all'] = (acc['all'] || 0) + 1;
     acc[p.category] = (acc[p.category] || 0) + 1;
     return acc;
@@ -154,14 +296,23 @@ export default function Home() {
     <div className="min-h-screen flex flex-col text-[#291C0E] antialiased selection:bg-[#6E473B] selection:text-white">
 
       {/* Toast Notification Container */}
-      {toastMessage && (
-        <div className="fixed bottom-24 sm:bottom-8 right-6 z-50 animate-in slide-in-from-bottom duration-300">
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#291C0E] text-[#E1D4C2] font-bold text-xs shadow-2xl border border-[#A78D78]">
-            <CheckCircle2 className="w-4 h-4 text-[#A78D78]" />
-            <span>{toastMessage}</span>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            key={toastMessage}
+            initial={{ opacity: 0, y: 24, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            className="fixed bottom-24 sm:bottom-8 right-6 z-50"
+          >
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#291C0E] text-[#E1D4C2] font-bold text-xs shadow-2xl border border-[#A78D78]">
+              <CheckCircle2 className="w-4 h-4 text-[#A78D78]" />
+              <span>{toastMessage}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main Navbar Header */}
       <Navbar
@@ -188,202 +339,285 @@ export default function Home() {
 
       {/* Hero Section */}
       <Hero
+        products={products}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onSearchSubmit={handleHeroSearchSubmit}
         onOpenBoQ={() => setIsBoQOpen(true)}
         onOpenProfile={() => setIsProfileOpen(true)}
         onScrollToCatalog={scrollToCatalog}
       />
 
       {/* Real Depo & Material Operations Showcase */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <section className="pt-2 pb-8 sm:pt-3 sm:pb-10 px-4 sm:px-6 lg:px-8 w-full">
+        <Reveal className="max-w-[1840px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           
           {/* Card 1: Featured Operation & Fleet (7 cols) */}
-          <div className="lg:col-span-7 rounded-[32px] bg-white border border-[#BEB5A9]/50 overflow-hidden shadow-apple flex flex-col justify-between">
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#E1D4C2]/30">
+          <div className="lg:col-span-7 rounded-[28px] sm:rounded-[32px] bg-white border border-[#BEB5A9]/75 overflow-hidden shadow-apple flex flex-col justify-between">
+            <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[#E1D4C2]/30">
               <img 
                 src="/images/sand_delivery.jpg" 
                 alt="Pengiriman Pasir Truk Penuh PT IAP Depo Lembang"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute top-4 left-4">
-                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291C0E]/90 text-[#E1D4C2] backdrop-blur-md shadow-apple-pill flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-[#A78D78]" />
-                  <span>Armada Dump Truck Siaga Depo Lembang</span>
+              <div className="absolute top-3 left-3">
+                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-[#291C0E]/90 text-[#E1D4C2] backdrop-blur-md shadow-apple-pill">
+                  Armada Siaga
                 </span>
               </div>
             </div>
-            <div className="p-7 space-y-3">
-              <h3 className="font-heading text-xl sm:text-2xl font-black text-[#291C0E] leading-tight">
-                Muatan Pasir &amp; Split 1 Truk Penuh, Dikirim Langsung ke Titik Proyek
+            <div className="p-5 sm:p-6 space-y-2.5">
+              <h3 className="font-heading text-lg sm:text-xl font-black text-[#291C0E] leading-tight">
+                Pasir &amp; Split 1 Truk
               </h3>
-              <p className="text-xs sm:text-sm text-[#7a6454] leading-relaxed">
-                Jaminan kubikasi indeks bak kayu penuh tanpa pengurangan takaran. Armada siap kirim ke seluruh wilayah Lembang, Cimahi, dan Bandung Barat dengan opsi bayar di tempat (COD) setelah material dicek mandor.
+              <p className="text-xs sm:text-[13px] text-[#7a6454] leading-relaxed">
+                Kubikasi bak kayu 7 m³ penuh dengan opsi bayar COD.
               </p>
-              <div className="pt-2 flex flex-wrap gap-2 text-xs font-semibold text-[#6E473B]">
-                <span className="px-3 py-1 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
-                  Indeks Bak Kayu 7 m³ Penuh
+              <div className="pt-1 flex flex-wrap gap-1.5 text-[11px] font-semibold text-[#6E473B]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
+                  Bak 7 m³ Penuh
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
-                  Armada Mandiri Tanpa Perantara
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
+                  Armada Sendiri
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
-                  Cek Fisik Sebelum Bayar
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E1D4C2]/30 border border-[#BEB5A9]/60">
+                  Bayar COD
                 </span>
               </div>
             </div>
           </div>
 
           {/* Card 2 & 3: Varied Secondary Editorial Cards (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6 justify-between">
+          <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
             
             {/* Warehouse & Stock Assurance Card */}
-            <div className="flex-1 rounded-[32px] bg-white border border-[#BEB5A9]/50 overflow-hidden shadow-apple p-6 sm:p-7 flex flex-col justify-between">
-              <div className="flex items-start gap-4">
+            <div className="flex-1 rounded-[28px] sm:rounded-[32px] bg-white border border-[#BEB5A9]/50 overflow-hidden shadow-apple p-4 sm:p-5 flex flex-col justify-center">
+              <div className="flex items-center gap-3.5">
                 <img 
                   src="/images/cement_depot.jpg" 
                   alt="Gudang Semen dan Besi SNI PT IAP"
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 border border-[#BEB5A9]/40"
+                  className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover shrink-0 border border-[#BEB5A9]/40"
                 />
-                <div className="space-y-1.5">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1D4C2] text-[#291C0E]">
-                    Pasokan Pabrik Resmi
+                <div className="space-y-1">
+                  <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E1D4C2] text-[#291C0E]">
+                    Pabrik Resmi
                   </span>
-                  <h4 className="text-base font-extrabold text-[#291C0E] leading-snug">
-                    Semen &amp; Besi Full SNI Tangan Pertama
+                  <h4 className="text-sm sm:text-base font-extrabold text-[#291C0E] leading-snug">
+                    Semen &amp; Besi SNI
                   </h4>
-                  <p className="text-xs text-[#7a6454] leading-relaxed">
-                    Stok langsung pabrik Semen Padang, Tiga Roda, dan baja tulangan SNI presisi. Pembelian partai besar otomatis dipotong faktur resmi.
+                  <p className="text-[11px] sm:text-xs text-[#7a6454] leading-relaxed line-clamp-2">
+                    Stok pabrik langsung dengan potongan faktur grosir otomatis.
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Direct Contractor Trust & Speed Card */}
-            <div className="rounded-[32px] bg-[#6E473B] text-white p-6 sm:p-7 shadow-apple space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#E1D4C2]">
-                  Sistem Transaksi Mandor &amp; Kontraktor
+            <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-[#291C0E] border border-[#6E473B]/50 text-white p-5 sm:p-5.5 shadow-apple flex flex-col justify-between space-y-3">
+              {/* Subtle Warm Lighting Accent */}
+              <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#6E473B]/35 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#6E473B]/70 text-[#E1D4C2] border border-[#A78D78]/30 shadow-xs">
+                  Khusus Proyek
                 </span>
-                <CheckCircle2 className="w-5 h-5 text-[#E1D4C2]" />
+                <span className="text-[10px] font-bold text-[#BEB5A9]">
+                  COD
+                </span>
               </div>
-              <h4 className="text-lg font-black leading-tight">
-                Order Fleksibel: Kirim RAB ke WA, Kunci Diskon, Bayar COD di Lokasi
-              </h4>
-              <p className="text-xs text-[#E1D4C2]/90 leading-relaxed">
-                Tanpa prosedur berbelit. Cukup bagikan daftar belanja atau koordinat proyek, armada langsung meluncur dengan surat jalan resmi.
-              </p>
+
+              <div className="relative z-10 space-y-1">
+                <h4 className="text-base sm:text-lg font-black text-white leading-tight">
+                  Order Proyek Fleksibel
+                </h4>
+                <p className="text-xs text-[#E1D4C2]/80 leading-relaxed">
+                  Kirim daftar RAB, kunci diskon, bayar COD saat bongkar.
+                </p>
+              </div>
+
+              {/* 3-Step Express Transaction Flow */}
+              <div className="relative z-10 grid grid-cols-3 gap-1.5 pt-0.5">
+                <div className="rounded-xl bg-white/5 border border-white/10 p-2 text-center transition-colors hover:bg-white/10">
+                  <span className="text-[9px] uppercase tracking-wider text-[#A78D78] font-bold block">1. Kirim</span>
+                  <span className="text-[11px] font-bold text-[#E1D4C2] block mt-0.5">RAB / WA</span>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-2 text-center transition-colors hover:bg-white/10">
+                  <span className="text-[9px] uppercase tracking-wider text-[#A78D78] font-bold block">2. Diskon</span>
+                  <span className="text-[11px] font-bold text-[#E1D4C2] block mt-0.5">Grosir</span>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-2 text-center transition-colors hover:bg-white/10">
+                  <span className="text-[9px] uppercase tracking-wider text-[#A78D78] font-bold block">3. Bongkar</span>
+                  <span className="text-[11px] font-bold text-[#E1D4C2] block mt-0.5">Bayar COD</span>
+                </div>
+              </div>
+
+              {/* Action Button & Live Status */}
+              <div className="relative z-10 pt-1.5 border-t border-white/10 flex items-center justify-between gap-3">
+                <span className="text-[10px] text-[#BEB5A9] flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E1D4C2] animate-pulse" />
+                  Armada Siaga
+                </span>
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20PT%20IAP,%20saya%20ingin%20kirim%20daftar%20RAB%20material%20proyek."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#E1D4C2] text-[#291C0E] hover:bg-white text-[11px] font-bold shadow-apple-pill transition-all transform active:scale-95 group/btn cursor-pointer"
+                >
+                  <span>Kirim RAB</span>
+                  <ArrowRight className="w-3 h-3 text-[#6E473B] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                </a>
+              </div>
             </div>
 
           </div>
 
-        </div>
+        </Reveal>
       </section>
 
       {/* Main Material Catalog Grid */}
-      <section id="katalog" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
+      <section id="katalog" className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-[1840px] mx-auto space-y-5">
 
-        {/* Catalog Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E1D4C2] text-[#291C0E] text-xs font-bold mb-2.5 border border-[#BEB5A9] shadow-xs">
-              <Boxes className="w-3.5 h-3.5 text-[#6E473B]" />
-              <span>Daftar Harga Resmi PT IHSAN ABDUL PATAH</span>
+        {/* Catalog Control Header Bento Card */}
+        <Reveal className="rounded-[28px] sm:rounded-[32px] bg-white border border-[#BEB5A9]/75 p-5 sm:p-6 shadow-apple space-y-4">
+          
+          {/* Top Row: Title, Tagline & Pricing Scheme Switch */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pb-4 border-b border-[#BEB5A9]/30">
+            <div>
+              <h2 className="font-heading text-xl sm:text-2xl font-black text-[#291C0E] tracking-tight">
+                Katalog Material
+              </h2>
+              <p className="text-xs text-[#4F3B2F] mt-0.5 font-medium">
+                Atur jumlah untuk klaim harga grosir Depo Lembang.
+              </p>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#291C0E] tracking-tight">
-              Katalog Material &amp; Layanan
-            </h2>
-            <p className="text-xs sm:text-sm text-[#A78D78] mt-1 font-medium">
-              Pilih barang dan atur jumlah untuk klaim potongan harga borongan.
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[#A78D78] font-medium">Skema Harga:</span>
-            <span className={`px-4 py-1.5 rounded-full text-xs font-black shadow-xs ${isB2BMode ? 'bg-[#6E473B] text-white' : 'bg-white text-[#291C0E] border border-[#BEB5A9]'
-              }`}>
-              {isB2BMode ? 'MODE GROSIR' : 'MODE ECERAN'}
-            </span>
-          </div>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <CategoryTabs
-          activeCategory={activeCategory}
-          onSelectCategory={(cat) => setActiveCategory(cat)}
-          categoryCounts={categoryCounts}
-        />
-
-        {/* Section Header: Typography on the Left and Small Link on the Right */}
-        <div className="flex items-center justify-between border-b border-[#BEB5A9]/40 pb-3 pt-2">
-          <div>
-            <h3 className="font-heading text-xl sm:text-2xl font-black text-[#291C0E] tracking-tight">
-              Katalog Material
-            </h3>
-            <p className="text-xs text-[#A78D78] mt-0.5">
-              Geser ke samping untuk melihat varian material SNI dan borongan Depo Lembang
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/produk"
-              className="text-sm font-medium text-[#6E473B] hover:text-[#291C0E] hover:underline inline-flex items-center gap-1 shrink-0"
-            >
-              <span>Lihat semua detail ↗</span>
-            </Link>
-
-            {/* Subtle Desktop Horizontal Scroll Navigation */}
-            <div className="hidden sm:flex items-center gap-1.5 pl-2 border-l border-[#BEB5A9]/50">
+            {/* Price Scheme Switch (Eceran vs Grosir Proyek) */}
+            <div className="flex items-center gap-1.5 bg-[#FAF7F2] p-1.5 rounded-full border border-[#BEB5A9]/50 shrink-0">
+              <span className="text-[11px] font-bold text-[#A78D78] pl-2 pr-0.5 hidden sm:inline">Skema:</span>
               <button
                 type="button"
-                onClick={() => scrollCatalog('left')}
-                className="p-1.5 rounded-full bg-white border border-[#BEB5A9] text-[#6E473B] hover:bg-[#E1D4C2]/30 transition-all cursor-pointer shadow-xs"
-                title="Geser ke kiri"
+                onClick={() => setIsB2BMode(false)}
+                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  !isB2BMode 
+                    ? 'bg-white text-[#291C0E] shadow-apple-pill border border-[#BEB5A9]/40' 
+                    : 'text-[#7a6454] hover:text-[#291C0E]'
+                }`}
               >
-                <ChevronLeft className="w-4 h-4" />
+                Eceran
               </button>
               <button
                 type="button"
-                onClick={() => scrollCatalog('right')}
-                className="p-1.5 rounded-full bg-white border border-[#BEB5A9] text-[#6E473B] hover:bg-[#E1D4C2]/30 transition-all cursor-pointer shadow-xs"
-                title="Geser ke kanan"
+                onClick={() => setIsB2BMode(true)}
+                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  isB2BMode 
+                    ? 'bg-[#6E473B] text-white shadow-apple-pill' 
+                    : 'text-[#7a6454] hover:text-[#291C0E]'
+                }`}
               >
-                <ChevronRight className="w-4 h-4" />
+                Grosir Proyek
               </button>
             </div>
           </div>
-        </div>
+
+          {/* Middle Row: Filter Tabs */}
+          <div>
+            <CategoryTabs
+              activeCategory={activeCategory}
+              onSelectCategory={(cat) => setActiveCategory(cat)}
+              categoryCounts={categoryCounts}
+            />
+          </div>
+
+          {/* Bottom Row: Live Stock Summary & Carousel Controls */}
+          <div className="flex items-center justify-between pt-1.5 border-t border-[#BEB5A9]/30 text-xs text-[#7a6454]">
+            <div className="flex items-center gap-2 font-medium flex-wrap">
+              <span className="w-2 h-2 rounded-full bg-[#6E473B] animate-pulse" />
+              <span className="font-bold text-[#291C0E]">
+                {filteredProducts.length} Material Ready
+              </span>
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E1D4C2]/60 text-[#291C0E] hover:bg-[#E1D4C2] text-[11px] font-bold cursor-pointer"
+                >
+                  <span>&ldquo;{searchQuery.trim()}&rdquo;</span>
+                  <span>&times;</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Link
+                href="/produk"
+                className="text-xs font-bold text-[#6E473B] hover:text-[#291C0E] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Semua Produk</span>
+                <span className="text-[10px]">↗</span>
+              </Link>
+
+              <div className="flex items-center gap-1.5 pl-2 border-l border-[#BEB5A9]/40">
+                <button
+                  type="button"
+                  onClick={() => scrollCatalog('left')}
+                  className="w-7 h-7 rounded-full bg-[#FAF7F2] border border-[#BEB5A9]/60 text-[#6E473B] hover:bg-[#E1D4C2]/40 hover:text-[#291C0E] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  title="Geser ke kiri"
+                  aria-label="Geser ke kiri"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCatalog('right')}
+                  className="w-7 h-7 rounded-full bg-[#FAF7F2] border border-[#BEB5A9]/60 text-[#6E473B] hover:bg-[#E1D4C2]/40 hover:text-[#291C0E] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  title="Geser ke kanan"
+                  aria-label="Geser ke kanan"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </Reveal>
 
         {/* Horizontal Scroll Product List (Snap-x, hide-scrollbar) */}
+        <Reveal delay={0.08}>
         <div 
           ref={catalogScrollRef}
-          className="flex overflow-x-auto snap-x gap-6 hide-scrollbar pb-6 pt-2 scroll-smooth"
+          className="flex overflow-x-auto snap-x gap-5 hide-scrollbar pb-6 pt-2 scroll-smooth px-1"
         >
-          {filteredProducts.map((product) => (
-            <div 
-              key={product.id}
-              className="min-w-[280px] sm:min-w-[320px] max-w-[340px] snap-start shrink-0"
-            >
-              <ProductCard
-                product={product}
-                isB2BMode={isB2BMode}
-                onAddToCart={handleAddToCart}
-              />
-            </div>
-          ))}
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filteredProducts.map((product) => (
+              <motion.div
+                layout
+                key={product.id}
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.24, ease: APPLE_EASE }}
+                className="min-w-[270px] sm:min-w-[300px] max-w-[320px] snap-start shrink-0"
+              >
+                <ProductCard
+                  product={product}
+                  isB2BMode={isB2BMode}
+                  onAddToCart={handleAddToCart}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+        </Reveal>
 
         {/* Catalog Bottom CTA Banner - Apple Pill Card Style */}
-        <div className="p-8 sm:p-10 rounded-[36px] bg-[#6E473B] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-apple-floating border border-[#58372d]">
-          <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#E1D4C2] text-[#291C0E] inline-block shadow-xs">
-              Pemesanan Khusus &amp; Proyek
-            </span>
-            <h3 className="font-heading text-xl sm:text-2xl font-black text-white">
-              Punya RAB Proyek Sendiri?
+        <Reveal delay={0.1} className="p-6 sm:p-7 rounded-[28px] sm:rounded-[32px] bg-[#6E473B] text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-apple-floating border border-[#58372d]">
+          <div className="space-y-1 max-w-xl text-center md:text-left">
+            <h3 className="font-heading text-lg sm:text-xl font-black text-white">
+              Punya Daftar RAB?
             </h3>
-            <p className="text-xs sm:text-sm text-[#E1D4C2]/90 leading-relaxed">
-              Kirim daftar belanja Anda ke WhatsApp. Dapatkan hitungan diskon borongan dalam 5 menit!
+            <p className="text-xs text-[#E1D4C2]/90 leading-relaxed">
+              Kirim ke WhatsApp untuk estimasi diskon dalam 5 menit.
             </p>
           </div>
 
@@ -391,13 +625,14 @@ export default function Home() {
             href={COMPANY_INFO.whatsapp1}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 flex items-center gap-2.5 px-7 py-4 rounded-full bg-white text-[#291C0E] hover:bg-[#E1D4C2] text-xs sm:text-sm font-extrabold shadow-apple-pill transition-all transform active:scale-95"
+            className="flex-shrink-0 flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#291C0E] hover:bg-[#E1D4C2] text-xs font-extrabold shadow-apple-pill transition-all transform active:scale-95"
           >
             <MessageCircle className="w-4 h-4 text-[#6E473B]" />
-            <span>Kirim RAB via WA</span>
+            <span>Kirim RAB</span>
           </a>
-        </div>
+        </Reveal>
 
+        </div>
       </section>
 
       {/* Interactive Delivery Estimator */}
@@ -410,45 +645,42 @@ export default function Home() {
       />
 
       {/* Alur Pemesanan & Pengiriman Lapangan */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E1D4C2] text-[#291C0E] text-xs font-bold mb-2.5 border border-[#BEB5A9]">
-            <Truck className="w-3.5 h-3.5 text-[#6E473B]" />
-            <span>Alur Pemesanan &amp; Pengiriman</span>
-          </div>
-          <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#291C0E] tracking-tight">
-            Transparan: Dari Faktur hingga Bayar di Lokasi
+      <section className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-[1840px] mx-auto space-y-5">
+        <Reveal>
+          <h2 className="font-heading text-xl sm:text-2xl font-black text-[#291C0E] tracking-tight text-canvas-shadow">
+            Alur Order Transparan
           </h2>
-          <p className="text-xs sm:text-sm text-[#A78D78] mt-1 max-w-2xl font-medium">
-            Prosedur resmi untuk mandor, kontraktor, dan pemilik bangunan.
+          <p className="text-xs text-[#4F3B2F] mt-0.5 max-w-2xl font-semibold text-canvas-shadow">
+            Proses ringkas dari terbit faktur hingga bongkar muatan.
           </p>
-        </div>
+        </Reveal>
 
         {/* 2-Column Real Workflow: Left UI Calculation & Right Physical Delivery */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <Reveal delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           
           {/* Phase 1: Real Order & PO Specimen (6 cols) */}
-          <div className="lg:col-span-6 rounded-[32px] bg-white border border-[#BEB5A9]/50 p-6 sm:p-8 shadow-apple flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#BEB5A9]/30">
+          <div className="lg:col-span-6 rounded-[28px] sm:rounded-[32px] bg-white border border-[#BEB5A9]/75 p-5 sm:p-6 shadow-apple flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-[#BEB5A9]/30">
                 <div>
-                  <span className="text-xs font-bold text-[#6E473B]">Tahap 1: Pemesanan</span>
-                  <h3 className="font-heading text-lg font-black text-[#291C0E] mt-0.5">
-                    Terbitkan Faktur Otomatis
+                  <span className="text-[11px] font-bold text-[#6E473B]">Tahap 1</span>
+                  <h3 className="font-heading text-base font-black text-[#291C0E] mt-0.5">
+                    Faktur Otomatis
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#E1D4C2] text-[#291C0E]">
-                  Diskon Grosir
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1D4C2] text-[#291C0E]">
+                  Grosir
                 </span>
               </div>
 
               {/* Real UI Invoice Snippet */}
-              <div className="rounded-2xl bg-[#E1D4C2]/20 border border-[#BEB5A9]/40 p-4 space-y-2.5 text-xs">
-                <div className="flex items-center justify-between font-bold text-[#291C0E] pb-2 border-b border-[#BEB5A9]/30">
-                  <span>Spesimen Faktur Proyek</span>
-                  <span className="text-[#6E473B]">PT IAP : Lembang</span>
+              <div className="rounded-2xl bg-[#E1D4C2]/20 border border-[#BEB5A9]/40 p-3.5 space-y-2 text-xs">
+                <div className="flex items-center justify-between font-bold text-[#291C0E] pb-1.5 border-b border-[#BEB5A9]/30">
+                  <span>Contoh Faktur</span>
+                  <span className="text-[#6E473B]">PT IAP</span>
                 </div>
-                <div className="space-y-1.5 text-[#6E473B]/90 font-medium">
+                <div className="space-y-1 text-[#6E473B]/90 font-medium">
                   <div className="flex justify-between">
                     <span>50x Besi Beton Full SNI 10mm</span>
                     <span className="font-semibold text-[#291C0E]">Rp 3.600.000</span>
@@ -461,7 +693,7 @@ export default function Home() {
                     <span>1x Pasir Pasang Super (1 Truk)</span>
                     <span className="font-semibold text-[#291C0E]">Rp 1.650.000</span>
                   </div>
-                  <div className="pt-2 border-t border-[#BEB5A9]/30 flex justify-between font-bold text-[#291C0E]">
+                  <div className="pt-1.5 border-t border-[#BEB5A9]/30 flex justify-between font-bold text-[#291C0E]">
                     <span className="text-[#6E473B]">Potongan Borongan:</span>
                     <span className="text-[#6E473B]">-Rp 610.000</span>
                   </div>
@@ -469,76 +701,77 @@ export default function Home() {
               </div>
 
               <p className="text-xs text-[#6E473B]/80 leading-relaxed font-medium">
-                Pilih material dari katalog atau kirim daftar RAB Anda. Faktur resmi dan Surat Jalan terbit seketika.
+                Faktur resmi dan Surat Jalan terbit otomatis.
               </p>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="w-full py-3 px-5 rounded-full bg-[#E1D4C2]/40 hover:bg-[#E1D4C2] text-[#291C0E] border border-[#BEB5A9] text-xs font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-[#E1D4C2]/40 hover:bg-[#E1D4C2] text-[#291C0E] border border-[#BEB5A9] text-xs font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Lihat Keranjang</span>
+                <span>Buka Keranjang</span>
                 <ArrowRight className="w-4 h-4 text-[#6E473B]" />
               </button>
             </div>
           </div>
 
           {/* Phase 2: Real Fleet Dispatch & COD Verification (6 cols) */}
-          <div className="lg:col-span-6 rounded-[32px] bg-white border border-[#BEB5A9]/50 p-6 sm:p-8 shadow-apple flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#BEB5A9]/30">
+          <div className="lg:col-span-6 rounded-[28px] sm:rounded-[32px] bg-white border border-[#BEB5A9]/50 p-5 sm:p-6 shadow-apple flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-[#BEB5A9]/30">
                 <div>
-                  <span className="text-xs font-bold text-[#A78D78]">Tahap 2: Pengiriman</span>
-                  <h3 className="font-heading text-lg font-black text-[#291C0E] mt-0.5">
-                    Armada Berangkat, Bayar COD di Proyek
+                  <span className="text-[11px] font-bold text-[#A78D78]">Tahap 2</span>
+                  <h3 className="font-heading text-base font-black text-[#291C0E] mt-0.5">
+                    Kirim &amp; COD
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#E1D4C2] text-[#6E473B]">
-                  Aman &amp; Teruji
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1D4C2] text-[#6E473B]">
+                  Terjamin
                 </span>
               </div>
 
               {/* Real Delivery Photo with Operation Notes */}
-              <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#E1D4C2]/30 border border-[#BEB5A9]/40">
+              <div className="relative h-40 sm:h-44 w-full rounded-2xl overflow-hidden bg-[#E1D4C2]/30 border border-[#BEB5A9]/40">
                 <img 
                   src="/images/readymix_truck.jpg" 
                   alt="Armada Pengiriman PT IAP Lembang"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#291C0E]/90 via-black/30 to-transparent flex items-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#291C0E]/90 via-black/30 to-transparent flex items-end p-3.5">
                   <div className="text-white text-xs space-y-0.5">
-                    <p className="font-bold text-sm">Depo Asal: Jl. Lulurung II, Wangunsari, Lembang</p>
-                    <p className="text-white/80 text-[11px]">Surat Jalan &amp; Sertifikat SNI disertakan saat armada tiba.</p>
+                    <p className="font-bold text-xs">Depo Lembang</p>
+                    <p className="text-white/80 text-[10px]">Disertai Surat Jalan &amp; Sertifikat SNI.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs text-[#6E473B]/90 font-medium">
+              <div className="space-y-1.5 text-xs text-[#6E473B]/90 font-medium">
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#6E473B] shrink-0 mt-0.5" />
-                  <span>Mandor memeriksa toleransi besi dan volume pasir di titik bongkar.</span>
+                  <span>Cek fisik besi &amp; pasir saat bongkar.</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#6E473B] shrink-0 mt-0.5" />
-                  <span>Pelunasan tunai COD atau transfer dilakukan setelah fisik material sesuai.</span>
+                  <span>Bayar COD atau transfer setelah barang sesuai.</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <a
                 href={COMPANY_INFO.whatsapp1}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-5 rounded-full bg-[#6E473B] hover:bg-[#58372d] text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-full bg-[#6E473B] hover:bg-[#58372d] text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-2 shadow-apple-pill cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-[#E1D4C2]" />
-                <span>Konsultasi Pengiriman</span>
+                <span>Atur Jadwal</span>
               </a>
             </div>
           </div>
 
+        </Reveal>
         </div>
       </section>
 

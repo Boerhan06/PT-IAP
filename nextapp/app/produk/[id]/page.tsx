@@ -212,7 +212,7 @@ export default function ProductDetailPage(props: ProductDetailPageProps) {
 
       {/* Breadcrumb Navigation Bar */}
       <div className="border-b border-[#e1ebda] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs text-[#536b51]">
+        <div className="max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs text-[#536b51]">
           <nav className="flex items-center gap-1.5 flex-wrap">
             <Link href="/" className="hover:text-[#1b3319] transition-colors">
               Beranda
@@ -243,7 +243,7 @@ export default function ProductDetailPage(props: ProductDetailPageProps) {
       </div>
 
       {/* Main Product Detail Grid */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full flex-1">
+      <main className="max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full flex-1">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
           {/* ============================================================== */}

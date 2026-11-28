@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { APPLE_EASE } from '@/components/MotionPrimitives';
 import { 
   X, 
   Calculator, 
@@ -27,8 +29,6 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [progressStep, setProgressStep] = useState(0);
   const [analyzed, setAnalyzed] = useState(false);
-
-  if (!isOpen) return null;
 
   const steps = [
     'Memindai format tabel & sel RAB...',
@@ -100,15 +100,27 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs" 
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+          />
 
-      {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-apple border border-[#BEB5A9] overflow-hidden z-10 flex flex-col max-h-[90vh]">
+          {/* Modal Dialog */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-apple-floating border border-[#BEB5A9] overflow-hidden z-10 flex flex-col max-h-[90vh]"
+          >
         
         {/* Header */}
         <div className="px-6 py-4 bg-[#291C0E] text-white flex items-center justify-between">
@@ -203,8 +215,15 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
           )}
 
           {/* Parsed Results Table */}
-          {analyzed && (
-            <div className="space-y-4 animate-in fade-in duration-300">
+          <AnimatePresence>
+            {analyzed && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.28, ease: APPLE_EASE }}
+                className="space-y-4"
+              >
               <div className="flex items-center justify-between pb-2 border-b border-[#BEB5A9]/50">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#291C0E]">
                   <CheckCircle2 className="w-4 h-4 text-[#6E473B]" />
@@ -265,12 +284,15 @@ export const BoQUploadModal: React.FC<BoQUploadModalProps> = ({
                 <span>Impor ke Keranjang</span>
                 <ArrowRight className="w-4 h-4 text-[#E1D4C2]" />
               </button>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
         </div>
 
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 };
