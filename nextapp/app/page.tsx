@@ -95,9 +95,15 @@ export default function Home() {
               const parsed = JSON.parse(localCache);
               if (Array.isArray(parsed) && parsed.length > 0) {
                 const mappedFromLocal = parsed.map((p: any) => {
-                  const fallback = CATALOG_PRODUCTS.find(cp => cp.id === p.id);
+                  const fallback = CATALOG_PRODUCTS.find(cp => cp.id === (p.slug || p.id));
+                  const isLegacyPlaceholder =
+                    !p.image_url ||
+                    p.image_url === '/images/cement_depot.jpg' ||
+                    p.image_url === '/images/sand_delivery.jpg' ||
+                    p.image_url === '/images/readymix_truck.jpg' ||
+                    (typeof p.image_url === 'string' && p.image_url.startsWith('/images/materials/') && !p.image_url.includes('?v=2'));
                   return {
-                    id: p.id,
+                    id: p.slug || p.id,
                     name: p.name,
                     subname: p.subname || fallback?.subname || p.name,
                     category: p.category as ProductCategory,
@@ -109,7 +115,7 @@ export default function Home() {
                     badge: fallback?.badge || (p.stock_status === 'ready' ? 'Ready Depo' : 'Stok Menipis'),
                     cert: p.cert || fallback?.cert || 'SNI Certified',
                     icon: fallback?.icon || 'Package',
-                    image: p.image_url || fallback?.image || '/images/materials/besi_10.jpg',
+                    image: isLegacyPlaceholder ? (fallback?.image || p.image_url) : p.image_url,
                     description: p.description || fallback?.description || '',
                     isService: p.category === 'jasa'
                   };

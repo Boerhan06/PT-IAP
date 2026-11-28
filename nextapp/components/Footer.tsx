@@ -45,6 +45,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
           
           {/* Column 1: Brand Statement (4 cols) */}
           <div className="lg:col-span-4 pr-0 lg:pr-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/iap-logo-hd.png?v=3"
+              alt="Logo PT. IAP"
+              className="h-10 sm:h-11 w-auto object-contain mb-3.5"
+            />
             <h3 className="font-heading text-lg sm:text-xl font-bold text-[#291C0E] leading-snug">
               Distributor resmi material konstruksi di Lembang.
             </h3>

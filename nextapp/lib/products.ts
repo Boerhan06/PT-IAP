@@ -36,7 +36,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Katalog Resmi PT IAP • Ready Lembang',
     cert: 'Full SNI Terakreditasi',
     icon: 'Layers',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/besi-full-sni-10.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Toleransi presisi untuk struktur kolom & balok utama. Jaminan lolos uji SNI.'
   },
@@ -53,7 +53,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Best Seller Struktur',
     cert: 'SNI 07-2052-2017',
     icon: 'Layers',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/besi-full-sni-12.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Tulangan utama konstruksi gedung bertingkat, ruko, dan cor beton berat.'
   },
@@ -70,7 +70,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Stok Melimpah',
     cert: 'SNI Certified',
     icon: 'Layers',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/besi-full-sni-8.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Ideal untuk begel/sengkang tiang dan tulangan dinding praktis.'
   },
@@ -87,7 +87,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Ekonomis & Kuat',
     cert: 'Standar Industri',
     icon: 'Layers',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/besi-6mm-std.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Solusi hemat dan kuat untuk cincin sengkang balok praktis.'
   },
@@ -104,7 +104,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Hemat Biaya Proyek',
     cert: 'Uji Tarik Lolos',
     icon: 'Layers',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/besi-semi-sni-10.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Opsi hemat biaya untuk struktur rumah tinggal 1 lantai.'
   },
@@ -123,7 +123,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Paling Diminati • Stok Siap',
     cert: 'SNI 2049:2015',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/semen-padang-50kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Semen Tipe I standar SNI. Daya rekat kuat untuk cor dan plesteran.'
   },
@@ -140,7 +140,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Mutu Prima Nasional',
     cert: 'SNI Certified',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/semen-tiga-roda-50kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Kuat tekan tinggi, hasil acian lebih halus dan tahan cuaca ekstrem.'
   },
@@ -157,7 +157,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Teknologi Cepat Kering',
     cert: 'SNI Certified',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/semen-holcim-dynamix-50kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Formulasi butir mikro, cepat kering dan mencegah retak rambut.'
   },
@@ -174,7 +174,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Favorit Tukang & Kontraktor',
     cert: 'SNI Certified',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/semen-gresik-50kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Semen serbaguna favorit kontraktor untuk cor dak dan pasangan bata.'
   },
@@ -191,7 +191,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Harga Murah Berkualitas',
     cert: 'SNI Resmi',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/semen-rajawali-50kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Pilihan paling ekonomis dengan daya rekat tetap terjamin.'
   },
@@ -208,7 +208,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Aplikasi Tipis 3mm',
     cert: 'Standar Industri',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/mortar-thinbed-40kg.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Perekat instan bata ringan/hebel. Cukup tebal 3mm, hemat & cepat.'
   },
@@ -227,7 +227,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Armada Dump Truck Siap',
     cert: 'Kadar Lumpur < 3%',
     icon: 'Truck',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/pasir-pasang-truk.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80',
     description: 'Muatan 1 truk penuh. Butir halus, bersih, lumpur <3%, plesteran kuat.'
   },
@@ -244,7 +244,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Mutu Cor K-300 Siap',
     cert: 'Gradasi Butir Kasar',
     icon: 'Truck',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/pasir-beton-truk.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80',
     description: 'Butir kasar & tajam. Khusus campuran cor beton mutu tinggi (K-300).'
   },
@@ -261,7 +261,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Batu Hitam Keras',
     cert: 'Crusher Machine',
     icon: 'Truck',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/split-cor-truk.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80',
     description: 'Batu pecah mesin 1x2/2x3 bebas abu. Hasil cor padat anti keropos.'
   },
@@ -278,7 +278,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Pondasi Rumah Kokoh',
     cert: 'Batu Keras Alam',
     icon: 'Truck',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/batu-belah-truk.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80',
     description: 'Batu gunung/kali padat untuk pondasi tapak dan dinding penahan tanah.'
   },
@@ -297,7 +297,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Anti Karat Zincalume',
     cert: 'SNI 8399:2017',
     icon: 'Grid',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/baja-ringan-c75-075e.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Kanal C galvalum 0.75mm anti karat. Kokoh untuk rangka atap genteng.'
   },
@@ -314,7 +314,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Tegangan Tarik Tinggi',
     cert: 'SNI 07-0663-1995',
     icon: 'Grid',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/wiremesh-m8-lembar.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Jaring baja las otomatis untuk cor pelat lantai, dak, dan jalan beton.'
   },
@@ -331,7 +331,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Praktis & Cepat',
     cert: 'SNI Resmi',
     icon: 'Grid',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/wiremesh-m6-lembar.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Jaring baja las otomatis untuk cor pelat lantai, dak, dan jalan beton.'
   },
@@ -348,7 +348,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Hemat Waktu & Perancah',
     cert: 'Baja Galvanis Mutu Tinggi',
     icon: 'Grid',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/bondeck-070.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Plat baja pengganti bekisting triplek. Cor lebih hemat dan cepat.'
   },
@@ -365,7 +365,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Tahan Cuaca Panas & Hujan',
     cert: 'Zincalume Coating',
     icon: 'Grid',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/spandeck-zincalume.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     description: 'Atap gelombang anti karat untuk gudang, pabrik, dan kanopi.'
   },
@@ -384,7 +384,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Pembakaran Matang Merata',
     cert: 'Alami Tradisional Kuat',
     icon: 'Boxes',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/bata-merah-leles.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Pembakaran kayu matang merata. Padat, presisi, dan tidak mudah patah.'
   },
@@ -401,7 +401,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Paling Ringan & Cepat',
     cert: 'Standar SNI AAC',
     icon: 'Boxes',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/hebel-platinum.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Bata ringan AAC presisi. Pemasangan dinding 3x lebih cepat & kedap suara.'
   },
@@ -418,7 +418,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Nano Polished Mewah',
     cert: 'Export Quality ISO',
     icon: 'Boxes',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/granit-valentino-blanco.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Granit cream polos nano-polished. Mengkilap mewah dan tahan noda.'
   },
@@ -435,7 +435,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Garansi Resmi Pabrik',
     cert: 'Food Grade FDA',
     icon: 'Package',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/torn-excel-1300.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Tangki air 3 lapis anti lumut & tahan UV. Bergaransi resmi pabrik.'
   },
@@ -452,7 +452,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Kayu Kuat Anti Rayap',
     cert: 'Pengrajin Terampil',
     icon: 'Boxes',
-    image: '/images/cement_depot.jpg',
+    image: '/images/materials/kusen-pintu-kayu.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
     description: 'Kayu oven kering anti rayap. Siku presisi, rapi, siap pasang.'
   },
@@ -471,7 +471,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Layanan Unggulan PT IAP',
     cert: 'Teknisi Berpengalaman',
     icon: 'Wrench',
-    image: '/images/readymix_truck.jpg',
+    image: '/images/materials/jasa-pengeboran-sumur.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1579273166152-d725a4e2b755?auto=format&fit=crop&w=600&q=80',
     description: 'Bor sumur dalam (30-100m) mesin hidrolik. Garansi air jernih & melimpah.',
     isService: true
@@ -489,7 +489,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Higienis & Halal Resmi',
     cert: 'Dinkes & Halal LPPOM',
     icon: 'Package',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/jasa-boga-catering.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?auto=format&fit=crop&w=600&q=80',
     description: 'Nasi box & prasmanan harian untuk pekerja proyek/kantor. Halal & higienis.',
     isService: true
@@ -507,7 +507,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Asli & Terdaftar Kementan',
     cert: 'Izin Edar Resmi',
     icon: 'Boxes',
-    image: '/images/sand_delivery.jpg',
+    image: '/images/materials/pupuk-agro-kimia.jpg?v=2',
     fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80',
     description: 'Pupuk resmi Kementan untuk hasil panen sayur & tani maksimal.',
     isService: true

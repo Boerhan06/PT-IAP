@@ -147,12 +147,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="PT IHSAN ABDUL PATAH"
           >
             {/* Circular Logo Container with Pure White Background */}
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-md border border-white/20 group-hover:scale-105 transition-transform shrink-0 overflow-hidden ring-2 ring-white/10">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-0.5 shadow-md border border-white/20 group-hover:scale-105 transition-transform shrink-0 overflow-hidden ring-2 ring-white/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
-                src="/images/iap-logo-circle.png" 
+                src="/images/iap-logo-circle.png?v=3" 
                 alt="Logo PT IHSAN ABDUL PATAH"
-                className="w-full h-full object-contain rounded-full"
+                className="w-full h-full object-contain"
               />
             </div>
             

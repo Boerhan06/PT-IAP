@@ -143,7 +143,17 @@ export default function AdminDashboard() {
             if (cached) {
               const parsed = JSON.parse(cached);
               if (Array.isArray(parsed) && parsed.length > 0) {
-                setProducts(parsed as AdminProduct[]);
+                const upgraded = parsed.map((p: AdminProduct) => {
+                  const seed = INITIAL_ADMIN_PRODUCTS.find((s) => s.slug === p.slug || s.id === p.id);
+                  const isLegacy =
+                    !p.image_url ||
+                    p.image_url === '/images/cement_depot.jpg' ||
+                    p.image_url === '/images/sand_delivery.jpg' ||
+                    p.image_url === '/images/readymix_truck.jpg' ||
+                    (p.image_url.startsWith('/images/materials/') && !p.image_url.includes('?v=2'));
+                  return isLegacy && seed ? { ...p, image_url: seed.image_url } : p;
+                });
+                setProducts(upgraded);
               }
             }
           } catch {
@@ -426,10 +436,13 @@ export default function AdminDashboard() {
           className="relative w-full max-w-md bg-white rounded-[32px] border border-[#BEB5A9]/80 p-8 sm:p-10 shadow-apple-floating space-y-6"
         >
           {/* Logo & Header */}
-          <div className="text-center space-y-1.5">
-            <div className="w-12 h-12 rounded-full bg-[#291C0E] text-[#E1D4C2] mx-auto flex items-center justify-center font-heading font-black text-base shadow-apple-pill">
-              IAP
-            </div>
+          <div className="text-center space-y-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/iap-logo-hd.png?v=3"
+              alt="Logo PT. IAP"
+              className="h-11 w-auto object-contain mx-auto"
+            />
             <h1 className="font-heading text-2xl font-black text-[#291C0E] tracking-tight">
               Admin PT. IAP
             </h1>
@@ -546,8 +559,13 @@ export default function AdminDashboard() {
 
           {/* Brand Identity */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
-              <span className="font-heading font-black text-xs text-[#291C0E] tracking-tighter">IAP</span>
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm shrink-0 overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/iap-logo-circle.png?v=3"
+                alt="Logo PT. IAP"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="flex items-center gap-2">
               <span className="font-heading font-black text-sm sm:text-base text-white tracking-tight">

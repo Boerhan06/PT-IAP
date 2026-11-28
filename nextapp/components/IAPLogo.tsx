@@ -20,14 +20,14 @@ export const IAPLogo: React.FC<IAPLogoProps> = ({
     <div className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
       {/* Circular White Badge Container */}
       <div 
-        className="rounded-full bg-white flex items-center justify-center p-1 shadow-apple-pill border border-[#BEB5A9]/70 shrink-0 overflow-hidden ring-2 ring-white"
+        className="rounded-full bg-white flex items-center justify-center p-0.5 shadow-apple-pill border border-[#BEB5A9]/70 shrink-0 overflow-hidden ring-2 ring-white"
         style={{ width: size, height: size }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/iap-logo-circle.png"
+          src="/images/iap-logo-circle.png?v=3"
           alt="Logo PT IHSAN ABDUL PATAH"
-          className="w-full h-full object-contain rounded-full"
+          className="w-full h-full object-contain"
         />
       </div>
 
