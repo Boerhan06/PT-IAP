@@ -372,7 +372,7 @@ export default function AdminDashboard() {
     downloadAnchor.remove();
   };
 
-  const handleCreateProduct = (e: React.FormEvent) => {
+  const handleCreateProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const newId = `prod-${Date.now().toString().slice(-4)}`;
     const newSlug = newProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -405,6 +405,32 @@ export default function AdminDashboard() {
       localStorage.setItem('ptiap_products', JSON.stringify(nextProducts));
     } catch {
       // ignore storage quota
+    }
+
+    try {
+      await supabase.from('products').upsert({
+        slug: created.slug,
+        name: created.name,
+        subname: created.subname,
+        category: created.category,
+        unit: created.unit,
+        price_retail: created.price_retail,
+        price_wholesale: created.price_wholesale,
+        min_wholesale_qty: created.min_wholesale_qty,
+        wholesale_label: created.wholesale_label,
+        badge: created.badge,
+        cert: created.cert,
+        icon: created.icon,
+        image_url: created.image_url,
+        description: created.description,
+        stock_status: created.stock_status,
+        is_service: created.is_service,
+        is_active: true,
+        sort_order: created.sort_order,
+        updated_at: created.updated_at,
+      }, { onConflict: 'slug' });
+    } catch {
+      // ignore offline sync
     }
     setIsAddModalOpen(false);
     setNewProduct({

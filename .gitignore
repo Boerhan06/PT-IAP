@@ -62,3 +62,16 @@ coverage/
 .tempmediaStorage/
 .system_generated/
 .playwright-mcp/
+.agents/
+.aider-desk/
+.cursor/
+.claude/
+Harness/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+mcp_config.json
+mcp.md
+skills-lock.json
+
+*.tsbuildinfo

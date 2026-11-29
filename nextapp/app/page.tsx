@@ -67,23 +67,35 @@ export default function Home() {
 
         if (!error && data && data.length > 0) {
           const liveMapped: Product[] = data.map((d: any) => {
-            const fallback = CATALOG_PRODUCTS.find(cp => cp.id === (d.slug || d.id));
+            const slugKey = d.slug || d.id;
+            const fallback = CATALOG_PRODUCTS.find(cp => cp.id === slugKey);
+            const isLegacyImg =
+              !d.image_url ||
+              d.image_url === '/images/cement_depot.jpg' ||
+              d.image_url === '/images/sand_delivery.jpg' ||
+              d.image_url === '/images/readymix_truck.jpg';
+            const stockBadge =
+              d.stock_status === 'out_of_stock'
+                ? 'Stok Habis'
+                : d.stock_status === 'low'
+                ? 'Stok Menipis'
+                : fallback?.badge || 'Ready Depo';
             return {
-              id: d.slug || d.id,
+              id: slugKey,
               name: d.name,
-              subname: fallback?.subname || d.name,
+              subname: d.subname || fallback?.subname || d.name,
               category: d.category as ProductCategory,
               unit: d.unit,
               priceRetail: Number(d.price_retail),
               priceB2B: Number(d.price_wholesale),
               moqB2B: Number(d.min_wholesale_qty) || 1,
-              b2bLabel: fallback?.b2bLabel || 'Harga Grosir Pabrik',
-              badge: fallback?.badge || (d.stock_status === 'ready' ? 'Ready Depo' : 'Stok Menipis'),
-              cert: fallback?.cert || 'SNI Certified',
-              icon: fallback?.icon || 'Package',
-              image: d.image_url || fallback?.image || '/images/materials/besi_10.jpg',
+              b2bLabel: d.wholesale_label || fallback?.b2bLabel || 'Harga Grosir Pabrik',
+              badge: stockBadge,
+              cert: d.cert || fallback?.cert || 'SNI Certified',
+              icon: d.icon || fallback?.icon || 'Package',
+              image: isLegacyImg ? (fallback?.image || `/images/materials/${slugKey}.jpg?v=2`) : d.image_url,
               description: d.description || fallback?.description || '',
-              isService: d.category === 'jasa'
+              isService: Boolean(d.is_service || d.category === 'jasa')
             };
           });
           setProducts(liveMapped);
@@ -132,6 +144,18 @@ export default function Home() {
 
     fetchLiveProducts();
 
+    // Realtime cross-domain sync with standalone Admin Control Center via Supabase
+    const realtimeChannel = supabase
+      .channel('public-products-sync')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'products' },
+        () => {
+          fetchLiveProducts();
+        }
+      )
+      .subscribe();
+
     // Listen to storage sync events across tabs
     const handleStorageUpdate = (e: StorageEvent) => {
       if (e.key === 'ptiap_products' && e.newValue) {
@@ -165,7 +189,10 @@ export default function Home() {
     };
 
     window.addEventListener('storage', handleStorageUpdate);
-    return () => window.removeEventListener('storage', handleStorageUpdate);
+    return () => {
+      window.removeEventListener('storage', handleStorageUpdate);
+      supabase.removeChannel(realtimeChannel);
+    };
   }, []);
 
   // Modal Visibility States

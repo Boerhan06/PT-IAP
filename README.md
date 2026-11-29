@@ -1,167 +1,102 @@
 <div align="center">
 
-# 🏢 PT IHSAN ABDUL PATAH (PT. IAP)
-### Portal Pengadaan Perdagangan Umum, Material Bangunan & Jasa Pengeboran Sumur
+  <img src="./nextapp/public/images/iap-logo-hd.png" alt="Logo Resmi PT IHSAN ABDUL PATAH (PT. IAP)" width="340" />
 
-*“Perusahaan Perdagangan Umum dan Jasa dengan Harga Murah, Mudah, dan Kualitas Terpercaya”*
+  <h1>PT IHSAN ABDUL PATAH (PT. IAP)</h1>
+  <p><strong>Portal Pengadaan Material Konstruksi SNI, Logistik Armada &amp; Jasa Pengeboran Sumur</strong></p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-15%2F16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![GitHub](https://img.shields.io/badge/GitHub-Boerhan06%2FPT--IAP-181717?style=for-the-badge&logo=github)](https://github.com/Boerhan06/PT-IAP)
-[![WhatsApp Support](https://img.shields.io/badge/WhatsApp-0852--6545--8819-25D366?style=for-the-badge&logo=whatsapp)](https://wa.me/6285265458819)
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js" alt="Next.js 15" />
+    <img src="https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Framer_Motion-12-291C0E?style=for-the-badge&logo=framer" alt="Framer Motion" />
+    <img src="https://img.shields.io/badge/Supabase-Realtime-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  </p>
 
 </div>
 
 ---
 
-## 📌 Tentang Perusahaan
-**PT IHSAN ABDUL PATAH (PT. IAP)** adalah perusahaan perdagangan umum dan penyedia jasa terkemuka yang berpusat di Lembang, Kabupaten Bandung Barat. Kami berdedikasi melayani kontraktor, mandor, pengembang perumahan, toko bangunan, dan masyarakat luas dengan pasokan material konstruksi berstandar SNI, armada distribusi mandiri, dan layanan pengeboran sumur dalam (*deep well*).
+## Profil Singkat
+**PT IHSAN ABDUL PATAH (PT. IAP)** melayani pengadaan material bangunan bersertifikasi SNI, armada pengiriman mandiri (*Pick-up*, *Dump Truck*, *Tronton*), serta jasa pengeboran sumur artesis untuk kontraktor, proyek komersial, dan hunian yang berpusat di Lembang, Kabupaten Bandung Barat.
 
-### 🌟 9 Bidang Usaha Resmi:
-1. **Material Bangunan** *(Besi Beton SNI, Semen Resmi Pabrik, Pasir Truk Bak Kayu, Baja Ringan, Bata Hebel/Merah, Granit Tile)*
-2. **Pengeboran Sumur** *(Eksplorasi Geolistrik & Deep Well Drilling)*
-3. **Alat Tulis & Gambar**
-4. **Jasa Boga (Catering)**
-5. **Sayuran & Buah-buahan** *(Komoditas Pertanian Unggulan Lembang)*
-6. **Pupuk & Agro Kimia**
-7. **Pakaian**
-8. **Alat Lab & Farmasi**
-9. **Obat-obatan**
+Repositori ini menggunakan arsitektur **Dual-App (2 Aplikasi Mandiri dalam 1 Monorepo)** agar panel admin sepenuhnya terisolasi dari web publik dan dapat di-deploy ke domain yang berbeda:
+
+| Aplikasi | Folder | Port Lokal | Fungsi Utama |
+| :--- | :--- | :--- | :--- |
+| **Web Utama (Storefront)** | `nextapp/` | `3000` | Katalog publik, harga eceran & grosir otomatis, peta interaktif prediksi ongkir & rute, kalkulator RAB, keranjang & cetak Proforma Invoice |
+| **Admin Control Center** | `adminapp/` | `3001` | Panel internal terpisah untuk ubah harga eceran/grosir, atur status stok (`Ready` / `Menipis` / `Kosong`), unggah/ganti foto produk, tambah produk baru, & pantau order |
 
 ---
 
-## 🚀 Fitur Unggulan Platform
-
-### 1. 🛒 Katalog Dinamis & Dual-Tier Pricing (*Pemesanan Banyak Harga Dikurangi*)
-- **Dua Tingkat Harga Transparan**: Pilihan harga eceran dan harga grosir borongan dengan syarat kuantiti minimum (MOQ).
-- **Kategori Terorganisir**: Besi Beton & Baja, Semen & Mortar, Pasir & Batu Alam, Atap & Dinding, Finishing & Keramik, serta Layanan Khusus.
-- **Direct WhatsApp Order**: Tombol pemesanan cepat pada setiap kartu produk yang otomatis mengarahkan pesan WhatsApp terformat ke nomor sales resmi.
-
-### 2. 🧾 Proforma Invoice Resmi Berkop PT. IAP
-- Pembuatan Proforma Invoice instan berkop resmi PT IHSAN ABDUL PATAH.
-- Dilengkapi nomor invoice otomatis, rincian barang, tanggal jatuh tempo, QR code verifikasi, dan stempel digital.
-- Fitur cetak langsung (`window.print()`) dan kirim invoice ke WhatsApp Customer Service.
-
-### 3. 🚚 Estimator Pengiriman & Tonase Muatan Depo Lembang
-- Perhitungan estimasi tonase muatan berdasarkan jenis material (besi, semen zak, pasir m³, bata).
-- Pilihan armada: *Pick Up / Engkel (1.5 - 2.5 Ton)*, *Dump Truck / Cold Diesel (8 - 10 Ton)*, hingga *Tronton (20 - 30 Ton)*.
-- Estimasi waktu tiba (ETA) dan radius rute se-Bandung Raya hingga wilayah Jawa Barat.
-
-### 4. 🛰️ Radar Telematika Armada & Status Rig Pengeboran
-- Monitoring status armada dump truck dan rig pengeboran sumur secara real-time.
-- Memastikan transparansi logistik dari pemuatan di depo hingga serah terima di lokasi proyek.
-
-### 5. 🤖 AI Bill of Quantities (BoQ) Estimator
-- Modul cerdas untuk kontraktor mengunggah rincian RAB/BoQ konstruksi.
-- Pemetaan otomatis daftar belanja ke katalog produk PT. IAP beserta perhitungan rabat volume.
-
-### 6. ⚡ Command Palette (`Ctrl + K`)
-- Pencarian cerdas dan cepat ke seluruh katalog produk, spesifikasi teknis, dan tautan layanan hanya dengan tombol keyboard.
-
----
-
-## 🛠️ Arsitektur & Teknologi
-
-| Komponen | Teknologi | Deskripsi |
-| :--- | :--- | :--- |
-| **Framework** | **Next.js (App Router)** | Mesin SSR & Static Generation berkecepatan tinggi dengan optimasi SEO |
-| **Bahasa** | **TypeScript 5** | Strict type safety untuk kalkulasi finansial, kuantiti, dan skema data |
-| **Styling** | **Tailwind CSS & Vanilla CSS** | Tampilan industrial modern, responsive layout, dan micro-interactions |
-| **Ikonografi** | **Lucide React & FontAwesome** | Set ikon modern dan terstandarisasi |
-| **Version Control** | **Git & GitHub** | Manajemen kode terpusat di `Boerhan06/PT-IAP` |
-| **Otomasi AI** | **docs/, Agen.md, MCP** | PRD, roadmap, dan design system di `docs/`; panduan agen tetap di root |
-
----
-
-## 📂 Struktur Direktori
+## Struktur Direktori
 
 ```text
 PT-IAP/
-├── .env.example             # Template variabel lingkungan & konfigurasi aman
-├── .gitignore               # Proteksi file rahasia (.env*) & build artifacts
-├── docs/                    # Dokumen produk
-│   ├── README.md            # Indeks PRD, roadmap, dan design system
-│   ├── product/
-│   │   ├── PRD.md           # Kebutuhan produk
-│   │   └── roadmap.md       # Fase pengembangan 2026–2027
-│   └── design/
-│       └── design-system.md # Warna, tipografi, dan komponen
-├── Agen.md                  # Manual instruksi operasional untuk AI Assistant
-├── mcp.md                   # Panduan Model Context Protocol (MCP)
-├── mcp_config.json          # File konfigurasi MCP Server
-├── package.json             # Root NPM scripts (npm run git, dev, build)
-├── scripts/
-│   └── git-push.js          # Skrip otomatisasi terminal Git push
-├── upload-to-github.bat     # Pintasan upload 1-klik Windows CMD
-├── upload-to-github.ps1     # Pintasan upload PowerShell
-└── nextapp/                 # Source Code Aplikasi Next.js
-    ├── app/
-    │   ├── layout.tsx       # Root layout, Google Fonts CDN, meta tags SEO
-    │   ├── page.tsx         # Main Landing Page & Commerce Portal
-    │   └── globals.css      # Styling dasar & custom brand utilities
-    ├── components/
-    │   ├── IAPLogo.tsx      # SVG Monogram Segitiga resmi PT. IAP
-    │   ├── Navbar.tsx       # Header sticky & akses cepat
-    │   ├── Hero.tsx         # Hero banner, copywriting persuasif & CTA ganda
-    │   ├── ProductCard.tsx  # Kartu produk interaktif & dual pricing
-    │   ├── CartDrawer.tsx   # Smart shopping cart drawer
-    │   ├── InvoiceModal.tsx # Dokumen Proforma Invoice resmi
-    │   └── ...              # Modals (Radar, Delivery, BoQ, Profile)
-    └── lib/
-        └── products.ts      # Database katalog riil sesuai dokumen resmi PT. IAP
+├── nextapp/                         # Web Utama Pelanggan (Storefront Publik)
+│   ├── app/                         # Halaman utama, detail produk (/produk/[id]), katalog penuh
+│   ├── components/                  # Navbar, Hero, CartDrawer, InteractiveRouteMap, Modals
+│   ├── lib/                         # Katalog produk, kalkulasi grosir & klien Supabase
+│   └── public/images/               # Logo HD & 28 foto material terverifikasi
+├── adminapp/                        # Panel Admin Mandiri (Deploy di Domain Terpisah)
+│   ├── app/                         # Dashboard kontrol stok, harga, foto produk & order
+│   ├── lib/                         # Skema data & klien Supabase
+│   └── public/images/               # Aset foto & logo HD
+└── supabase/
+    └── 001_init_schema_and_seed.sql # Skema tabel, RLS, Realtime & seed 28 produk
 ```
 
 ---
 
-## ⚡ Panduan Instalasi & Menjalankan Proyek
-
-### 1. Clone Repository
-```bash
-git clone https://github.com/Boerhan06/PT-IAP.git
-cd PT-IAP
-```
-
-### 2. Jalankan Mode Pengembangan (Dev Server)
-Dari root direktori, jalankan:
-```bash
-npm run dev
-```
-Atau masuk ke folder `nextapp`:
-```bash
-cd nextapp
-npm run dev
-```
-Akses aplikasi melalui peramban: **`http://localhost:3000`**
-
----
-
-## 💻 Pintasan Terminal Git (Upload Cepat)
-
-Untuk mengupload perubahan kode ke GitHub tanpa mengetik perintah panjang:
+## Menjalankan di Lokal
 
 ```bash
-# Otomatis stage, commit, dan push:
-npm run git
+# 1. Jalankan Web Utama (http://localhost:3000)
+npm --prefix nextapp install
+npm --prefix nextapp run dev
 
-# Atau langsung sertakan pesan commit:
-npm run git -- "feat: perbarui daftar harga semen dan besi"
+# 2. Jalankan Admin Control Center (http://localhost:3001)
+npm --prefix adminapp install
+npm --prefix adminapp run dev
 ```
 
 ---
 
-## 🏢 Kontak Resmi & Depo Operasional
+## Panduan Deploy Terpisah di Vercel (Web Utama + Admin Beda Domain)
 
-* **Nama Perusahaan**: PT IHSAN ABDUL PATAH (PT. IAP)
-* **Alamat Kantor & Depo**:
-  Jl. Lulurung II, Kp. Cijengkol RT/RW 001/006, Desa Wangunsari,  
-  Kecamatan Lembang, Kabupaten Bandung Barat, Jawa Barat, 40391.
-* **WhatsApp Sales Hotline**:
-  - `0852 6545 8819` / `+62 852-6545-8819`
-  - `0852 2257 9391` / `+62 852-2257-9391`
+Agar perubahan **stok, harga, dan foto produk** di Admin (`admin-ptiap.vercel.app`) otomatis tampil *real-time* di Web Utama (`pt-iap.vercel.app`), keduanya dihubungkan ke **1 database Supabase yang sama**.
+
+### Tahap 1 — Siapkan Database Supabase (5 Menit)
+1. Buat project baru (gratis) di [supabase.com](https://supabase.com).
+2. Buka menu **SQL Editor** → salin seluruh isi file [`supabase/001_init_schema_and_seed.sql`](./supabase/001_init_schema_and_seed.sql) → klik **Run**.
+   *(Otomatis membuat tabel `products` & `orders`, mengaktifkan Realtime Sync, menyiapkan bucket foto `product-images`, dan mengisi 28 produk awal).*
+3. Buka **Project Settings → API**, lalu salin:
+   - `Project URL` (`NEXT_PUBLIC_SUPABASE_URL`)
+   - `anon public` key (`NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+
+### Tahap 2 — Deploy Project 1: Web Utama (`nextapp`)
+1. Buka [vercel.com/new](https://vercel.com/new) → **Import** repositori GitHub `Boerhan06/PT-IAP`.
+2. Beri nama project misalnya `pt-iap`.
+3. Pada **Root Directory**, klik **Edit** → pilih **`nextapp`**.
+4. Tambahkan **Environment Variables**:
+   - `NEXT_PUBLIC_SUPABASE_URL` = *(Project URL dari Supabase)*
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = *(anon public key dari Supabase)*
+5. Klik **Deploy**. Catat domain utamanya (misalnya `https://pt-iap.vercel.app`).
+
+### Tahap 3 — Deploy Project 2: Admin Control (`adminapp`) di Domain Berbeda
+1. Buka kembali [vercel.com/new](https://vercel.com/new) → **Import** lagi repositori `Boerhan06/PT-IAP` yang sama.
+2. Beri nama project berbeda/privat (misalnya `pt-iap-admin` atau hubungkan ke subdomain `admin.pt-iap.com`).
+3. Pada **Root Directory**, klik **Edit** → pilih **`adminapp`**.
+4. Tambahkan **Environment Variables**:
+   - `NEXT_PUBLIC_SUPABASE_URL` = *(sama persis dengan Web Utama)*
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = *(sama persis dengan Web Utama)*
+   - `NEXT_PUBLIC_STOREFRONT_URL` = `https://pt-iap.vercel.app` *(URL Web Utama)*
+5. Klik **Deploy**.
+
+Begitu keduanya aktif, setiap kali Admin mengubah **status stok, harga eceran/grosir, menambah produk, atau mengganti foto** di domain Admin, data di Web Utama pelanggan akan langsung ter-update otomatis via Supabase Realtime.
 
 ---
 
-<div align="center">
-  <small>© 2026 PT IHSAN ABDUL PATAH. Hak Cipta Dilindungi Undang-Undang.</small>
-</div>
+## Kontak & Depo Pusat
+- **PT IHSAN ABDUL PATAH (PT. IAP)**
+- **Alamat**: Jl. Lulurung II, Kp. Cijengkol RT/RW 001/006, Desa Wangunsari, Kec. Lembang, Kab. Bandung Barat, Jawa Barat 40391
+- **WhatsApp Penjualan**: `0852 6545 8819` / `0852 2257 9391`
