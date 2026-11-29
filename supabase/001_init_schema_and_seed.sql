@@ -68,9 +68,13 @@ DO $$ BEGIN
   END IF;
 END $$;
 
--- 4. Aktifkan Realtime Sync untuk Tabel Produk
+-- 4. Aktifkan Realtime Sync untuk Tabel Produk & Pesanan
 DO $$ BEGIN
   ALTER PUBLICATION supabase_realtime ADD TABLE public.products;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER PUBLICATION supabase_realtime ADD TABLE public.orders;
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 

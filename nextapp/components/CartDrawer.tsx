@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CartItem, ShippingMethod, PaymentMethod } from '@/types';
 import { LOGISTICS_HUBS, calculateCartTotals, COMPANY_INFO } from '@/lib/products';
+import { supabase } from '@/lib/supabase';
 import { APPLE_EASE } from '@/components/MotionPrimitives';
 import { CustomSelect } from '@/components/CustomSelect';
 import { formatRupiah } from '@/lib/utils';
@@ -51,10 +52,54 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onSelectPaymentMethod,
   onProceedToInvoice
 }) => {
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
 
   const totals = calculateCartTotals(cart, isB2BMode, selectedLocation, shippingMethod);
   const currentHub = LOGISTICS_HUBS[selectedLocation] || LOGISTICS_HUBS.lembang;
+
+  const saveOrderToSupabase = async () => {
+    if (cart.length === 0) return;
+    try {
+      const now = new Date();
+      const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const orderNumber = `IAP-${ym}-${rand}`;
+
+      const cleanPhone = customerPhone.replace(/[^0-9]/g, '') || '085265458819';
+      const normalizedPhone = cleanPhone.startsWith('0')
+        ? `62${cleanPhone.slice(1)}`
+        : cleanPhone.startsWith('62')
+        ? cleanPhone
+        : `62${cleanPhone}`;
+
+      await supabase.from('orders').insert({
+        order_number: orderNumber,
+        customer_name: customerName.trim() || 'Pelanggan Web PT. IAP',
+        customer_phone: normalizedPhone,
+        delivery_location: currentHub.label,
+        shipping_method: shippingMethod,
+        payment_method: paymentMethod,
+        items: totals.itemsCalculated.map((item) => ({
+          product_id: item.productId,
+          product_name: item.product.name,
+          qty: item.qty,
+          unit_price: item.unitPrice,
+          line_total: item.lineTotal,
+        })),
+        subtotal: totals.subtotal,
+        discount: totals.b2bPartnershipDiscount,
+        shipping_rate: totals.shippingRate,
+        tax: totals.ppn11,
+        grand_total: totals.grandTotal,
+        notes: orderNotes.trim() || '',
+        status: 'pending',
+      });
+    } catch {
+      // Tetap lanjut buka WA / Invoice meski jaringan lambat
+    }
+  };
 
   // Format WhatsApp Message for direct ordering
   const itemsText = totals.itemsCalculated
@@ -62,7 +107,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     .join('\n');
 
   const waCartMessage = encodeURIComponent(
-    `Halo PT IAP, saya ingin memesan material berikut:\n\n${itemsText}\n\n*Lokasi Kirim:* ${currentHub.label}\n*Subtotal:* ${formatRupiah(totals.subtotal)}\n*Diskon Borongan:* -${formatRupiah(totals.b2bPartnershipDiscount)}\n*Ongkos Kirim:* ${formatRupiah(totals.shippingRate)}\n*Total Perkiraan:* ${formatRupiah(totals.grandTotal)}\n\nCatatan: ${orderNotes || 'Mohon konfirmasi stok dan jadwal kirim. Terima kasih!'}`
+    `Halo PT IAP, saya ingin memesan material berikut:\n\n` +
+      (customerName.trim() ? `*Pemesan:* ${customerName.trim()}\n` : '') +
+      (customerPhone.trim() ? `*No. WA:* ${customerPhone.trim()}\n` : '') +
+      `${itemsText}\n\n*Lokasi Kirim:* ${currentHub.label}\n*Subtotal:* ${formatRupiah(totals.subtotal)}\n*Diskon Borongan:* -${formatRupiah(totals.b2bPartnershipDiscount)}\n*Ongkos Kirim:* ${formatRupiah(totals.shippingRate)}\n*Total Perkiraan:* ${formatRupiah(totals.grandTotal)}\n\nCatatan: ${orderNotes || 'Mohon konfirmasi stok dan jadwal kirim. Terima kasih!'}`
   );
 
   return (
@@ -343,18 +391,46 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Order Notes / Project Name */}
-              <div>
-                <label className="block text-xs font-bold text-[#291C0E] mb-1.5">
-                  Catatan Proyek atau Penerima:
-                </label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Titik bongkar proyek Lembang, PIC Pak Budi"
-                  value={orderNotes}
-                  onChange={(e) => setOrderNotes(e.target.value)}
-                  className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-xl px-3.5 py-2.5 text-xs text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
-                />
+              {/* Customer Info & Order Notes */}
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-bold text-[#291C0E] mb-1">
+                      Nama / PIC Proyek
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Contoh: Pak Budi"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-xl px-3.5 py-2 text-xs text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#291C0E] mb-1">
+                      No. WhatsApp
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="08xxxxxxxxxx"
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-xl px-3.5 py-2 text-xs text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#291C0E] mb-1">
+                    Catatan Lokasi / Bongkar
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Masuk gang 3 meter, bongkar jam 10 pagi"
+                    value={orderNotes}
+                    onChange={(e) => setOrderNotes(e.target.value)}
+                    className="w-full bg-[#E1D4C2]/20 border border-[#BEB5A9] rounded-xl px-3.5 py-2 text-xs text-[#291C0E] focus:outline-none focus:border-[#6E473B]"
+                  />
+                </div>
               </div>
             </>
           )}
@@ -413,6 +489,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 href={`https://wa.me/6285265458819?text=${waCartMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  saveOrderToSupabase();
+                }}
                 className="w-full py-3.5 px-5 rounded-full bg-[#6E473B] text-white hover:bg-[#58372d] font-bold text-xs sm:text-sm shadow-apple-pill flex items-center justify-center gap-2 transition-all transform active:scale-98"
               >
                 <MessageCircle className="w-4 h-4 text-[#E1D4C2]" />
@@ -420,7 +499,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </a>
 
               <button
-                onClick={onProceedToInvoice}
+                onClick={() => {
+                  saveOrderToSupabase();
+                  onProceedToInvoice();
+                }}
                 className="w-full py-3 px-5 rounded-full bg-[#291C0E] text-white hover:bg-[#1a1209] font-bold text-xs shadow-apple-pill flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
               >
                 <span>Cetak Invoice</span>

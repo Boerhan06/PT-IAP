@@ -22,7 +22,6 @@ import {
 } from 'lucide-react';
 import { AdminProduct, AdminOrder, supabase } from '@/lib/supabase';
 import { INITIAL_ADMIN_PRODUCTS } from '@/lib/initialData';
-import { INITIAL_ADMIN_ORDERS } from '@/lib/initialOrders';
 
 const APPLE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const STOREFRONT_URL = process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3000';
@@ -83,8 +82,8 @@ export default function AdminDashboard() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editFormData, setEditFormData] = useState<Partial<AdminProduct>>({});
   
-  // Orders State
-  const [orders, setOrders] = useState<AdminOrder[]>(INITIAL_ADMIN_ORDERS);
+  // Orders State (Live from Supabase, zero dummy orders)
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [orderFilter, setOrderFilter] = useState<string>('all');
   const [orderSearch, setOrderSearch] = useState<string>('');
 
@@ -168,8 +167,39 @@ export default function AdminDashboard() {
       }
     }
 
+    async function fetchOrders() {
+      try {
+        const { data, error } = await supabase
+          .from('orders')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          setOrders(data as AdminOrder[]);
+        }
+      } catch {
+        // ignore network error
+      }
+    }
+
     if (isAuthenticated) {
       fetchProducts();
+      fetchOrders();
+
+      const ordersChannel = supabase
+        .channel('admin-orders-realtime')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'orders' },
+          () => {
+            fetchOrders();
+          }
+        )
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(ordersChannel);
+      };
     }
   }, [isAuthenticated]);
 
@@ -356,9 +386,17 @@ export default function AdminDashboard() {
     setTimeout(() => setSaveSuccessMsg(null), 3000);
   };
 
-  const handleOrderStatusChange = (orderId: string, newStatus: AdminOrder['status']) => {
+  const handleOrderStatusChange = async (orderId: string, newStatus: AdminOrder['status']) => {
     setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
-    setSaveSuccessMsg(`Status pesanan ${orderId} diubah menjadi: ${newStatus.toUpperCase()}`);
+    try {
+      await supabase
+        .from('orders')
+        .update({ status: newStatus, updated_at: new Date().toISOString() })
+        .eq('id', orderId);
+    } catch {
+      // ignore offline error
+    }
+    setSaveSuccessMsg(`Status pesanan diubah menjadi: ${newStatus.toUpperCase()}`);
     setTimeout(() => setSaveSuccessMsg(null), 3000);
   };
 
