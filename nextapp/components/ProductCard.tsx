@@ -68,6 +68,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <img
           src={displayImage}
           alt={product.name}
+          loading="lazy"
+          decoding="async"
           onError={() => setImgError(true)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
         />

@@ -26,8 +26,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="https://cdn.tailwindcss.com"></script>
       </head>
       <body className="min-h-screen antialiased bg-white text-[#291C0E]">
         {children}
